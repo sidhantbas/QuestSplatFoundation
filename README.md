@@ -169,3 +169,66 @@ is a separate codebase, not a drop-in package version bump.
   - `sim_multipass_botheyes_nossao.png`: after removing SSAO
   - `sim_spi_botheyes_near.png` and `sim_window_spi.png`: the earlier SPI failure, kept for reference
 - APK: `Builds/Android/QuestSplatFoundation.apk`. The `*_BurstDebugInformation_DoNotShip` folder next to it is a build by-product.
+
+## Phase 2: the temple in Unity (2026-12-03)
+
+**Scene:** `Assets/Scenes/Temple.unity` (first in the build list; SplatTest kept but disabled), built by
+`Tools/TempleSceneBuilder.cs` (`unity command script run --file Tools/TempleSceneBuilder.cs --entry TempleSceneBuilder.Build --args '["Assets/Splats/Temple/temple_refined_cut.ply"]'`).
+Checks: `Tools/TempleChecks.cs`; screenshots in `Screenshots/phase2/`.
+
+**Handoff file:** `Assets/Splats/Temple/temple_refined_cut.ply` (Git LFS, 965,448 splats). It is the 2400 px
+stencil-trained refine, cut to the building region + ground layer. It beat the region-cut v08b on building PSNR
+(23.0 vs 20.7 dB), wall and floor solidity, and the zoom crops. Details are in `/Users/sid/SplatData/temple/README.md`.
+The splat plugin 2.0.0 always renders plain 3DGS (it has no mip mode), so "plain mode" needs no setting. It loads the
+file at runtime from `m_SourcePath`; the project-relative path works in the Editor, but an Android build only packages
+`StreamingAssets/` (see open items).
+
+**Scale: 8.23 m per scene unit.**
+
+| Measurement | Scene units | Expected | m/unit |
+|---|---|---|---|
+| Building height, attic top (1.95) to the plaza at the foot of the stage steps | 2.96 | 80 ft = 24.4 m | **8.23** |
+| Step riser, wing front flight: 0.233 drop over ~11 risers | 0.0212 | 0.15–0.18 m | 7.1–8.5 (0.175 m at 8.23) |
+| Stage door, top to stage floor (bottom hidden by the bleachers) | 0.219 | 2.1–2.4 m | 9.6–11.0 (1.80 m at 8.23) |
+
+The building height and the riser agree, so 8.23 was chosen. The door reads short: its bottom edge is not visible,
+so the measurement is the least reliable. The walking camera then sits 1.37 m above the ground.
+
+**Transform** (all on the `Temple` GameObject, nothing baked into the .ply; `Assets/Splats/Temple/temple_transform.json`):
+position (−1.673, 1.900, 10.221), rotation (7.42°, 10.46°, 178.44°), scale (8.23, 8.23, −8.23). The negative Z
+scale converts COLMAP's right-handed coordinates to Unity's left-handed ones (verified: a Unity camera at a photo's
+pose reproduces the photo, not its mirror image, `Screenshots/phase2/editor_raw_0857_pose.png`). Y is up from the level
+frame in `analysis_report.json`; the building's −9.7° yaw is corrected so the arch opening faces +Z; the origin is the
+centre of the arch block; y = 0 is the upper plaza terrace in front of the stage steps.
+
+| Floor and tilt check | Result |
+|---|---|
+| Terrace floor splats (1,189) | median y = 0.00 m, but p10–p90 −0.33…+0.24 m; only 20% within ±5 cm (the reconstructed paving is noisy and includes step edges) |
+| Tilt along the building (wing roofline, colonnade floor, attic top) | 0.2–0.4° |
+| Tilt front-to-back, colonnade floor | 1.2° (line fit) to 1.9° (plane fit); may include a drainage fall |
+| Plaza | a sunken bowl: the terrace steps down ~0.55 m at the curved kerb 1.5 m beyond the XR origin |
+
+**XR Origin:** floor-level tracking, at (0, 0, 19.52): on the terrace about 8 m in front of the stage steps, facing the arch.
+
+**Sky and light:** a 6-sided overcast skybox whose horizon is RGB (247, 250, 255) (`Assets/Splats/Temple/Sky/`); a soft
+directional light (intensity 0.9, soft shadows, strength 0.3). Splats are unlit; the light only affects meshes.
+
+**Mesh-splat test:** one ProBuilder plane (`PlazaMeshPlane`, 14.8 × 9.5 m, stone colour sRGB 106/107/102 = the median
+paving colour of the real frames), 3 cm under the terrace, covering only the terrace so it never sits above the lower
+bowl. ProBuilder 6.1.4 was added for this. Editor checks: the plane fills see-through floor (44% of the view's pixels
+change with it), the solid splat floor draws over it, and two consecutive renders are pixel-identical (no flicker).
+Splats are depth-tested against opaque geometry, so a mesh placed above the splat floor would hide it.
+
+**Simulator check: blocked.** The Meta XR Simulator 207.1 frontend drops every OpenXR session after about 30 s (session
+stays IDLE, "Frontend pushes EXIT_INSTANCE EXIT_SESSION"), for the Temple scene and for the Phase 1 SplatTest scene that
+passed before, after restarting the simulator too. Both-eye rendering and frame rate in the simulator are therefore not
+verified for Phase 2. Editor-side: 965,448 splats loaded, splat data buffers 55 MiB on the GPU, 0 console errors. From
+the stage at eye height, the stage door's top sits at eye level (`Screenshots/phase2/door_eye_height.png`).
+
+**Open items:**
+- Quest 2 hardware untested; the simulator check above is blocked.
+- Make a Quest copy of 100k splats or fewer (965k is far too many for Quest 2), and put it under `StreamingAssets/`
+  so Android builds include it.
+- Person-ghost touch-up in SuperSplat: the pram ghost by the right planter (`raw_0904`, `raw_0930`), a person between
+  the columns (`col_1876`); a dark band along the stage's front edge (`raw_0904`).
+- `Assets/Settings/Mobile_RPAsset.asset` has an uncommitted HDR-off change that was already present before Phase 2.

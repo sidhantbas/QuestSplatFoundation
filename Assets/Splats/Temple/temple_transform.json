@@ -1,0 +1,167 @@
+{
+  "description": "Stage C3: the Temple GameObject transform (nothing is baked into the .ply).",
+  "metres_per_unit": 8.23,
+  "unity_position": [
+    -1.6729551946094823,
+    1.899762557197115,
+    10.221330260515401
+  ],
+  "unity_rotation_euler_deg": [
+    7.422576936096206,
+    10.455780463821608,
+    178.44479552074037
+  ],
+  "unity_rotation_quaternion_xyzw": [
+    0.09179268656728233,
+    -0.0632197313554235,
+    0.9935802096828878,
+    0.019383889873228023
+  ],
+  "unity_scale": [
+    8.23,
+    8.23,
+    -8.23
+  ],
+  "matrix_colmap_to_unity": [
+    [
+      -8.085125129151118,
+      -0.41252971043913533,
+      -1.4810370974334606,
+      -1.6729551946094823
+    ],
+    [
+      0.22149136264713268,
+      -8.158029150066827,
+      1.063203631922246,
+      1.899762557197115
+    ],
+    [
+      1.5213787241321088,
+      -1.0046290980580554,
+      -8.02552348156139,
+      10.221330260515401
+    ]
+  ],
+  "level_frame": {
+    "centre_colmap": [
+      0.410435859511036,
+      -0.6431371767031662,
+      0.9924631434460093
+    ],
+    "axes_rows_axis1_axis2_up": [
+      [
+        -0.9369279495831806,
+        -0.07006497549886902,
+        -0.3424279727157232
+      ],
+      [
+        0.3484848991049937,
+        -0.11182264405358444,
+        -0.93062020791118
+      ],
+      [
+        0.02691268075906837,
+        -0.9912550607614613,
+        0.1291863465276119
+      ]
+    ],
+    "ground_aligned": -0.910325257308123
+  },
+  "building_frame": {
+    "origin_level": [
+      0.6694439346528589,
+      -0.54978819499138,
+      -0.910325257308123
+    ],
+    "u_level": [
+      0.9855689093832802,
+      -0.16927470235404798,
+      -0.0
+    ],
+    "f_level": [
+      0.16927470235404798,
+      0.9855689093832802,
+      -0.0
+    ],
+    "yaw_corrected_deg": -9.745651407160896
+  },
+  "y0_plaza_level_aligned": -1.0076054445560556,
+  "y0_minus_ground_plane_units": -0.09728018724793264,
+  "xr_origin_unity": [
+    0.0,
+    0.0,
+    19.522000000000002
+  ],
+  "xr_origin_f_units": 2.3720534629404617,
+  "mesh_plane": {
+    "centre": [
+      0.0,
+      -0.03,
+      16.25425
+    ],
+    "size_x_z": [
+      14.814000000000002,
+      9.4645
+    ],
+    "rule": "level plane 3 cm under the upper plaza terrace (y = 0), covering the terrace only (|u| <= 0.9, f from the steps foot to the curved kerb), so it never sits above the lower plaza bowl"
+  },
+  "checks": {
+    "terrace_floor_splats": 1189,
+    "terrace_floor_y_median_m": -1.7763568394002505e-15,
+    "terrace_floor_y_p10_p90_m": [
+      -0.33055798474027426,
+      0.23538730108823785
+    ],
+    "terrace_floor_abs_y_le_0.05m_pct": 19.764507989907486,
+    "plaza_floor_splats_near_origin": 418,
+    "plaza_floor_y_median_m": 0.042604990140061916,
+    "plaza_floor_y_p10_p90_m": [
+      -0.31489229450902273,
+      0.23409281428435752
+    ],
+    "plaza_floor_abs_y_le_0.05m_pct": 11.961722488038278,
+    "colonnade_floor_tilt_deg": 1.9127815467296836,
+    "colonnade_floor_height_m": 0.6620240355311975,
+    "plaza_tilt_deg": 4.210191985581387,
+    "plaza_plane_dy_per_m_x_z": [
+      0.00957373418413612,
+      -0.07298905494161932
+    ],
+    "plaza_ground_map_cells_within_1.5m_of_origin": 29,
+    "plaza_ground_map_y_median_m": 0.10472087398839866,
+    "plaza_ground_map_y_p10_p90_m": [
+      -0.2592852155595093,
+      0.10472087398839866
+    ],
+    "plaza_ground_map_abs_y_le_0.05m_pct": 3.4482758620689653,
+    "arch_centre_x_z_m": [
+      0.020388447397704512,
+      0.01344944968345807
+    ]
+  },
+  "plaza_plane": {
+    "rule": "least-squares plane (3 passes, residual < 0.15 m) through v06 ground-map cells, front plaza |u| < 4, f from the steps foot to 4.0 units",
+    "y_eq_a_x_plus_b_z_plus_c": [
+      0.0026622178081459795,
+      0.07414311477375068,
+      -1.828920490156177
+    ],
+    "tilt_deg": 4.243051550897118,
+    "unity_euler_deg_for_mesh": [
+      -4.240328933169325,
+      0.0,
+      0.15253348419655643
+    ],
+    "inliers": 923,
+    "y_at_origin_m": -0.3814986035430161
+  },
+  "mesh_plane_centre": [
+    0.0,
+    -0.03,
+    16.25425
+  ],
+  "mesh_plane_size_x_z": [
+    14.814000000000002,
+    9.4645
+  ]
+}
