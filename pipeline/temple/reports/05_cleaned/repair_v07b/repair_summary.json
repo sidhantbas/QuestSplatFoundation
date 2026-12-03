@@ -1,0 +1,122 @@
+{
+  "v06": "05_cleaned/temple_v06_croptop.ply",
+  "v07a": "05_cleaned/temple_v07a_croptop.ply",
+  "out": "05_cleaned/temple_v07b_repaired.ply",
+  "v06_splats": 828138,
+  "v07a_splats": 668780,
+  "removed_by_v07a": 159358,
+  "top_cornice_band_level_frame": [
+    1.12,
+    1.3400000000000003
+  ],
+  "top_cornice_peak": 1.2500000000000002,
+  "attic_zone": "footprint, height 1.12..2.00",
+  "attic_restored": 7910,
+  "paving_band_below_above": [
+    0.04,
+    0.025
+  ],
+  "paving_max_sat": 0.12,
+  "paving_min_lum": 0.2,
+  "dark_needle_ratio": 3.0,
+  "max_surface_h": 0.25,
+  "max_dist": 3.0,
+  "paving_regions": {
+    "walkway beside the colonnade": {
+      "frames": [
+        "raw_0520"
+      ],
+      "cells": 19,
+      "restored": 343
+    },
+    "front plaza and lower steps": {
+      "frames": [
+        "raw_0832",
+        "raw_0040",
+        "raw_0857",
+        "raw_0880"
+      ],
+      "cells": 164,
+      "restored": 5171
+    },
+    "in front of the side steps": {
+      "frames": [
+        "raw_0616",
+        "raw_0640"
+      ],
+      "cells": 100,
+      "restored": 1898
+    }
+  },
+  "paving_restored": 7412,
+  "ghost_safety_dropped": 0,
+  "restored_total": 15322,
+  "v07b_splats": 684102,
+  "cornice_profile": {
+    "bins": [
+      1.0,
+      1.02,
+      1.04,
+      1.06,
+      1.08,
+      1.1,
+      1.12,
+      1.1400000000000001,
+      1.1600000000000001,
+      1.1800000000000002,
+      1.2000000000000002,
+      1.2200000000000002,
+      1.2400000000000002,
+      1.2600000000000002,
+      1.2800000000000002,
+      1.3000000000000003,
+      1.3200000000000003,
+      1.3400000000000003,
+      1.3600000000000003,
+      1.3800000000000003,
+      1.4000000000000004,
+      1.4200000000000004,
+      1.4400000000000004,
+      1.4600000000000004,
+      1.4800000000000004,
+      1.5000000000000004,
+      1.5200000000000005,
+      1.5400000000000005,
+      1.5600000000000005,
+      1.5800000000000005,
+      1.6000000000000005
+    ],
+    "hist": [
+      64,
+      72,
+      148,
+      100,
+      39,
+      45,
+      43,
+      276,
+      151,
+      185,
+      453,
+      392,
+      358,
+      564,
+      359,
+      206,
+      155,
+      74,
+      46,
+      12,
+      4,
+      7,
+      3,
+      10,
+      3,
+      9,
+      20,
+      22,
+      29,
+      26
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "image": "plan_cap1.3.png",
+  "width_px": 2000,
+  "height_px": 2000,
+  "m_per_px": 0.025,
+  "cx": 1000.0,
+  "cy": 1000.0,
+  "mapping": "X_m = (px - cx) * m_per_px ; Z_m = (cy - py) * m_per_px ; Unity Y up, arch opening faces +Z (image up)",
+  "extent_m": [
+    -25.0,
+    25.0
+  ],
+  "xr_origin_unity": [
+    0.0,
+    0.0,
+    19.522000000000002
+  ],
+  "metres_per_unit": 8.23
+}

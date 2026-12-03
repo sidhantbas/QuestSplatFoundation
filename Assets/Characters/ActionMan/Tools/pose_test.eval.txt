@@ -1,0 +1,20 @@
+string Shoot(string prefabOrFbx, string outPng) {
+ UnityEngine.Avatar av = null; foreach (var o in UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/Characters/ActionMan/action_man_3d_model.fbx")) if (o is UnityEngine.Avatar a) av = a;
+ var go = (UnityEngine.GameObject)UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabOrFbx)); go.transform.position = new UnityEngine.Vector3(0, 0, -300); go.transform.localScale = UnityEngine.Vector3.one * (1.8f / 1.11f);
+ var smr = go.GetComponentInChildren<UnityEngine.SkinnedMeshRenderer>(); var anim = go.GetComponent<UnityEngine.Animator>(); var hips = anim.GetBoneTransform(UnityEngine.HumanBodyBones.Hips); var hipsLocal = hips.localPosition;
+ var hph = new UnityEngine.HumanPoseHandler(av, go.transform); var pose = new UnityEngine.HumanPose(); hph.GetHumanPose(ref pose);
+ System.Func<string, int> M = n => System.Array.IndexOf(UnityEngine.HumanTrait.MuscleName, n);
+ var m = (float[])pose.muscles.Clone(); m[M("Right Arm Down-Up")] = 0.9f; m[M("Right Arm Front-Back")] = 0.7f; m[M("Right Forearm Stretch")] = 1f; m[M("Left Arm Down-Up")] = 0.3f; m[M("Left Arm Front-Back")] = 0.6f; m[M("Left Forearm Stretch")] = 0.2f;
+ pose.muscles = m; hph.SetHumanPose(ref pose); hips.localPosition = hipsLocal;
+ var bake = new UnityEngine.GameObject("TmpBake"); var bmf = bake.AddComponent<UnityEngine.MeshFilter>(); var bmr = bake.AddComponent<UnityEngine.MeshRenderer>(); bmr.sharedMaterials = smr.sharedMaterials; var mesh = new UnityEngine.Mesh(); smr.BakeMesh(mesh, true); bmf.sharedMesh = mesh; bake.transform.SetPositionAndRotation(smr.transform.position, smr.transform.rotation); smr.enabled = false;
+ var cg = new UnityEngine.GameObject("TmpCam"); var cam = cg.AddComponent<UnityEngine.Camera>(); cam.clearFlags = UnityEngine.CameraClearFlags.SolidColor; cam.backgroundColor = new UnityEngine.Color(0.55f, 0.6f, 0.65f); cam.fieldOfView = 30; cam.nearClipPlane = 0.01f;
+ var lg = new UnityEngine.GameObject("TmpLight"); var li = lg.AddComponent<UnityEngine.Light>(); li.type = UnityEngine.LightType.Directional; li.intensity = 1.2f; lg.transform.rotation = UnityEngine.Quaternion.Euler(30, 160, 0);
+ var rt = new UnityEngine.RenderTexture(500, 700, 24); var tex = new UnityEngine.Texture2D(500, 700, UnityEngine.TextureFormat.RGB24, false); var all = new UnityEngine.Texture2D(2000, 700, UnityEngine.TextureFormat.RGB24, false);
+ var b = bmr.bounds; var hip = new UnityEngine.Vector3(b.center.x, 0.95f, b.center.z) + new UnityEngine.Vector3(0, 0, -300 - b.center.z) * 0; 
+ (UnityEngine.Vector3 c, float d, float yaw)[] views = { (new UnityEngine.Vector3(b.center.x, b.center.y, b.center.z), 2.8f, 20), (new UnityEngine.Vector3(b.center.x, b.center.y, b.center.z), 2.8f, 180), (new UnityEngine.Vector3(b.center.x, b.center.y - 0.05f, b.center.z), 0.9f, 30), (new UnityEngine.Vector3(b.center.x, b.center.y - 0.05f, b.center.z), 0.9f, 90) };
+ for (int k = 0; k < 4; k++) { var dir = UnityEngine.Quaternion.Euler(0, views[k].yaw, 0) * UnityEngine.Vector3.forward; cg.transform.position = views[k].c + dir * views[k].d; cg.transform.LookAt(views[k].c); cam.targetTexture = rt; cam.Render(); UnityEngine.RenderTexture.active = rt; tex.ReadPixels(new UnityEngine.Rect(0, 0, 500, 700), 0, 0); tex.Apply(); all.SetPixels(k * 500, 0, 500, 700, tex.GetPixels()); }
+ all.Apply(); System.IO.File.WriteAllBytes(outPng, all.EncodeToPNG());
+ UnityEngine.RenderTexture.active = null; cam.targetTexture = null; hph.Dispose(); foreach (var x in new UnityEngine.Object[] { cg, lg, go, bake, mesh }) UnityEngine.Object.DestroyImmediate(x); rt.Release(); return b.ToString();
+}
+var S = "/private/tmp/claude-501/-Users-sid-Desktop-AR-VR-project/b131fd68-d6e7-456a-ab96-530d9cdef0c5/scratchpad/";
+return Shoot("Assets/Characters/ActionMan/action_man_3d_model.fbx", S + "pose_before.png") + " | " + Shoot("Assets/Characters/ActionMan/ActionMan.prefab", S + "pose_after.png");

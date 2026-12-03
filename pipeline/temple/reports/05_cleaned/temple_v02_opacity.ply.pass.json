@@ -1,0 +1,11 @@
+{
+  "pass": "opacity",
+  "input": "05_cleaned/temple_v01_crop.ply",
+  "output": "05_cleaned/temple_v02_opacity.ply",
+  "splats_in": 886147,
+  "rule": "remove opacity < 0.02",
+  "removed": 24117,
+  "removed_pct": 2.7215574842548698,
+  "splats_out": 862030,
+  "output_bytes": 203440631
+}

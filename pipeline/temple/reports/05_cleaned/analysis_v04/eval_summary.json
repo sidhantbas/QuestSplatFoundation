@@ -1,0 +1,89 @@
+{
+  "label": "v04",
+  "ply": "05_cleaned/temple_v04_needles.ply",
+  "frames": 54,
+  "render_seconds": 170.6,
+  "psnr_all_mean": 15.490178343742798,
+  "psnr_all_median": 14.508391829579388,
+  "building_frames": 46,
+  "building_frame_names": [
+    "col_1800",
+    "col_1818",
+    "col_1836",
+    "col_1854",
+    "col_1872",
+    "col_1890",
+    "col_1908",
+    "col_1926",
+    "col_1944",
+    "col_1962",
+    "col_1980",
+    "col_1998",
+    "col_2016",
+    "col_2034",
+    "raw_0017",
+    "raw_0040",
+    "raw_0090",
+    "raw_0112",
+    "raw_0138",
+    "raw_0186",
+    "raw_0209",
+    "raw_0281",
+    "raw_0305",
+    "raw_0330",
+    "raw_0354",
+    "raw_0378",
+    "raw_0400",
+    "raw_0426",
+    "raw_0448",
+    "raw_0474",
+    "raw_0498",
+    "raw_0520",
+    "raw_0546",
+    "raw_0594",
+    "raw_0666",
+    "raw_0688",
+    "raw_0712",
+    "raw_0736",
+    "raw_0760",
+    "raw_0808",
+    "raw_0832",
+    "raw_0857",
+    "raw_0880",
+    "raw_0904",
+    "raw_0930",
+    "raw_0952"
+  ],
+  "psnr_building_frames_median": 14.865131925733959,
+  "psnr_building_frames_mean": 15.84522720456169,
+  "psnr_building_mask_median": 23.698058741348966,
+  "prev_label": "v02",
+  "prev_psnr_building_frames_median": 14.868549999999999,
+  "delta_building_frames_median_db": -0.0034180742660403496,
+  "delta_building_mask_median_db": -0.04859125865103664,
+  "delta_all_median_db": -0.00010817042061184168,
+  "hole_frac_max": 0.0,
+  "hole_worst_frames": [
+    [
+      "raw_0952",
+      0.0
+    ],
+    [
+      "raw_0930",
+      0.0
+    ],
+    [
+      "raw_0904",
+      0.0
+    ],
+    [
+      "raw_0880",
+      0.0
+    ],
+    [
+      "raw_0857",
+      0.0
+    ]
+  ],
+  "hole_frac_median": 0.0
+}

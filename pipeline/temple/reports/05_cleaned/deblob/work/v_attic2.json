@@ -1,0 +1,45 @@
+{
+ "input": "04_training/temple_core.ply",
+ "output": "05_cleaned/deblob/work/v_attic2.ply",
+ "input_splats": 855494,
+ "removed": 8684,
+ "removed_pct": 1.0150860204747199,
+ "added_cap_splats": 13230,
+ "output_splats": 860040,
+ "rules": [
+  "attic",
+  "cap"
+ ],
+ "per_rule": {
+  "attic": {
+   "own": 8684,
+   "new_after_previous_rules": 8684
+  }
+ },
+ "attic_cap": {
+  "splats": 13230,
+  "stone_rgb": [
+   0.42,
+   0.423,
+   0.395
+  ],
+  "spacing_units": 0.018,
+  "inset_units": 0.03,
+  "plane": {
+   "c": 1.8274999999999997,
+   "a": 0.019999999999999997,
+   "b": 0.1
+  },
+  "footprint_u": [
+   -1.3175,
+   1.3749999999999998
+  ],
+  "footprint_f": [
+   -0.8675,
+   0.795
+  ]
+ },
+ "removed_opacity_median": 0.2551444807591019,
+ "removed_weight_share_of_training_views": 0.005526568740606308,
+ "seconds": 1.7
+}

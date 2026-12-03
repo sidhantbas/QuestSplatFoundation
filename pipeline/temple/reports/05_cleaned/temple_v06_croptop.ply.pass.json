@@ -1,0 +1,13 @@
+{
+  "pass": "croptop",
+  "input": "05_cleaned/temple_v04_needles.ply",
+  "output": "05_cleaned/temple_v06_croptop.ply",
+  "splats_in": 843168,
+  "rule": "crop top to 2.4000 (was 4.0691), same horizontal box and bottom",
+  "outside_box_total": 15030,
+  "above_new_top": 15030,
+  "removed": 15030,
+  "removed_pct": 1.7825629056131163,
+  "splats_out": 828138,
+  "output_bytes": 195442119
+}

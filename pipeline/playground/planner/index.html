@@ -1,0 +1,324 @@
+<title>Temple Playground Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a site-plan sheet. Plan board (always dark, like a lightbox) on the left, drafting panel on the right. */
+:root {
+  --bg: #eef0f2; --panel: #ffffff; --fg: #1d2329; --muted: #5d6873; --line: #d5dae0;
+  --accent: #1f6fb2; --accent-fg: #ffffff; --warn: #b4441f; --ok: #2f7d4f;
+  --board: #22262c; --board-line: rgba(255,255,255,0.10); --board-text: #cfd6dd;
+  --f-head: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15181c; --panel: #1d2126; --fg: #e4e8ec; --muted: #97a2ad; --line: #30363d;
+  --accent: #5aa2e0; --accent-fg: #0d1a26; --warn: #e47a55; --ok: #5cbf86; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15181c; --panel: #1d2126; --fg: #e4e8ec; --muted: #97a2ad; --line: #30363d;
+  --accent: #5aa2e0; --accent-fg: #0d1a26; --warn: #e47a55; --ok: #5cbf86; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 24px; max-width: 1500px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+h1 { font-family: var(--f-head); font-weight: 600; font-size: 1.5rem; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 0.9rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.board { position: relative; background: var(--board); border-radius: 6px; overflow: hidden; aspect-ratio: 1 / 1; max-width: 100%; touch-action: none; }
+.board svg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+.board svg.panning { cursor: grabbing; }
+.hud { position: absolute; left: 10px; bottom: 10px; font: 500 0.75rem var(--f-mono); color: var(--board-text); background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius: 4px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 32px; height: 32px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: #fff; font: 600 1rem var(--f-mono); cursor: pointer; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 0; min-width: 0; }
+.sec { padding: 12px 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; }
+.sec:first-child { border-top: 0; }
+.sec h2 { font-family: var(--f-head); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.palette { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.chip { display: grid; gap: 2px; text-align: left; padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--fg); cursor: pointer; font: inherit; }
+.chip:hover, .chip:focus-visible { border-color: var(--accent); outline: none; }
+.chip b { font-weight: 600; font-size: 0.88rem; display: flex; align-items: center; gap: 6px; }
+.chip small { color: var(--muted); font: 0.72rem var(--f-mono); }
+.dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.tag { font: 500 0.65rem var(--f-mono); padding: 1px 5px; border-radius: 3px; border: 1px solid currentColor; }
+.tag.cap { color: var(--ok); } .tag.plan { color: var(--muted); }
+.insp { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; font-size: 0.85rem; }
+.insp label { color: var(--muted); }
+.insp input, .insp select { font: 0.85rem var(--f-mono); padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); min-width: 0; width: 100%; box-sizing: border-box; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+button.btn { font: 500 0.82rem var(--f-body); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+button.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.btn:focus-visible, .zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.warn { color: var(--warn); font-size: 0.82rem; }
+.muted { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+.list { display: grid; gap: 2px; max-height: 180px; overflow: auto; }
+.list button { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 5px 7px; border-radius: 4px; border: 0; background: transparent; color: var(--fg); font: 0.82rem var(--f-body); cursor: pointer; }
+.list button.sel { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.list span.c { font: 0.75rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+textarea { width: 100%; box-sizing: border-box; min-height: 120px; font: 0.72rem/1.4 var(--f-mono); padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); resize: vertical; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.75rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.status { font-size: 0.78rem; color: var(--ok); min-height: 1em; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Temple Playground Planner</h1>
+    <span class="sub">Spreckels Temple of Music site, Unity metres (1 grid square = 10 m). Plan what goes around the temple, then export the layout for Unity.</span>
+  </header>
+  <div class="grid">
+    <div class="board" id="board">
+      <svg id="svg" viewBox="-45 -45 90 90" aria-label="Site plan of the temple with placed assets">
+        <defs>
+          <pattern id="g1" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.04"/></pattern>
+          <pattern id="g10" width="10" height="10" patternUnits="userSpaceOnUse" x="-45" y="-45"><path d="M10 0H0V10" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.08"/></pattern>
+        </defs>
+        <rect x="-45" y="-45" width="90" height="90" fill="#22262c"/>
+        <image href="site_plan_map.jpg" x="-45" y="-45" width="90" height="90" opacity="0.9" preserveAspectRatio="none"/>
+        <rect x="-45" y="-45" width="90" height="90" fill="url(#g1)"/>
+        <rect x="-45" y="-45" width="90" height="90" fill="url(#g10)"/>
+        <g id="fixed"></g>
+        <g id="items"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace"></g>
+      </svg>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the whole site">⤢</button></div>
+      <div class="hud" id="hud">X 0.0 m · Z 0.0 m</div>
+    </div>
+
+    <aside class="panel">
+      <div class="sec">
+        <h2>Add to the plan</h2>
+        <div class="palette" id="palette"></div>
+        <div class="legend">
+          <span><span class="tag cap">captured</span> real splat asset, placed as-is</span>
+          <span><span class="tag plan">planned</span> placeholder box until it is captured</span>
+        </div>
+      </div>
+      <div class="sec" id="inspSec">
+        <h2>Selected</h2>
+        <div id="insp" class="muted">Click an item on the plan to edit it. Drag to move; Q / E rotate by 15°; Delete removes it.</div>
+      </div>
+      <div class="sec">
+        <h2>On the plan</h2>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="sec">
+        <h2>Layout for Unity</h2>
+        <p class="muted">Save this as <code>Assets/Playground/layout.json</code> in the Unity project, then run the Playground builder. Paste a layout here and press Load to continue an earlier plan.</p>
+        <textarea id="json" spellcheck="false" aria-label="Layout JSON"></textarea>
+        <div class="row">
+          <button class="btn primary" id="copy">Copy layout</button>
+          <button class="btn" id="load">Load pasted layout</button>
+          <button class="btn" id="reset">Reset to example</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+// Site data from the capture (site_plan.json): building region and keep boxes in Unity metres, arch at the origin.
+const SITE = {"arch":{"x":[-12.74,12.76],"z":[-8.72,11.29],"kind":"building"},"wings":{"x":[-31.73,31.76],"z":[-4.16,5.13],"kind":"building"},
+  "rear_wall":{"x":[-13.73,14.15],"z":[-18.01,-8.72],"kind":"rear"},
+  "planter_1":{"x":[-34.74,-33.40],"z":[16.85,18.80],"kind":"planter"},"planter_2":{"x":[-15.73,-12.79],"z":[17.18,20.31],"kind":"planter"},
+  "planter_3":{"x":[13.37,15.90],"z":[17.01,20.02],"kind":"planter"},"planter_4":{"x":[31.75,35.02],"z":[17.43,20.82],"kind":"planter"},
+  "hedge_2":{"x":[-32.52,-19.57],"z":[16.67,21.70],"kind":"hedge"},"hedge_9":{"x":[19.33,29.26],"z":[16.23,22.33],"kind":"hedge"}};
+const BLOCKING = ["arch", "wings", "rear_wall"];
+// Asset catalog. Captured = real splat assets from the objcap pipeline (footprint measured, metres). Planned = placeholders.
+const CATALOG = {
+  truck:     {label: "Vintage truck", w: 2.12, l: 5.80, h: 1.78, color: "#3fb7c9", captured: true,  note: "objcap: 100k-splat Quest copy"},
+  bench:     {label: "Bench",         w: 1.80, l: 0.60, h: 0.85, color: "#7fa36a", captured: false},
+  tree:      {label: "Tree",          w: 5.00, l: 5.00, h: 8.00, color: "#4f8a4a", captured: false, round: true},
+  lamp:      {label: "Lamp post",     w: 0.50, l: 0.50, h: 4.00, color: "#e0c46c", captured: false, round: true},
+  kiosk:     {label: "Kiosk",         w: 3.00, l: 3.00, h: 3.00, color: "#c98b5a", captured: false},
+  sculpture: {label: "Sculpture",     w: 1.50, l: 1.50, h: 2.50, color: "#b48ad0", captured: false},
+  sign:      {label: "Info board",    w: 1.20, l: 0.30, h: 2.00, color: "#d0d6dc", captured: false},
+  viewpoint: {label: "Viewpoint",     w: 1.00, l: 1.00, h: 0.00, color: "#ff9e5e", captured: false, round: true, marker: true}
+};
+const EXAMPLE = {
+  schema: "temple-playground/1",
+  units: "metres",
+  frame: "Unity world of Assets/Scenes/Temple.unity: X right, Z towards the plaza (arch opening faces +Z), Y up, y = 0 is the upper plaza terrace",
+  example: true,
+  xr_start: {x: 0, z: 19.52, yaw_deg: 180},
+  items: [
+    {id: "truck-1", asset: "truck", x: -22.0, z: 31.0, yaw_deg: 90, scale: 1},
+    {id: "bench-1", asset: "bench", x: -6.0, z: 24.0, yaw_deg: 180, scale: 1},
+    {id: "bench-2", asset: "bench", x: 6.0, z: 24.0, yaw_deg: 180, scale: 1},
+    {id: "lamp-1", asset: "lamp", x: -9.0, z: 15.0, yaw_deg: 0, scale: 1},
+    {id: "lamp-2", asset: "lamp", x: 9.0, z: 15.0, yaw_deg: 0, scale: 1},
+    {id: "viewpoint-1", asset: "viewpoint", x: 0, z: 40.0, yaw_deg: 180, scale: 1}
+  ]
+};
+const KEY = "temple-playground-draft";
+let state = load() || structuredClone(EXAMPLE);
+let selected = null;
+const svg = document.getElementById("svg"), gItems = document.getElementById("items"), gFixed = document.getElementById("fixed");
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+function load() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+function drawFixed() {
+  const kinds = {building: ["rgba(255,255,255,0.10)", "#f0f3f6", "Temple"], rear: ["rgba(255,255,255,0.06)", "#c4cbd2", "Rear wall"],
+                 planter: ["rgba(214,196,150,0.25)", "#d6c496", ""], hedge: ["rgba(120,170,90,0.20)", "#8fbf6a", ""]};
+  for (const [n, b] of Object.entries(SITE)) {
+    const [fill, stroke] = kinds[b.kind];
+    gFixed.append(el("rect", {x: b.x[0], y: -b.z[1], width: b.x[1] - b.x[0], height: b.z[1] - b.z[0], fill, stroke,
+      "stroke-width": b.kind === "building" ? 0.25 : 0.12, "stroke-dasharray": b.kind === "building" ? "" : "0.5 0.4", rx: 0.2}));
+  }
+  const t = el("text", {x: 0, y: -1.5, "text-anchor": "middle", "font-size": 2.2, fill: "#f0f3f6", "font-family": "IBM Plex Sans Condensed, sans-serif", "font-weight": 600});
+  t.textContent = "TEMPLE"; gFixed.append(t);
+  const t2 = el("text", {x: 0, y: 1.2, "text-anchor": "middle", "font-size": 1.1, fill: "#c4cbd2", "font-family": "IBM Plex Mono, monospace"});
+  t2.textContent = "arch opening faces +Z ↑ plaza"; gFixed.append(t2);
+  const ax = el("g", {"font-size": 1.3, fill: "#cfd6dd", "font-family": "IBM Plex Mono, monospace"});
+  const a1 = el("text", {x: 39.5, y: 44}); a1.textContent = "+X →"; const a2 = el("text", {x: -44, y: -42.5}); a2.textContent = "↑ +Z (plaza)";
+  const a3 = el("text", {x: -44, y: 44}); a3.textContent = "↓ −Z (behind)"; ax.append(a1, a2, a3); gFixed.append(ax);
+}
+
+function footprint(it) { const c = CATALOG[it.asset] || {w: 1, l: 1}; return {w: c.w * (it.scale || 1), l: c.l * (it.scale || 1)}; }
+function corners(it) {
+  const {w, l} = footprint(it), a = it.yaw_deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  return [[-w/2,-l/2],[w/2,-l/2],[w/2,l/2],[-w/2,l/2]].map(([lx, lz]) => [it.x + lx * ca + lz * sa, it.z - lx * sa + lz * ca]);
+}
+function overlaps(it) {
+  const cs = corners(it), xs = cs.map(c => c[0]), zs = cs.map(c => c[1]);
+  return BLOCKING.filter(n => { const b = SITE[n]; return Math.max(...xs) > b.x[0] && Math.min(...xs) < b.x[1] && Math.max(...zs) > b.z[0] && Math.min(...zs) < b.z[1]; });
+}
+
+function drawItems() {
+  gItems.replaceChildren();
+  // VR start marker
+  const xs = state.xr_start, gv = el("g", {transform: `translate(${xs.x} ${-xs.z}) rotate(${xs.yaw_deg})`, "data-id": "__xr", style: "cursor:move"});
+  gv.append(el("circle", {r: 1.2, fill: "rgba(60,220,140,0.25)", stroke: "#3cdc8c", "stroke-width": 0.2}),
+            el("path", {d: "M0 -2.6 L0.9 -1.1 L-0.9 -1.1 Z", fill: "#3cdc8c"}));
+  const tv = el("text", {y: 2.6, "text-anchor": "middle", "font-size": 1.1, fill: "#3cdc8c", transform: `rotate(${-xs.yaw_deg})`});
+  tv.textContent = "VR start"; gv.append(tv); gItems.append(gv);
+  for (const it of state.items) {
+    const c = CATALOG[it.asset] || {label: it.asset, color: "#999"}, {w, l} = footprint(it), bad = overlaps(it).length > 0, sel = selected === it.id;
+    const g = el("g", {transform: `translate(${it.x} ${-it.z}) rotate(${it.yaw_deg})`, "data-id": it.id, style: "cursor:move"});
+    const stroke = bad ? "#ff6a3d" : sel ? "#ffffff" : c.color;
+    if (c.round) g.append(el("ellipse", {rx: w/2, ry: l/2, fill: c.color + (c.marker ? "33" : "55"), stroke, "stroke-width": sel ? 0.3 : 0.18}));
+    else g.append(el("rect", {x: -w/2, y: -l/2, width: w, height: l, rx: 0.15, fill: c.color + (c.captured ? "aa" : "44"), stroke,
+      "stroke-width": sel ? 0.3 : 0.18, "stroke-dasharray": c.captured ? "" : "0.4 0.3"}));
+    // front marker: the asset's front (+Z) points up the plan (towards the plaza) at yaw 0
+    g.append(el("path", {d: `M0 ${-l/2 - 0.9} L0.6 ${-l/2 - 0.15} L-0.6 ${-l/2 - 0.15} Z`, fill: stroke}));
+    const tx = el("text", {y: Math.max(w, l) / 2 + 1.4, "text-anchor": "middle", "font-size": 0.95, fill: "#e8edf1", transform: `rotate(${-it.yaw_deg})`});
+    tx.textContent = c.label; g.append(tx);
+    gItems.append(g);
+  }
+}
+
+function inspector() {
+  const box = document.getElementById("insp");
+  if (!selected) { box.className = "muted"; box.textContent = "Click an item on the plan to edit it. Drag to move; Q / E rotate by 15°; Delete removes it."; return; }
+  box.className = "";
+  const isXr = selected === "__xr", it = isXr ? state.xr_start : state.items.find(i => i.id === selected);
+  if (!it) { selected = null; return inspector(); }
+  const c = isXr ? {label: "VR start (XR Origin)"} : CATALOG[it.asset];
+  const d = Math.hypot(it.x - state.xr_start.x, it.z - state.xr_start.z);
+  const bad = isXr ? [] : overlaps(it);
+  box.innerHTML = `<div class="insp">
+    <label>Item</label><div><b>${c.label}</b> ${isXr ? "" : (c.captured ? '<span class="tag cap">captured</span>' : '<span class="tag plan">planned</span>')}</div>
+    <label for="fx">X (m)</label><input id="fx" type="number" step="0.25" value="${it.x.toFixed(2)}">
+    <label for="fz">Z (m)</label><input id="fz" type="number" step="0.25" value="${it.z.toFixed(2)}">
+    <label for="fy">Yaw (°)</label><input id="fy" type="number" step="15" value="${it.yaw_deg}">
+    ${isXr ? "" : `<label for="fs">Scale</label><input id="fs" type="number" step="0.05" min="0.1" value="${it.scale || 1}">`}
+    <label>Size</label><div class="muted">${isXr ? "player start, faces the arrow" : `${footprint(it).w.toFixed(2)} × ${footprint(it).l.toFixed(2)} m, ${c.h} m tall`}</div>
+    <label>From start</label><div class="muted">${d.toFixed(1)} m</div>
+  </div>
+  ${bad.length ? `<p class="warn">Overlaps the ${bad.map(b => b.replace("_", " ")).join(" and ")}. Move it onto open ground.</p>` : ""}
+  ${isXr ? "" : `<div class="row"><button class="btn" id="rl">⟲ 15°</button><button class="btn" id="rr">⟳ 15°</button><button class="btn" id="dup">Duplicate</button><button class="btn" id="del">Remove</button></div>`}`;
+  const bind = (id, f) => { const e = document.getElementById(id); if (e) e.addEventListener("change", () => { f(parseFloat(e.value)); commit(); }); };
+  bind("fx", v => it.x = v); bind("fz", v => it.z = v); bind("fy", v => it.yaw_deg = ((v % 360) + 360) % 360); bind("fs", v => it.scale = Math.max(0.1, v));
+  const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+  on("rl", () => rotate(-15)); on("rr", () => rotate(15)); on("del", remove);
+  on("dup", () => { const n = {...it, id: newId(it.asset), x: it.x + 2, z: it.z + 2}; state.items.push(n); selected = n.id; commit(); });
+}
+
+function list() {
+  const box = document.getElementById("list"); box.replaceChildren();
+  const rows = [{id: "__xr", label: "VR start", x: state.xr_start.x, z: state.xr_start.z}].concat(state.items.map(i => ({id: i.id, label: (CATALOG[i.asset] || {}).label || i.asset, x: i.x, z: i.z})));
+  for (const r of rows) {
+    const b = document.createElement("button"); b.className = selected === r.id ? "sel" : "";
+    b.innerHTML = `<span>${r.label}</span><span class="c">${r.x.toFixed(1)}, ${r.z.toFixed(1)}</span>`;
+    b.onclick = () => { selected = r.id; render(); }; box.append(b);
+  }
+}
+
+function exportJson() {
+  const out = {...state, example: undefined, exported: new Date().toISOString().slice(0, 19) + "Z",
+    items: state.items.map(i => ({...i, x: +i.x.toFixed(2), z: +i.z.toFixed(2), captured: !!(CATALOG[i.asset] || {}).captured,
+      footprint_m: {w: +footprint(i).w.toFixed(2), l: +footprint(i).l.toFixed(2)}}))};
+  return JSON.stringify(out, null, 2);
+}
+function render() { drawItems(); inspector(); list(); document.getElementById("json").value = exportJson(); }
+function commit() { save(); render(); }
+function newId(a) { let n = 1; while (state.items.some(i => i.id === `${a}-${n}`)) n++; return `${a}-${n}`; }
+function rotate(d) { const it = selected === "__xr" ? state.xr_start : state.items.find(i => i.id === selected); if (!it) return; it.yaw_deg = ((it.yaw_deg + d) % 360 + 360) % 360; commit(); }
+function remove() { if (!selected || selected === "__xr") return; state.items = state.items.filter(i => i.id !== selected); selected = null; commit(); }
+
+// palette
+const pal = document.getElementById("palette");
+for (const [k, c] of Object.entries(CATALOG)) {
+  const b = document.createElement("button"); b.className = "chip";
+  b.innerHTML = `<b><span class="dot" style="background:${c.color}"></span>${c.label}</b><small>${c.marker ? "marker" : c.w + " × " + c.l + " m"} · <span class="tag ${c.captured ? "cap" : "plan"}">${c.captured ? "captured" : "planned"}</span></small>`;
+  b.onclick = () => { const vb = svg.viewBox.baseVal; const it = {id: newId(k), asset: k, x: +(vb.x + vb.width / 2).toFixed(1), z: +(-(vb.y + vb.height / 2)).toFixed(1), yaw_deg: 0, scale: 1};
+    state.items.push(it); selected = it.id; commit(); };
+  pal.append(b);
+}
+
+// pointer: drag items, pan the board, show coordinates
+const pt = svg.createSVGPoint();
+const toWorld = (e) => { pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); return {x: p.x, z: -p.y}; };
+const snap = v => Math.round(v * 4) / 4;
+let drag = null;
+svg.addEventListener("pointerdown", e => {
+  const g = e.target.closest("[data-id]"), w = toWorld(e);
+  if (g) {
+    const id = g.getAttribute("data-id"), it = id === "__xr" ? state.xr_start : state.items.find(i => i.id === id);
+    selected = id; drag = {type: "item", it, dx: it.x - w.x, dz: it.z - w.z}; render();
+  } else { drag = {type: "pan", sx: e.clientX, sy: e.clientY, vb: {...svg.viewBox.baseVal}}; svg.classList.add("panning"); }
+  svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener("pointermove", e => {
+  const w = toWorld(e); document.getElementById("hud").textContent = `X ${w.x.toFixed(1)} m · Z ${w.z.toFixed(1)} m`;
+  if (!drag) return;
+  if (drag.type === "item") { drag.it.x = snap(w.x + drag.dx); drag.it.z = snap(w.z + drag.dz); drawItems(); }
+  else { const r = svg.getBoundingClientRect(), s = drag.vb.width / r.width; setVB(drag.vb.x - (e.clientX - drag.sx) * s, drag.vb.y - (e.clientY - drag.sy) * s, drag.vb.width); }
+});
+svg.addEventListener("pointerup", () => { if (drag && drag.type === "item") commit(); drag = null; svg.classList.remove("panning"); });
+svg.addEventListener("wheel", e => { e.preventDefault(); const w = toWorld(e); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, w.x, -w.z); }, {passive: false});
+function setVB(x, y, w) { svg.setAttribute("viewBox", `${x} ${y} ${w} ${w}`); }
+function zoom(f, cx, cy) { const vb = svg.viewBox.baseVal, nw = Math.min(90, Math.max(8, vb.width * f));
+  cx = cx ?? vb.x + vb.width / 2; cy = cy ?? vb.y + vb.height / 2; setVB(cx - (cx - vb.x) * nw / vb.width, cy - (cy - vb.y) * nw / vb.width, nw); }
+document.getElementById("zin").onclick = () => zoom(1 / 1.3); document.getElementById("zout").onclick = () => zoom(1.3);
+document.getElementById("zfit").onclick = () => setVB(-45, -45, 90);
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "q" || e.key === "Q") rotate(-15); else if (e.key === "e" || e.key === "E") rotate(15);
+  else if (e.key === "Delete" || e.key === "Backspace") remove();
+});
+
+// export / import
+const status = m => { const s = document.getElementById("status"); s.textContent = m; setTimeout(() => s.textContent = "", 3500); };
+document.getElementById("copy").onclick = () => {
+  const ta = document.getElementById("json");
+  navigator.clipboard.writeText(ta.value).then(() => status("Layout copied. Save it as Assets/Playground/layout.json."))
+    .catch(() => { ta.focus(); ta.select(); status("Copy is blocked here: the text is selected, press ⌘C / Ctrl+C."); });
+};
+document.getElementById("load").onclick = () => {
+  try { const d = JSON.parse(document.getElementById("json").value);
+    if (!d.items || !d.xr_start) throw new Error("missing items or xr_start");
+    state = {schema: d.schema || "temple-playground/1", units: "metres", frame: EXAMPLE.frame, xr_start: d.xr_start,
+             items: d.items.map(i => ({id: i.id, asset: i.asset, x: +i.x, z: +i.z, yaw_deg: +i.yaw_deg || 0, scale: +i.scale || 1}))};
+    selected = null; commit(); status("Layout loaded.");
+  } catch (err) { status("That text is not a playground layout (" + err.message + ")."); }
+};
+document.getElementById("reset").onclick = () => { state = structuredClone(EXAMPLE); selected = null; commit(); status("Example layout restored."); };
+
+drawFixed(); render();
+</script>

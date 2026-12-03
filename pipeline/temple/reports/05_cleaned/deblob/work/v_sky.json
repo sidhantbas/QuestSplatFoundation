@@ -1,0 +1,22 @@
+{
+ "input": "04_training/temple_core.ply",
+ "output": "05_cleaned/deblob/work/v_sky.ply",
+ "input_splats": 855494,
+ "removed": 2195,
+ "removed_pct": 0.25657690176669856,
+ "added_cap_splats": 0,
+ "output_splats": 853299,
+ "rules": [
+  "sky"
+ ],
+ "per_rule": {
+  "sky": {
+   "own": 2195,
+   "new_after_previous_rules": 2195
+  }
+ },
+ "attic_cap": null,
+ "removed_opacity_median": 0.2533673618753789,
+ "removed_weight_share_of_training_views": 0.008336873725056648,
+ "seconds": 0.8
+}

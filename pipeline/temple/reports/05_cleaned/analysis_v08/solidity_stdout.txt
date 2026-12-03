@@ -1,0 +1,22 @@
+building-flagged splats: 654435 of 670934
+{
+  "label": "v08",
+  "ply": "05_cleaned/temple_v08_region.ply",
+  "sky_rgb": [
+    0.9686,
+    0.9804,
+    1.0
+  ],
+  "building_splat_rule": "centre in footprint, height <= 2.00, largest axis <= 0.25",
+  "building_splats_flagged": 654435,
+  "building_pixels_total": 49489595,
+  "building_alpha_lt_0.9_pct_pooled": 13.765196502416316,
+  "building_alpha_lt_0.5_pct_pooled": 5.354812461083991,
+  "psnr_black_median": 9.248632022023482,
+  "psnr_sky_median": 14.269276149099738,
+  "psnr_sky_building_px_median": 17.954494389598313,
+  "void_px_total": 2081449,
+  "void_in_building_px_total": 553082,
+  "void_building_share_pct": 26.571969815258505,
+  "void_frac_of_building_pct_pooled": 1.1175722896903884
+}

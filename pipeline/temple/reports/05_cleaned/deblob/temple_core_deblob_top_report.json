@@ -1,0 +1,11 @@
+{
+ "input": "04_training/temple_core_deblob.ply",
+ "output": "04_training/temple_core_deblob_top.ply",
+ "input_splats": 858210,
+ "removed_attic": 4186,
+ "removed_wing": 4771,
+ "output_splats": 849253,
+ "cap_protected": 10109,
+ "attic_band": 17748,
+ "wing_band": 8744
+}

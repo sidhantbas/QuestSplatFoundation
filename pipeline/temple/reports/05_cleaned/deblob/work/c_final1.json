@@ -1,0 +1,56 @@
+{
+ "wing_top_aligned": 0.5082779945978758,
+ "input": "04_training/temple_core.ply",
+ "output": "05_cleaned/deblob/work/c_final1.ply",
+ "input_splats": 855494,
+ "removed": 12379,
+ "removed_pct": 1.4470002127425792,
+ "added_cap_splats": 13230,
+ "output_splats": 856345,
+ "rules": [
+  "sky",
+  "attic",
+  "above",
+  "cap"
+ ],
+ "per_rule": {
+  "sky": {
+   "own": 3070,
+   "new_after_previous_rules": 3070
+  },
+  "attic": {
+   "own": 11300,
+   "new_after_previous_rules": 9233
+  },
+  "above": {
+   "own": 5088,
+   "new_after_previous_rules": 76
+  }
+ },
+ "attic_cap": {
+  "splats": 13230,
+  "stone_rgb": [
+   0.42,
+   0.423,
+   0.395
+  ],
+  "spacing_units": 0.018,
+  "inset_units": 0.03,
+  "plane": {
+   "c": 1.8275,
+   "a": 0.02,
+   "b": 0.1
+  },
+  "footprint_u": [
+   -1.3175,
+   1.375
+  ],
+  "footprint_f": [
+   -0.8675,
+   0.795
+  ]
+ },
+ "removed_opacity_median": 0.24427105080008396,
+ "removed_weight_share_of_training_views": 0.017464706674218178,
+ "seconds": 1.2
+}

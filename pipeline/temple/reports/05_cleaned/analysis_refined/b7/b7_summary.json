@@ -1,0 +1,109 @@
+{
+  "psnr_median_v08b": 20.6876154040864,
+  "psnr_median_refined": 23.01400993728427,
+  "psnr_worst5_v08b": [
+    [
+      "col_1926",
+      9.54226495025826
+    ],
+    [
+      "col_1872",
+      13.862466473485583
+    ],
+    [
+      "col_1854",
+      14.09781253211838
+    ],
+    [
+      "raw_0880",
+      14.291584082884492
+    ],
+    [
+      "col_1944",
+      16.585055869000463
+    ]
+  ],
+  "psnr_worst5_refined": [
+    [
+      "col_1926",
+      9.406827971205837
+    ],
+    [
+      "col_1872",
+      13.09557956337888
+    ],
+    [
+      "col_1854",
+      13.581622018145097
+    ],
+    [
+      "raw_0090",
+      15.771004031752247
+    ],
+    [
+      "raw_0138",
+      15.843518118334604
+    ]
+  ],
+  "solidity_v08b": {
+    "all": 8.205694056231502,
+    "floor": 19.52673095056679,
+    "walls": 3.2736587982696155
+  },
+  "solidity_refined": {
+    "all": 1.865646420613682,
+    "floor": 1.6372251075047513,
+    "walls": 1.9651586808808406
+  },
+  "splats_v08b": 717109,
+  "splats_refined": 1000000,
+  "outside_region_v08b": {
+    "count": 156,
+    "share_pct": 0.02175401507999481,
+    "opacity_weighted_pct": 0.006224488465036131
+  },
+  "outside_region_refined": {
+    "count": 29792,
+    "share_pct": 2.9792,
+    "opacity_weighted_pct": 3.818256579436486
+  },
+  "zoom_crops": [
+    {
+      "crop": "column edge against the sky",
+      "frame": "raw_0546",
+      "tenengrad_real": 0.02530977688729763,
+      "tenengrad_v08b": 0.0047016936662385945,
+      "tenengrad_refined": 0.004463242032136568,
+      "psnr_v08b": 28.48275590454233,
+      "psnr_refined": 27.531139825819682
+    },
+    {
+      "crop": "coffered dome",
+      "frame": "raw_0904",
+      "tenengrad_real": 0.029290640726685524,
+      "tenengrad_v08b": 0.028270406551618128,
+      "tenengrad_refined": 0.02561747634026897,
+      "psnr_v08b": 20.41039225458374,
+      "psnr_refined": 28.061329166753644
+    },
+    {
+      "crop": "stage door",
+      "frame": "raw_0904",
+      "tenengrad_real": 0.050762467086315155,
+      "tenengrad_v08b": 0.06010819924216873,
+      "tenengrad_refined": 0.04966544418329316,
+      "psnr_v08b": 22.739675157458656,
+      "psnr_refined": 24.320617007873317
+    },
+    {
+      "crop": "plaza floor",
+      "frame": "raw_0832",
+      "tenengrad_real": 0.05286043882369995,
+      "tenengrad_v08b": 0.03145235098359331,
+      "tenengrad_refined": 0.03362981526112219,
+      "psnr_v08b": 13.207318502836527,
+      "psnr_refined": 24.226121706292393
+    }
+  ],
+  "zoom_sharper_count": 1
+}

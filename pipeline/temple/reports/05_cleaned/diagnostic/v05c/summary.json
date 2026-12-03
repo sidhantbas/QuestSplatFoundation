@@ -1,0 +1,31 @@
+{
+  "label": "v05c",
+  "ply": "05_cleaned/diagnostic/temple_v05_isolated_REJECTED_croptop.ply",
+  "frames": [
+    "raw_0832",
+    "raw_0209",
+    "col_1908",
+    "raw_0736",
+    "col_2016",
+    "col_2034",
+    "raw_0448",
+    "raw_0760"
+  ],
+  "sky_rgb": [
+    0.9686,
+    0.9804,
+    1.0
+  ],
+  "building_splat_rule": "centre in footprint, height <= 2.00, largest axis <= 0.25",
+  "building_splats_flagged": 714818,
+  "building_pixels_total": 8411603,
+  "building_alpha_lt_0.9_pct_pooled": 7.552817221640156,
+  "building_alpha_lt_0.5_pct_pooled": 1.542571612093438,
+  "psnr_black_median": 6.760929579210549,
+  "psnr_sky_median": 21.070239780945027,
+  "psnr_sky_building_px_median": 20.294627627023452,
+  "void_px_total": 171238,
+  "void_in_building_px_total": 71,
+  "void_building_share_pct": 0.04146275943423773,
+  "void_frac_of_building_pct_pooled": 0.0008440721703104629
+}

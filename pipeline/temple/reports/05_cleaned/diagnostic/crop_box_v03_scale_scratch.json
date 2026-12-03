@@ -1,0 +1,88 @@
+{
+  "description": "Play-area crop box in the level (gravity-aligned) frame of the temple COLMAP model. aligned = (p_colmap - centre) @ axes.T ; p_colmap = aligned @ axes + centre. Rows of axes: axis1, axis2, up (unit vectors in COLMAP coordinates). Scene units = COLMAP units.",
+  "colmap_model": "03_colmap/sparse_with_colonnade_txt/0",
+  "centre_colmap": [
+    0.410435859511036,
+    -0.6431371767031662,
+    0.9924631434460093
+  ],
+  "axes_rows_axis1_axis2_up_colmap": [
+    [
+      -0.9369279495831806,
+      -0.07006497549886902,
+      -0.3424279727157232
+    ],
+    [
+      0.3484848991049937,
+      -0.11182264405358444,
+      -0.93062020791118
+    ],
+    [
+      0.02691268075906837,
+      -0.9912550607614613,
+      0.1291863465276119
+    ]
+  ],
+  "min_aligned": [
+    -6.375176838273605,
+    -5.214672597263155,
+    -1.160325257308123
+  ],
+  "max_aligned": [
+    7.466788239387086,
+    6.638684041107076,
+    2.4
+  ],
+  "size_aligned": [
+    13.841965077660692,
+    11.853356638370231,
+    3.560325257308123
+  ],
+  "ground_aligned": -0.910325257308123,
+  "top_rule": "fixed top 2.4000 (arch top + ~0.5); previous top 4.0691 came from the 99.5th-percentile rule and was set by tree canopies",
+  "horizontal_rule": "camera bounding box expanded by 1.50 units on every side",
+  "bottom_rule": "ground -0.9103 - 0.25",
+  "corners_colmap": [
+    [
+      4.5350551056754655,
+      1.5368361934071912,
+      7.8784835397586965
+    ],
+    [
+      4.630873002723847,
+      -1.9923542358563375,
+      8.338428952200312
+    ],
+    [
+      8.665770897853424,
+      0.21136251319452481,
+      -3.152489679486775
+    ],
+    [
+      8.761588794901805,
+      -3.317827916069004,
+      -2.6925442670451587
+    ],
+    [
+      -8.433868852739156,
+      0.5669992493846945,
+      3.1386074998135083
+    ],
+    [
+      -8.338050955690775,
+      -2.9621911798788343,
+      3.598552912255124
+    ],
+    [
+      -4.3031530605612,
+      -0.758474430827972,
+      -7.892365719431961
+    ],
+    [
+      -4.207335163512818,
+      -4.287664860091501,
+      -7.432420306990345
+    ]
+  ],
+  "arch_top_aligned_from_colmap_points": 1.8897470204282139
+}

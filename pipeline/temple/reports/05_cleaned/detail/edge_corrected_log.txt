@@ -1,0 +1,3 @@
+temple_refined_cut {"recall": 0.8199, "precision": 0.8708, "f1": 0.8304, "psnr": 22.677, "colour_gain_spread": 0.1069}
+temple_detail_cut {"recall": 0.8728, "precision": 0.8467, "f1": 0.8602, "psnr": 22.5196, "colour_gain_spread": 0.1224}
+SCORES_DONE

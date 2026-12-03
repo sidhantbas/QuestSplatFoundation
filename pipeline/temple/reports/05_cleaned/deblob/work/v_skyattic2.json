@@ -1,0 +1,50 @@
+{
+ "input": "04_training/temple_core.ply",
+ "output": "05_cleaned/deblob/work/v_skyattic2.ply",
+ "input_splats": 855494,
+ "removed": 10517,
+ "removed_pct": 1.2293481894671383,
+ "added_cap_splats": 13230,
+ "output_splats": 858207,
+ "rules": [
+  "sky",
+  "attic",
+  "cap"
+ ],
+ "per_rule": {
+  "sky": {
+   "own": 3070,
+   "new_after_previous_rules": 3070
+  },
+  "attic": {
+   "own": 8684,
+   "new_after_previous_rules": 7447
+  }
+ },
+ "attic_cap": {
+  "splats": 13230,
+  "stone_rgb": [
+   0.42,
+   0.423,
+   0.395
+  ],
+  "spacing_units": 0.018,
+  "inset_units": 0.03,
+  "plane": {
+   "c": 1.8274999999999997,
+   "a": 0.019999999999999997,
+   "b": 0.1
+  },
+  "footprint_u": [
+   -1.3175,
+   1.3749999999999998
+  ],
+  "footprint_f": [
+   -0.8675,
+   0.795
+  ]
+ },
+ "removed_opacity_median": 0.26333586815987403,
+ "removed_weight_share_of_training_views": 0.016839779913425446,
+ "seconds": 1.0
+}

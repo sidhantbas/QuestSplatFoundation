@@ -1,0 +1,19 @@
+{
+  "image": "site_map.png",
+  "width_px": 2048,
+  "height_px": 2048,
+  "m_per_px": 0.0439453125,
+  "cx": 1024.0,
+  "cy": 1024.0,
+  "mapping": "X_m = (px - cx) * m_per_px ; Z_m = (cy - py) * m_per_px ; Unity Y up, arch opening faces +Z (image up)",
+  "extent_m": [
+    -45.0,
+    45.0
+  ],
+  "xr_origin_unity": [
+    0.0,
+    0.0,
+    19.522000000000002
+  ],
+  "metres_per_unit": 8.23
+}

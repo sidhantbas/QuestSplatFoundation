@@ -1,0 +1,11 @@
+{
+  "pass": "needles",
+  "input": "05_cleaned/temple_v02_opacity.ply",
+  "output": "05_cleaned/temple_v04_needles.ply",
+  "splats_in": 862030,
+  "rule": "remove largest/middle axis > 100",
+  "removed": 18862,
+  "removed_pct": 2.1880909017087573,
+  "splats_out": 843168,
+  "output_bytes": 198989199
+}

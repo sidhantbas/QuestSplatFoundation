@@ -1,0 +1,23 @@
+{
+ "wing_top_aligned": 0.4998595274886473,
+ "input": "04_training/temple_detail_core.ply",
+ "output": "04_training/temple_detail_core_deblob_skyonly.ply",
+ "input_splats": 1694361,
+ "removed": 4067,
+ "removed_pct": 0.2400314926984273,
+ "added_cap_splats": 0,
+ "output_splats": 1690294,
+ "rules": [
+  "sky"
+ ],
+ "per_rule": {
+  "sky": {
+   "own": 4067,
+   "new_after_previous_rules": 4067
+  }
+ },
+ "attic_cap": null,
+ "removed_opacity_median": 0.3175381402263133,
+ "removed_weight_share_of_training_views": 0.011407621204853058,
+ "seconds": 2.0
+}

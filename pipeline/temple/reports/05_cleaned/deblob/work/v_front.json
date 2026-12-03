@@ -1,0 +1,22 @@
+{
+ "input": "04_training/temple_core.ply",
+ "output": "05_cleaned/deblob/work/v_front.ply",
+ "input_splats": 855494,
+ "removed": 8760,
+ "removed_pct": 1.0239697765267788,
+ "added_cap_splats": 0,
+ "output_splats": 846734,
+ "rules": [
+  "front"
+ ],
+ "per_rule": {
+  "front": {
+   "own": 8760,
+   "new_after_previous_rules": 8760
+  }
+ },
+ "attic_cap": null,
+ "removed_opacity_median": 0.04203468153017436,
+ "removed_weight_share_of_training_views": 0.0795302614569664,
+ "seconds": 0.7
+}

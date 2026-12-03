@@ -1,0 +1,60 @@
+{
+  "src": "05_cleaned/temple_v06_croptop.ply",
+  "out": "05_cleaned/temple_v08_region.ply",
+  "src_splats": 828138,
+  "building_frame": {
+    "origin_level": [
+      0.6694439346528589,
+      -0.54978819499138,
+      -0.910325257308123
+    ],
+    "u_level": [
+      0.9855689093832802,
+      -0.16927470235404798,
+      -0.0
+    ],
+    "f_level": [
+      0.16927470235404798,
+      0.9855689093832802,
+      -0.0
+    ],
+    "yaw_vs_level_axis1_deg": -9.745651407160896
+  },
+  "boxes_building_frame": {
+    "arch": {
+      "u": [
+        -1.5476,
+        1.5508
+      ],
+      "f": [
+        -1.0596,
+        1.3713
+      ],
+      "h": [
+        -1.160325257308123,
+        2.0
+      ]
+    },
+    "wings": {
+      "u": [
+        -3.8555,
+        3.8585
+      ],
+      "f": [
+        -0.5059,
+        0.6229
+      ],
+      "h": [
+        -1.160325257308123,
+        2.0
+      ]
+    }
+  },
+  "margin": 0.1,
+  "top": 2.0,
+  "ground_layer_rule": "-0.04 <= h-S <= 0.05, S <= ground+0.35, no object cells, DC saturation <= 0.15",
+  "region_splats": 553993,
+  "ground_layer_splats": 81952,
+  "v08_splats": 635945,
+  "dropped": 192193
+}

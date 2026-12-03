@@ -1,0 +1,14 @@
+v06 828138, v07a 668780, removed 159358
+top cornice band 1.12-1.34 (peak 1.25); attic restore 7910 splats
+surface map (278, 238) cells, object cells excluded 4615; removed layer splats (restore candidates) 17768
+  raw_0520: floor px 210569, hole px 56145, layer splats hit 120
+region 'walkway beside the colonnade': 19 cells, restores 343 splats
+  raw_0832: floor px 164703, hole px 24016, layer splats hit 851
+  raw_0040: floor px 190961, hole px 59130, layer splats hit 1802
+  raw_0857: floor px 122658, hole px 60767, layer splats hit 243
+  raw_0880: floor px 69925, hole px 19652, layer splats hit 76
+region 'front plaza and lower steps': 164 cells, restores 5171 splats
+  raw_0616: floor px 363148, hole px 140007, layer splats hit 1507
+  raw_0640: floor px 244465, hole px 20428, layer splats hit 361
+region 'in front of the side steps': 100 cells, restores 1898 splats
+wrote 05_cleaned/temple_v07b_repaired.ply: 684102 splats

@@ -1,0 +1,29 @@
+var path = "Assets/Characters/ActionMan/action_man_3d_model.fbx";
+var go = (UnityEngine.GameObject)UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path)); go.name = "ActionMan";
+var smr = go.GetComponentInChildren<UnityEngine.SkinnedMeshRenderer>(); var anim = go.GetComponent<UnityEngine.Animator>();
+UnityEngine.Vector3 P(UnityEngine.HumanBodyBones b) => anim.GetBoneTransform(b).position;
+float Seg(UnityEngine.Vector3 p, UnityEngine.Vector3 a, UnityEngine.Vector3 b) { var ab = b - a; float t = UnityEngine.Mathf.Clamp01(UnityEngine.Vector3.Dot(p - a, ab) / ab.sqrMagnitude); return (p - (a + t * ab)).magnitude; }
+float ArmDist(UnityEngine.Vector3 w, bool right) {
+  var H = UnityEngine.HumanBodyBones.LeftShoulder; 
+  UnityEngine.HumanBodyBones sh = right ? UnityEngine.HumanBodyBones.RightShoulder : UnityEngine.HumanBodyBones.LeftShoulder, ua = right ? UnityEngine.HumanBodyBones.RightUpperArm : UnityEngine.HumanBodyBones.LeftUpperArm, la = right ? UnityEngine.HumanBodyBones.RightLowerArm : UnityEngine.HumanBodyBones.LeftLowerArm, ha = right ? UnityEngine.HumanBodyBones.RightHand : UnityEngine.HumanBodyBones.LeftHand;
+  float best = 1e9f;
+  best = UnityEngine.Mathf.Min(best, Seg(w, P(sh), P(ua)) - 0.13f);
+  best = UnityEngine.Mathf.Min(best, Seg(w, P(ua), P(la)) - 0.105f);
+  best = UnityEngine.Mathf.Min(best, Seg(w, P(la), P(ha)) - 0.081f);
+  var fingers = right ? new[] { UnityEngine.HumanBodyBones.RightThumbProximal, UnityEngine.HumanBodyBones.RightIndexProximal, UnityEngine.HumanBodyBones.RightMiddleProximal, UnityEngine.HumanBodyBones.RightRingProximal, UnityEngine.HumanBodyBones.RightLittleProximal } : new[] { UnityEngine.HumanBodyBones.LeftThumbProximal, UnityEngine.HumanBodyBones.LeftIndexProximal, UnityEngine.HumanBodyBones.LeftMiddleProximal, UnityEngine.HumanBodyBones.LeftRingProximal, UnityEngine.HumanBodyBones.LeftLittleProximal };
+  foreach (var f in fingers) { var ft = anim.GetBoneTransform(f); if (!ft) continue; var tip = ft; while (tip.childCount > 0) tip = tip.GetChild(0); best = UnityEngine.Mathf.Min(best, Seg(w, P(ha), ft.position) - 0.049f); best = UnityEngine.Mathf.Min(best, Seg(w, ft.position, tip.position) - 0.029f); }
+  return best; }
+var bones = smr.bones; var idx = new System.Collections.Generic.Dictionary<UnityEngine.Transform, int>(); for (int i = 0; i < bones.Length; i++) idx[bones[i]] = i;
+int rUp = idx[anim.GetBoneTransform(UnityEngine.HumanBodyBones.RightUpperLeg)], lUp = idx[anim.GetBoneTransform(UnityEngine.HumanBodyBones.LeftUpperLeg)], hipsI = idx[anim.GetBoneTransform(UnityEngine.HumanBodyBones.Hips)];
+float hipY = P(UnityEngine.HumanBodyBones.Hips).y;
+var mesh = UnityEngine.Object.Instantiate(smr.sharedMesh); mesh.name = "action_man_fixed_weights"; var v = mesh.vertices; var bw = mesh.boneWeights; int fixedN = 0;
+for (int i = 0; i < v.Length; i++) { var w = smr.transform.TransformPoint(v[i]);
+ var b = bw[i]; int[] bi = { b.boneIndex0, b.boneIndex1, b.boneIndex2, b.boneIndex3 }; float[] wt = { b.weight0, b.weight1, b.weight2, b.weight3 }; bool ch = false;
+ for (int j = 0; j < 4; j++) { if (wt[j] <= 0) continue; var nm = bones[bi[j]].name; bool right = nm.Contains("Right") && (nm.Contains("Arm") || nm.Contains("Hand")); bool left = nm.Contains("Left") && (nm.Contains("Arm") || nm.Contains("Hand")); if (!right && !left) continue;
+  if (ArmDist(w, right) > 0f) { int tgt = w.y < hipY + 0.032f ? (right ? rUp : lUp) : hipsI; int k = System.Array.IndexOf(bi, tgt); if (k >= 0 && k != j) { wt[k] += wt[j]; wt[j] = 0; } else bi[j] = tgt; ch = true; } }
+ if (ch) { fixedN++; float sum = wt[0] + wt[1] + wt[2] + wt[3]; var o = new System.Collections.Generic.List<(int, float)>(); for (int j = 0; j < 4; j++) o.Add((bi[j], wt[j] / sum)); o.Sort((x, y) => y.Item2.CompareTo(x.Item2)); bw[i] = new UnityEngine.BoneWeight { boneIndex0 = o[0].Item1, weight0 = o[0].Item2, boneIndex1 = o[1].Item1, weight1 = o[1].Item2, boneIndex2 = o[2].Item1, weight2 = o[2].Item2, boneIndex3 = o[3].Item1, weight3 = o[3].Item2 }; } }
+mesh.boneWeights = bw;
+var ap = "Assets/Characters/ActionMan/action_man_fixed_weights.asset"; var existing = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(ap); if (existing) { UnityEditor.EditorUtility.CopySerialized(mesh, existing); mesh = existing; } else UnityEditor.AssetDatabase.CreateAsset(mesh, ap);
+smr.sharedMesh = mesh; go.transform.localScale = UnityEngine.Vector3.one;
+UnityEditor.PrefabUtility.SaveAsPrefabAsset(go, "Assets/Characters/ActionMan/ActionMan.prefab"); UnityEngine.Object.DestroyImmediate(go); UnityEditor.AssetDatabase.SaveAssets();
+return $"vertices fixed={fixedN} of {v.Length}";

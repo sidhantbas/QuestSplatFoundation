@@ -1,0 +1,9 @@
+{
+  "behind the building": 5058,
+  "building edge zone (outside footprint box, inside building rectangle)": 6390,
+  "outer fringe (>2.5 units from building)": 25907,
+  "BUILDING FOOTPRINT below 1.95": 68441,
+  "plaza (beyond wing ends, seen through colonnade)": 18514,
+  "front steps / front plaza": 28821,
+  "sky above (above building top 1.95)": 6227
+}

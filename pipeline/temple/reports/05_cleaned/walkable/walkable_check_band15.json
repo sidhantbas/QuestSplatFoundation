@@ -1,0 +1,41 @@
+{
+ "walkable_cells": 86185,
+ "solid_splat_floor_pct": 24.92080988571097,
+ "cells": 12916,
+ "median_abs_err_m": 0.07261498570733238,
+ "p90_abs_err_m": 0.559959998132399,
+ "mean_signed_err_m": 0.09291571472109175,
+ "within_5cm_pct": 41.073087643233194,
+ "zones": {
+  "colonnade wings (|X| > 12.5)": {
+   "cells": 8704,
+   "median_abs_err_m": 0.06766064602834376,
+   "p90_abs_err_m": 0.6832611663361602,
+   "within_5cm_pct": 41.854319852941174
+  },
+  "stage / niche (|X| < 8.5, Z < 12)": {
+   "cells": 1881,
+   "median_abs_err_m": 0.04892189502970723,
+   "p90_abs_err_m": 0.331664545537933,
+   "within_5cm_pct": 50.505050505050505
+  },
+  "terrace (Z > 12)": {
+   "cells": 1156,
+   "median_abs_err_m": 0.12127331554620469,
+   "p90_abs_err_m": 0.46953967239915073,
+   "within_5cm_pct": 26.3840830449827
+  },
+  "flat floors (no stair boxes, > 1 m from columns)": {
+   "cells": 8030,
+   "median_abs_err_m": 0.07725671469870576,
+   "p90_abs_err_m": 0.6410403299343671,
+   "within_5cm_pct": 39.42714819427148
+  },
+  "stairs (fitted stair boxes)": {
+   "cells": 2652,
+   "median_abs_err_m": 0.05701781987954746,
+   "p90_abs_err_m": 0.27217881083270196,
+   "within_5cm_pct": 45.211161387631975
+  }
+ }
+}

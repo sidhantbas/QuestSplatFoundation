@@ -1,0 +1,22 @@
+{
+ "input": "04_training/temple_core.ply",
+ "output": "05_cleaned/deblob/work/v_faint.ply",
+ "input_splats": 855494,
+ "removed": 11817,
+ "removed_pct": 1.3813071745681444,
+ "added_cap_splats": 0,
+ "output_splats": 843677,
+ "rules": [
+  "faint"
+ ],
+ "per_rule": {
+  "faint": {
+   "own": 11817,
+   "new_after_previous_rules": 11817
+  }
+ },
+ "attic_cap": null,
+ "removed_opacity_median": 0.03404930870623127,
+ "removed_weight_share_of_training_views": 0.026178311556577682,
+ "seconds": 0.8
+}

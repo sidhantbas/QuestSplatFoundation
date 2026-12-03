@@ -1,0 +1,25 @@
+{
+  "pass": "crop",
+  "input": "04_training/temple_master.ply",
+  "output": "05_cleaned/temple_v01_crop.ply",
+  "splats_in": 1000000,
+  "highest_point_p99.5": 3.569103276005503,
+  "top_used": 4.069103276005503,
+  "box_min": [
+    -6.375176838273605,
+    -5.214672597263155,
+    -1.160325257308123
+  ],
+  "box_max": [
+    7.466788239387086,
+    6.638684041107076,
+    4.069103276005503
+  ],
+  "outside_horizontal": 103897,
+  "below_bottom": 9157,
+  "above_top": 799,
+  "removed": 113853,
+  "removed_pct": 11.3853,
+  "splats_out": 886147,
+  "output_bytes": 209132243
+}

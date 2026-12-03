@@ -1,0 +1,1 @@
+temple_detail_cut {"recall": 0.8801, "precision": 0.8201, "f1": 0.8348, "psnr": 20.2176, "colour_gain_spread": 0.1756}

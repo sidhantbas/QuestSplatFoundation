@@ -1,0 +1,62 @@
+{
+  "src": "05_cleaned/temple_v06_croptop.ply",
+  "out": "05_cleaned/temple_v08_region.ply",
+  "src_splats": 828138,
+  "building_frame": {
+    "origin_level": [
+      0.6694439346528589,
+      -0.54978819499138,
+      -0.910325257308123
+    ],
+    "u_level": [
+      0.9855689093832802,
+      -0.16927470235404798,
+      -0.0
+    ],
+    "f_level": [
+      0.16927470235404798,
+      0.9855689093832802,
+      -0.0
+    ],
+    "yaw_vs_level_axis1_deg": -9.745651407160896
+  },
+  "boxes_building_frame": {
+    "arch": {
+      "u": [
+        -1.5476,
+        1.5508
+      ],
+      "f": [
+        -1.0596,
+        1.3713
+      ],
+      "h": [
+        -1.160325257308123,
+        2.0
+      ]
+    },
+    "wings": {
+      "u": [
+        -3.8555,
+        3.8585
+      ],
+      "f": [
+        -0.5059,
+        0.6229
+      ],
+      "h": [
+        -1.160325257308123,
+        2.0
+      ]
+    }
+  },
+  "margin": 0.1,
+  "top": 2.0,
+  "ground_layer_rule": "-0.05 <= h-S <= 0.06, S <= ground+0.35, not in an object cluster (opacity mass > 2 above S+0.05) of <= 60 cells, DC saturation <= 0.2",
+  "large_splat_rule": "largest axis > 0.25 kept if centre within region grown by 1.0 x largest axis",
+  "region_splats": 554194,
+  "large_overlap_splats": 201,
+  "ground_layer_splats": 116740,
+  "v08_splats": 670934,
+  "dropped": 157204
+}

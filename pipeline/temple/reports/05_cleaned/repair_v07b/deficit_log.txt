@@ -1,0 +1,22 @@
+missing splats by category: floor 47394, walls/roof 7558, other 89084
+{
+  "floor_px": {
+    "total_lost_px": 1693620,
+    "share_pct": {
+      "no missing splat dominant": 4.7,
+      "missing floor (footprint)": 71.9,
+      "missing walls/columns/roof": 0.1,
+      "missing other": 23.4
+    }
+  },
+  "walls_px": {
+    "total_lost_px": 488333,
+    "share_pct": {
+      "no missing splat dominant": 4.2,
+      "missing floor (footprint)": 9.5,
+      "missing walls/columns/roof": 21.4,
+      "missing other": 65.0
+    }
+  }
+}
+ATTRIB_DONE

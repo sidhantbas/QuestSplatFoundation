@@ -1,0 +1,14 @@
+{
+  "schema": "temple-playground/1",
+  "units": "metres",
+  "frame": "Unity world of Assets/Scenes/Temple.unity: X right, Z towards the plaza (arch opening faces +Z), Y up, y = 0 is the upper plaza terrace",
+  "xr_start": {"x": 0, "z": 19.52, "yaw_deg": 180},
+  "items": [
+    {"id": "truck-1", "asset": "truck", "x": -22.0, "z": 31.0, "yaw_deg": 90, "scale": 1},
+    {"id": "bench-1", "asset": "bench", "x": -6.0, "z": 24.0, "yaw_deg": 180, "scale": 1},
+    {"id": "bench-2", "asset": "bench", "x": 6.0, "z": 24.0, "yaw_deg": 180, "scale": 1},
+    {"id": "lamp-1", "asset": "lamp", "x": -9.0, "z": 15.0, "yaw_deg": 0, "scale": 1},
+    {"id": "lamp-2", "asset": "lamp", "x": 9.0, "z": 15.0, "yaw_deg": 0, "scale": 1},
+    {"id": "viewpoint-1", "asset": "viewpoint", "x": 0, "z": 40.0, "yaw_deg": 180, "scale": 1}
+  ]
+}

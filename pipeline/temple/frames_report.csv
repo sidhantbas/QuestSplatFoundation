@@ -1,0 +1,973 @@
+frame_file,index,timestamp_s,timestamp,sharpness,window,status,reason,dup_mad_vs_prev_kept
+raw_0001.jpg,0,0.0,00:00.00,1908.58,0,dropped,not sharpest in window,
+raw_0002.jpg,1,0.6,00:00.60,1927.01,0,kept,,
+raw_0003.jpg,2,1.2,00:01.20,1922.0,0,dropped,not sharpest in window,
+raw_0004.jpg,3,1.8,00:01.80,1925.52,1,dropped,not sharpest in window,
+raw_0005.jpg,4,2.4,00:02.40,1942.31,1,kept,,17.41
+raw_0006.jpg,5,3.0,00:03.00,1922.45,1,dropped,not sharpest in window,
+raw_0007.jpg,6,3.6,00:03.60,1954.45,2,dropped,not sharpest in window,
+raw_0008.jpg,7,4.2,00:04.20,1966.11,2,dropped,not sharpest in window,
+raw_0009.jpg,8,4.8,00:04.80,1989.58,2,kept,,44.0
+raw_0010.jpg,9,5.4,00:05.40,2020.89,3,dropped,not sharpest in window,
+raw_0011.jpg,10,6.0,00:06.00,2066.27,3,kept,,26.29
+raw_0012.jpg,11,6.6,00:06.60,2052.63,3,dropped,not sharpest in window,
+raw_0013.jpg,12,7.2,00:07.20,1966.79,4,kept,,15.42
+raw_0014.jpg,13,7.8,00:07.80,1893.61,4,dropped,not sharpest in window,
+raw_0015.jpg,14,8.4,00:08.40,1792.75,4,dropped,not sharpest in window,
+raw_0016.jpg,15,9.0,00:09.00,1700.34,5,dropped,not sharpest in window,
+raw_0017.jpg,16,9.6,00:09.60,1716.64,5,kept,,53.87
+raw_0018.jpg,17,10.2,00:10.20,1698.51,5,dropped,not sharpest in window,
+raw_0019.jpg,18,10.8,00:10.80,1588.18,6,kept,,42.31
+raw_0020.jpg,19,11.4,00:11.40,1484.2,6,dropped,not sharpest in window,
+raw_0021.jpg,20,12.0,00:12.00,1329.51,6,dropped,not sharpest in window,
+raw_0022.jpg,21,12.6,00:12.60,1180.0,7,kept,,45.06
+raw_0023.jpg,22,13.2,00:13.20,1012.38,7,dropped,not sharpest in window,
+raw_0024.jpg,23,13.8,00:13.80,860.9,7,dropped,not sharpest in window,
+raw_0025.jpg,24,14.4,00:14.40,806.37,8,kept,,40.78
+raw_0026.jpg,25,15.0,00:15.00,764.14,8,dropped,not sharpest in window,
+raw_0027.jpg,26,15.6,00:15.60,743.37,8,dropped,not sharpest in window,
+raw_0028.jpg,27,16.2,00:16.20,742.99,9,kept,,19.13
+raw_0029.jpg,28,16.8,00:16.80,738.18,9,dropped,not sharpest in window,
+raw_0030.jpg,29,17.4,00:17.40,715.29,9,dropped,not sharpest in window,
+raw_0031.jpg,30,18.0,00:18.00,1040.18,10,dropped,not sharpest in window,
+raw_0032.jpg,31,18.6,00:18.60,1244.29,10,dropped,not sharpest in window,
+raw_0033.jpg,32,19.2,00:19.20,1276.44,10,kept,,73.12
+raw_0034.jpg,33,19.8,00:19.80,1193.49,11,kept,,29.2
+raw_0035.jpg,34,20.4,00:20.40,1101.91,11,dropped,not sharpest in window,
+raw_0036.jpg,35,21.0,00:21.00,1139.6,11,dropped,not sharpest in window,
+raw_0037.jpg,36,21.6,00:21.60,1275.9,12,dropped,not sharpest in window,
+raw_0038.jpg,37,22.2,00:22.20,1421.33,12,dropped,not sharpest in window,
+raw_0039.jpg,38,22.8,00:22.80,1431.29,12,kept,,60.75
+raw_0040.jpg,39,23.4,00:23.40,1333.58,13,kept,,18.41
+raw_0041.jpg,40,24.0,00:24.00,1179.78,13,dropped,not sharpest in window,
+raw_0042.jpg,41,24.6,00:24.60,1027.62,13,dropped,not sharpest in window,
+raw_0043.jpg,42,25.2,00:25.20,874.6,14,kept,,38.08
+raw_0044.jpg,43,25.8,00:25.80,810.55,14,dropped,not sharpest in window,
+raw_0045.jpg,44,26.4,00:26.40,826.13,14,dropped,not sharpest in window,
+raw_0046.jpg,45,27.0,00:27.00,860.57,15,kept,,35.11
+raw_0047.jpg,46,27.6,00:27.60,858.25,15,dropped,not sharpest in window,
+raw_0048.jpg,47,28.2,00:28.20,832.64,15,dropped,not sharpest in window,
+raw_0049.jpg,48,28.8,00:28.80,797.99,16,kept,,25.58
+raw_0050.jpg,49,29.4,00:29.40,796.72,16,dropped,not sharpest in window,
+raw_0051.jpg,50,30.0,00:30.00,762.37,16,dropped,not sharpest in window,
+raw_0052.jpg,51,30.6,00:30.60,727.07,17,kept,,26.25
+raw_0053.jpg,52,31.2,00:31.20,684.8,17,dropped,not sharpest in window,
+raw_0054.jpg,53,31.8,00:31.80,573.22,17,dropped,not sharpest in window,
+raw_0055.jpg,54,32.4,00:32.40,449.84,18,dropped,not sharpest in window,
+raw_0056.jpg,55,33.0,00:33.00,553.5,18,dropped,not sharpest in window,
+raw_0057.jpg,56,33.6,00:33.60,637.71,18,kept,,83.41
+raw_0058.jpg,57,34.2,00:34.20,749.18,19,dropped,not sharpest in window,
+raw_0059.jpg,58,34.8,00:34.80,816.32,19,dropped,not sharpest in window,
+raw_0060.jpg,59,35.4,00:35.40,848.16,19,kept,,27.99
+raw_0061.jpg,60,36.0,00:36.00,882.42,20,kept,,11.78
+raw_0062.jpg,61,36.6,00:36.60,856.19,20,dropped,not sharpest in window,
+raw_0063.jpg,62,37.2,00:37.20,790.0,20,dropped,not sharpest in window,
+raw_0064.jpg,63,37.8,00:37.80,764.94,21,kept,,16.28
+raw_0065.jpg,64,38.4,00:38.40,734.95,21,dropped,not sharpest in window,
+raw_0066.jpg,65,39.0,00:39.00,682.13,21,dropped,not sharpest in window,
+raw_0067.jpg,66,39.6,00:39.60,674.14,22,kept,,18.68
+raw_0068.jpg,67,40.2,00:40.20,644.2,22,dropped,not sharpest in window,
+raw_0069.jpg,68,40.8,00:40.80,600.89,22,dropped,not sharpest in window,
+raw_0070.jpg,69,41.4,00:41.40,638.03,23,dropped,not sharpest in window,
+raw_0071.jpg,70,42.0,00:42.00,722.85,23,dropped,not sharpest in window,
+raw_0072.jpg,71,42.6,00:42.60,725.19,23,kept,,37.69
+raw_0073.jpg,72,43.2,00:43.20,692.26,24,dropped,not sharpest in window,
+raw_0074.jpg,73,43.8,00:43.80,728.81,24,dropped,not sharpest in window,
+raw_0075.jpg,74,44.4,00:44.40,800.66,24,kept,,24.73
+raw_0076.jpg,75,45.0,00:45.00,843.05,25,dropped,not sharpest in window,
+raw_0077.jpg,76,45.6,00:45.60,846.12,25,kept,,20.71
+raw_0078.jpg,77,46.2,00:46.20,823.35,25,dropped,not sharpest in window,
+raw_0079.jpg,78,46.8,00:46.80,847.47,26,dropped,not sharpest in window,
+raw_0080.jpg,79,47.4,00:47.40,872.98,26,kept,,33.49
+raw_0081.jpg,80,48.0,00:48.00,819.99,26,dropped,not sharpest in window,
+raw_0082.jpg,81,48.6,00:48.60,686.69,27,kept,,33.65
+raw_0083.jpg,82,49.2,00:49.20,516.44,27,dropped,not sharpest in window,
+raw_0084.jpg,83,49.8,00:49.80,370.1,27,dropped,not sharpest in window,
+raw_0085.jpg,84,50.4,00:50.40,309.81,28,kept,,52.2
+raw_0086.jpg,85,51.0,00:51.00,237.31,28,dropped,not sharpest in window,
+raw_0087.jpg,86,51.6,00:51.60,180.4,28,dropped,not sharpest in window,
+raw_0088.jpg,87,52.2,00:52.20,168.71,29,dropped,not sharpest in window,
+raw_0089.jpg,88,52.8,00:52.80,194.12,29,dropped,not sharpest in window,
+raw_0090.jpg,89,53.4,00:53.40,329.97,29,kept,,37.21
+raw_0091.jpg,90,54.0,00:54.00,521.61,30,dropped,not sharpest in window,
+raw_0092.jpg,91,54.6,00:54.60,615.12,30,dropped,not sharpest in window,
+raw_0093.jpg,92,55.2,00:55.20,651.16,30,kept,,68.35
+raw_0094.jpg,93,55.8,00:55.80,644.02,31,dropped,not sharpest in window,
+raw_0095.jpg,94,56.4,00:56.40,639.51,31,dropped,not sharpest in window,
+raw_0096.jpg,95,57.0,00:57.00,655.9,31,kept,,19.79
+raw_0097.jpg,96,57.6,00:57.60,651.73,32,kept,,24.03
+raw_0098.jpg,97,58.2,00:58.20,601.02,32,dropped,not sharpest in window,
+raw_0099.jpg,98,58.8,00:58.80,573.29,32,dropped,not sharpest in window,
+raw_0100.jpg,99,59.4,00:59.40,558.47,33,kept,,34.66
+raw_0101.jpg,100,60.0,01:00.00,505.22,33,dropped,not sharpest in window,
+raw_0102.jpg,101,60.6,01:00.60,439.09,33,dropped,not sharpest in window,
+raw_0103.jpg,102,61.2,01:01.20,399.24,34,dropped,not sharpest in window,
+raw_0104.jpg,103,61.8,01:01.80,420.35,34,dropped,not sharpest in window,
+raw_0105.jpg,104,62.4,01:02.40,462.3,34,kept,,49.69
+raw_0106.jpg,105,63.0,01:03.00,457.29,35,kept,,22.28
+raw_0107.jpg,106,63.6,01:03.60,434.6,35,dropped,not sharpest in window,
+raw_0108.jpg,107,64.2,01:04.20,457.25,35,dropped,not sharpest in window,
+raw_0109.jpg,108,64.8,01:04.80,522.89,36,dropped,not sharpest in window,
+raw_0110.jpg,109,65.4,01:05.40,555.21,36,dropped,not sharpest in window,
+raw_0111.jpg,110,66.0,01:06.00,562.23,36,kept,,50.7
+raw_0112.jpg,111,66.6,01:06.60,544.3,37,kept,,10.07
+raw_0113.jpg,112,67.2,01:07.20,465.74,37,dropped,not sharpest in window,
+raw_0114.jpg,113,67.8,01:07.80,412.89,37,dropped,not sharpest in window,
+raw_0115.jpg,114,68.4,01:08.40,384.48,38,kept,,20.27
+raw_0116.jpg,115,69.0,01:09.00,268.43,38,dropped,not sharpest in window,
+raw_0117.jpg,116,69.6,01:09.60,230.13,38,dropped,not sharpest in window,
+raw_0118.jpg,117,70.2,01:10.20,222.3,39,dropped,not sharpest in window,
+raw_0119.jpg,118,70.8,01:10.80,220.31,39,dropped,not sharpest in window,
+raw_0120.jpg,119,71.4,01:11.40,237.19,39,kept,,22.51
+raw_0121.jpg,120,72.0,01:12.00,257.94,40,dropped,not sharpest in window,
+raw_0122.jpg,121,72.6,01:12.60,268.13,40,dropped,not sharpest in window,
+raw_0123.jpg,122,73.2,01:13.20,343.51,40,kept,,32.95
+raw_0124.jpg,123,73.8,01:13.80,660.0,41,dropped,not sharpest in window,
+raw_0125.jpg,124,74.4,01:14.40,969.29,41,dropped,not sharpest in window,
+raw_0126.jpg,125,75.0,01:15.00,1142.85,41,kept,,45.77
+raw_0127.jpg,126,75.6,01:15.60,1165.49,42,kept,,27.06
+raw_0128.jpg,127,76.2,01:16.20,1154.03,42,dropped,not sharpest in window,
+raw_0129.jpg,128,76.8,01:16.80,1045.18,42,dropped,not sharpest in window,
+raw_0130.jpg,129,77.4,01:17.40,944.36,43,kept,,65.91
+raw_0131.jpg,130,78.0,01:18.00,546.26,43,dropped,not sharpest in window,
+raw_0132.jpg,131,78.6,01:18.60,454.93,43,dropped,not sharpest in window,
+raw_0133.jpg,132,79.2,01:19.20,358.24,44,kept,,74.02
+raw_0134.jpg,133,79.8,01:19.80,309.46,44,dropped,not sharpest in window,
+raw_0135.jpg,134,80.4,01:20.40,208.9,44,dropped,not sharpest in window,
+raw_0136.jpg,135,81.0,01:21.00,261.67,45,dropped,not sharpest in window,
+raw_0137.jpg,136,81.6,01:21.60,433.0,45,dropped,not sharpest in window,
+raw_0138.jpg,137,82.2,01:22.20,534.95,45,kept,,123.55
+raw_0139.jpg,138,82.8,01:22.80,489.07,46,dropped,not sharpest in window,
+raw_0140.jpg,139,83.4,01:23.40,531.85,46,dropped,not sharpest in window,
+raw_0141.jpg,140,84.0,01:24.00,578.81,46,kept,,55.38
+raw_0142.jpg,141,84.6,01:24.60,577.18,47,dropped,not sharpest in window,
+raw_0143.jpg,142,85.2,01:25.20,554.33,47,dropped,not sharpest in window,
+raw_0144.jpg,143,85.8,01:25.80,579.33,47,kept,,43.8
+raw_0145.jpg,144,86.4,01:26.40,799.52,48,dropped,not sharpest in window,
+raw_0146.jpg,145,87.0,01:27.00,1047.17,48,dropped,not sharpest in window,
+raw_0147.jpg,146,87.6,01:27.60,1158.63,48,kept,,52.94
+raw_0148.jpg,147,88.2,01:28.20,1195.43,49,dropped,not sharpest in window,
+raw_0149.jpg,148,88.8,01:28.80,1228.13,49,dropped,not sharpest in window,
+raw_0150.jpg,149,89.4,01:29.40,1375.5,49,kept,,38.18
+raw_0151.jpg,150,90.0,01:30.00,1448.94,50,dropped,not sharpest in window,
+raw_0152.jpg,151,90.6,01:30.60,1489.72,50,kept,,15.7
+raw_0153.jpg,152,91.2,01:31.20,1463.45,50,dropped,not sharpest in window,
+raw_0154.jpg,153,91.8,01:31.80,1480.87,51,dropped,not sharpest in window,
+raw_0155.jpg,154,92.4,01:32.40,1483.62,51,dropped,not sharpest in window,
+raw_0156.jpg,155,93.0,01:33.00,1508.16,51,kept,,24.01
+raw_0157.jpg,156,93.6,01:33.60,1566.49,52,dropped,not sharpest in window,
+raw_0158.jpg,157,94.2,01:34.20,1618.8,52,dropped,not sharpest in window,
+raw_0159.jpg,158,94.8,01:34.80,1706.75,52,kept,,14.75
+raw_0160.jpg,159,95.4,01:35.40,1799.88,53,dropped,not sharpest in window,
+raw_0161.jpg,160,96.0,01:36.00,1797.31,53,dropped,not sharpest in window,
+raw_0162.jpg,161,96.6,01:36.60,1836.78,53,kept,,23.07
+raw_0163.jpg,162,97.2,01:37.20,1815.79,54,kept,,8.57
+raw_0164.jpg,163,97.8,01:37.80,1805.3,54,dropped,not sharpest in window,
+raw_0165.jpg,164,98.4,01:38.40,1781.77,54,dropped,not sharpest in window,
+raw_0166.jpg,165,99.0,01:39.00,1947.26,55,dropped,not sharpest in window,
+raw_0167.jpg,166,99.6,01:39.60,1967.82,55,kept,,30.95
+raw_0168.jpg,167,100.2,01:40.20,1742.08,55,dropped,not sharpest in window,
+raw_0169.jpg,168,100.8,01:40.80,1427.99,56,kept,,29.33
+raw_0170.jpg,169,101.4,01:41.40,1016.47,56,dropped,not sharpest in window,
+raw_0171.jpg,170,102.0,01:42.00,807.61,56,dropped,not sharpest in window,
+raw_0172.jpg,171,102.6,01:42.60,628.5,57,dropped,not sharpest in window,
+raw_0173.jpg,172,103.2,01:43.20,662.75,57,kept,,53.6
+raw_0174.jpg,173,103.8,01:43.80,658.24,57,dropped,not sharpest in window,
+raw_0175.jpg,174,104.4,01:44.40,478.58,58,kept,,60.17
+raw_0176.jpg,175,105.0,01:45.00,439.61,58,dropped,not sharpest in window,
+raw_0177.jpg,176,105.6,01:45.60,397.28,58,dropped,not sharpest in window,
+raw_0178.jpg,177,106.2,01:46.20,361.22,59,dropped,not sharpest in window,
+raw_0179.jpg,178,106.8,01:46.80,428.75,59,dropped,not sharpest in window,
+raw_0180.jpg,179,107.4,01:47.40,678.43,59,kept,,47.19
+raw_0181.jpg,180,108.0,01:48.00,734.66,60,dropped,not sharpest in window,
+raw_0182.jpg,181,108.6,01:48.60,820.85,60,dropped,not sharpest in window,
+raw_0183.jpg,182,109.2,01:49.20,842.18,60,kept,,44.93
+raw_0184.jpg,183,109.8,01:49.80,841.58,61,dropped,not sharpest in window,
+raw_0185.jpg,184,110.4,01:50.40,996.9,61,dropped,not sharpest in window,
+raw_0186.jpg,185,111.0,01:51.00,1081.49,61,kept,,50.49
+raw_0187.jpg,186,111.6,01:51.60,1189.04,62,kept,,32.24
+raw_0188.jpg,187,112.2,01:52.20,1074.49,62,dropped,not sharpest in window,
+raw_0189.jpg,188,112.8,01:52.80,1117.21,62,dropped,not sharpest in window,
+raw_0190.jpg,189,113.4,01:53.40,1165.91,63,dropped,not sharpest in window,
+raw_0191.jpg,190,114.0,01:54.00,1139.36,63,dropped,not sharpest in window,
+raw_0192.jpg,191,114.6,01:54.60,1196.59,63,kept,,44.57
+raw_0193.jpg,192,115.2,01:55.20,1378.78,64,kept,,40.43
+raw_0194.jpg,193,115.8,01:55.80,1088.6,64,dropped,not sharpest in window,
+raw_0195.jpg,194,116.4,01:56.40,944.74,64,dropped,not sharpest in window,
+raw_0196.jpg,195,117.0,01:57.00,1111.67,65,dropped,not sharpest in window,
+raw_0197.jpg,196,117.6,01:57.60,1217.44,65,kept,,53.19
+raw_0198.jpg,197,118.2,01:58.20,1022.72,65,dropped,not sharpest in window,
+raw_0199.jpg,198,118.8,01:58.80,922.05,66,dropped,not sharpest in window,
+raw_0200.jpg,199,119.4,01:59.40,1035.32,66,dropped,not sharpest in window,
+raw_0201.jpg,200,120.0,02:00.00,1183.26,66,kept,,61.86
+raw_0202.jpg,201,120.6,02:00.60,1209.66,67,dropped,not sharpest in window,
+raw_0203.jpg,202,121.2,02:01.20,1239.2,67,kept,,44.57
+raw_0204.jpg,203,121.8,02:01.80,1117.47,67,dropped,not sharpest in window,
+raw_0205.jpg,204,122.4,02:02.40,1131.37,68,kept,,26.73
+raw_0206.jpg,205,123.0,02:03.00,1118.7,68,dropped,not sharpest in window,
+raw_0207.jpg,206,123.6,02:03.60,942.56,68,dropped,not sharpest in window,
+raw_0208.jpg,207,124.2,02:04.20,1066.32,69,dropped,not sharpest in window,
+raw_0209.jpg,208,124.8,02:04.80,1157.73,69,kept,,32.53
+raw_0210.jpg,209,125.4,02:05.40,1046.22,69,dropped,not sharpest in window,
+raw_0211.jpg,210,126.0,02:06.00,1135.82,70,dropped,not sharpest in window,
+raw_0212.jpg,211,126.6,02:06.60,1185.23,70,kept,,17.51
+raw_0213.jpg,212,127.2,02:07.20,1157.67,70,dropped,not sharpest in window,
+raw_0214.jpg,213,127.8,02:07.80,1200.15,71,kept,,18.78
+raw_0215.jpg,214,128.4,02:08.40,1121.76,71,dropped,not sharpest in window,
+raw_0216.jpg,215,129.0,02:09.00,981.37,71,dropped,not sharpest in window,
+raw_0217.jpg,216,129.6,02:09.60,913.48,72,kept,,35.31
+raw_0218.jpg,217,130.2,02:10.20,819.47,72,dropped,not sharpest in window,
+raw_0219.jpg,218,130.8,02:10.80,761.92,72,dropped,not sharpest in window,
+raw_0220.jpg,219,131.4,02:11.40,841.98,73,dropped,not sharpest in window,
+raw_0221.jpg,220,132.0,02:12.00,976.1,73,kept,,22.63
+raw_0222.jpg,221,132.6,02:12.60,879.75,73,dropped,not sharpest in window,
+raw_0223.jpg,222,133.2,02:13.20,786.82,74,dropped,not sharpest in window,
+raw_0224.jpg,223,133.8,02:13.80,860.29,74,dropped,not sharpest in window,
+raw_0225.jpg,224,134.4,02:14.40,961.35,74,kept,,28.94
+raw_0226.jpg,225,135.0,02:15.00,1011.91,75,dropped,not sharpest in window,
+raw_0227.jpg,226,135.6,02:15.60,1064.86,75,dropped,not sharpest in window,
+raw_0228.jpg,227,136.2,02:16.20,1094.8,75,kept,,18.72
+raw_0229.jpg,228,136.8,02:16.80,1186.63,76,dropped,not sharpest in window,
+raw_0230.jpg,229,137.4,02:17.40,1288.58,76,dropped,not sharpest in window,
+raw_0231.jpg,230,138.0,02:18.00,1393.4,76,kept,,24.19
+raw_0232.jpg,231,138.6,02:18.60,1537.27,77,dropped,not sharpest in window,
+raw_0233.jpg,232,139.2,02:19.20,1608.3,77,kept,,12.89
+raw_0234.jpg,233,139.8,02:19.80,1550.69,77,dropped,not sharpest in window,
+raw_0235.jpg,234,140.4,02:20.40,1422.39,78,kept,,17.09
+raw_0236.jpg,235,141.0,02:21.00,1267.09,78,dropped,not sharpest in window,
+raw_0237.jpg,236,141.6,02:21.60,1159.12,78,dropped,not sharpest in window,
+raw_0238.jpg,237,142.2,02:22.20,1037.89,79,kept,,24.18
+raw_0239.jpg,238,142.8,02:22.80,885.23,79,dropped,not sharpest in window,
+raw_0240.jpg,239,143.4,02:23.40,745.14,79,dropped,not sharpest in window,
+raw_0241.jpg,240,144.0,02:24.00,621.25,80,kept,,27.14
+raw_0242.jpg,241,144.6,02:24.60,462.9,80,dropped,not sharpest in window,
+raw_0243.jpg,242,145.2,02:25.20,452.38,80,dropped,not sharpest in window,
+raw_0244.jpg,243,145.8,02:25.80,458.48,81,dropped,not sharpest in window,
+raw_0245.jpg,244,146.4,02:26.40,468.15,81,dropped,not sharpest in window,
+raw_0246.jpg,245,147.0,02:27.00,490.38,81,kept,,45.56
+raw_0247.jpg,246,147.6,02:27.60,481.89,82,kept,,3.91
+raw_0248.jpg,247,148.2,02:28.20,448.68,82,dropped,not sharpest in window,
+raw_0249.jpg,248,148.8,02:28.80,407.18,82,dropped,not sharpest in window,
+raw_0250.jpg,249,149.4,02:29.40,371.24,83,dropped,not sharpest in window,
+raw_0251.jpg,250,150.0,02:30.00,398.47,83,dropped,not sharpest in window,
+raw_0252.jpg,251,150.6,02:30.60,500.37,83,kept,,71.69
+raw_0253.jpg,252,151.2,02:31.20,535.65,84,kept,,31.44
+raw_0254.jpg,253,151.8,02:31.80,518.6,84,dropped,not sharpest in window,
+raw_0255.jpg,254,152.4,02:32.40,360.35,84,dropped,not sharpest in window,
+raw_0256.jpg,255,153.0,02:33.00,305.21,85,dropped,not sharpest in window,
+raw_0257.jpg,256,153.6,02:33.60,346.93,85,dropped,not sharpest in window,
+raw_0258.jpg,257,154.2,02:34.20,368.76,85,kept,,53.96
+raw_0259.jpg,258,154.8,02:34.80,371.76,86,kept,,11.73
+raw_0260.jpg,259,155.4,02:35.40,355.29,86,dropped,not sharpest in window,
+raw_0261.jpg,260,156.0,02:36.00,345.47,86,dropped,not sharpest in window,
+raw_0262.jpg,261,156.6,02:36.60,367.99,87,dropped,not sharpest in window,
+raw_0263.jpg,262,157.2,02:37.20,368.51,87,kept,,45.09
+raw_0264.jpg,263,157.8,02:37.80,357.31,87,dropped,not sharpest in window,
+raw_0265.jpg,264,158.4,02:38.40,358.58,88,dropped,not sharpest in window,
+raw_0266.jpg,265,159.0,02:39.00,342.49,88,dropped,not sharpest in window,
+raw_0267.jpg,266,159.6,02:39.60,861.74,88,kept,,75.01
+raw_0268.jpg,267,160.2,02:40.20,1171.68,89,dropped,not sharpest in window,
+raw_0269.jpg,268,160.8,02:40.80,1309.89,89,dropped,not sharpest in window,
+raw_0270.jpg,269,161.4,02:41.40,1532.98,89,kept,,62.65
+raw_0271.jpg,270,162.0,02:42.00,1789.51,90,kept,,24.51
+raw_0272.jpg,271,162.6,02:42.60,1514.26,90,dropped,not sharpest in window,
+raw_0273.jpg,272,163.2,02:43.20,682.9,90,dropped,not sharpest in window,
+raw_0274.jpg,273,163.8,02:43.80,616.39,91,dropped,not sharpest in window,
+raw_0275.jpg,274,164.4,02:44.40,667.26,91,kept,,66.21
+raw_0276.jpg,275,165.0,02:45.00,661.23,91,dropped,not sharpest in window,
+raw_0277.jpg,276,165.6,02:45.60,623.83,92,kept,,29.19
+raw_0278.jpg,277,166.2,02:46.20,522.1,92,dropped,not sharpest in window,
+raw_0279.jpg,278,166.8,02:46.80,463.57,92,dropped,not sharpest in window,
+raw_0280.jpg,279,167.4,02:47.40,425.97,93,dropped,not sharpest in window,
+raw_0281.jpg,280,168.0,02:48.00,485.36,93,kept,,60.3
+raw_0282.jpg,281,168.6,02:48.60,446.72,93,dropped,not sharpest in window,
+raw_0283.jpg,282,169.2,02:49.20,605.29,94,dropped,not sharpest in window,
+raw_0284.jpg,283,169.8,02:49.80,742.61,94,kept,,61.93
+raw_0285.jpg,284,170.4,02:50.40,580.18,94,dropped,not sharpest in window,
+raw_0286.jpg,285,171.0,02:51.00,327.69,95,dropped,not sharpest in window,
+raw_0287.jpg,286,171.6,02:51.60,432.58,95,dropped,not sharpest in window,
+raw_0288.jpg,287,172.2,02:52.20,532.54,95,kept,,50.62
+raw_0289.jpg,288,172.8,02:52.80,636.61,96,kept,,37.26
+raw_0290.jpg,289,173.4,02:53.40,579.87,96,dropped,not sharpest in window,
+raw_0291.jpg,290,174.0,02:54.00,322.0,96,dropped,not sharpest in window,
+raw_0292.jpg,291,174.6,02:54.60,330.49,97,dropped,not sharpest in window,
+raw_0293.jpg,292,175.2,02:55.20,470.66,97,dropped,not sharpest in window,
+raw_0294.jpg,293,175.8,02:55.80,497.12,97,kept,,33.37
+raw_0295.jpg,294,176.4,02:56.40,554.07,98,kept,,39.31
+raw_0296.jpg,295,177.0,02:57.00,529.36,98,dropped,not sharpest in window,
+raw_0297.jpg,296,177.6,02:57.60,523.99,98,dropped,not sharpest in window,
+raw_0298.jpg,297,178.2,02:58.20,585.19,99,kept,,54.26
+raw_0299.jpg,298,178.8,02:58.80,546.34,99,dropped,not sharpest in window,
+raw_0300.jpg,299,179.4,02:59.40,521.89,99,dropped,not sharpest in window,
+raw_0301.jpg,300,180.0,03:00.00,579.16,100,dropped,not sharpest in window,
+raw_0302.jpg,301,180.6,03:00.60,551.13,100,dropped,not sharpest in window,
+raw_0303.jpg,302,181.2,03:01.20,658.43,100,kept,,51.05
+raw_0304.jpg,303,181.8,03:01.80,651.21,101,dropped,not sharpest in window,
+raw_0305.jpg,304,182.4,03:02.40,727.59,101,kept,,60.21
+raw_0306.jpg,305,183.0,03:03.00,700.83,101,dropped,not sharpest in window,
+raw_0307.jpg,306,183.6,03:03.60,647.25,102,kept,,50.22
+raw_0308.jpg,307,184.2,03:04.20,600.2,102,dropped,not sharpest in window,
+raw_0309.jpg,308,184.8,03:04.80,520.98,102,dropped,not sharpest in window,
+raw_0310.jpg,309,185.4,03:05.40,471.76,103,dropped,not sharpest in window,
+raw_0311.jpg,310,186.0,03:06.00,628.41,103,kept,,53.07
+raw_0312.jpg,311,186.6,03:06.60,551.46,103,dropped,not sharpest in window,
+raw_0313.jpg,312,187.2,03:07.20,1191.78,104,dropped,not sharpest in window,
+raw_0314.jpg,313,187.8,03:07.80,1492.34,104,kept,,57.07
+raw_0315.jpg,314,188.4,03:08.40,1246.69,104,dropped,not sharpest in window,
+raw_0316.jpg,315,189.0,03:09.00,882.15,105,dropped,not sharpest in window,
+raw_0317.jpg,316,189.6,03:09.60,1614.36,105,dropped,not sharpest in window,
+raw_0318.jpg,317,190.2,03:10.20,1911.31,105,kept,,60.37
+raw_0319.jpg,318,190.8,03:10.80,1652.38,106,kept,,60.92
+raw_0320.jpg,319,191.4,03:11.40,708.28,106,dropped,not sharpest in window,
+raw_0321.jpg,320,192.0,03:12.00,660.55,106,dropped,not sharpest in window,
+raw_0322.jpg,321,192.6,03:12.60,566.87,107,kept,,71.67
+raw_0323.jpg,322,193.2,03:13.20,443.52,107,dropped,not sharpest in window,
+raw_0324.jpg,323,193.8,03:13.80,495.38,107,dropped,not sharpest in window,
+raw_0325.jpg,324,194.4,03:14.40,599.32,108,dropped,not sharpest in window,
+raw_0326.jpg,325,195.0,03:15.00,645.29,108,dropped,not sharpest in window,
+raw_0327.jpg,326,195.6,03:15.60,752.91,108,kept,,56.67
+raw_0328.jpg,327,196.2,03:16.20,971.81,109,dropped,not sharpest in window,
+raw_0329.jpg,328,196.8,03:16.80,1167.18,109,dropped,not sharpest in window,
+raw_0330.jpg,329,197.4,03:17.40,1733.44,109,kept,,80.67
+raw_0331.jpg,330,198.0,03:18.00,1567.06,110,dropped,not sharpest in window,
+raw_0332.jpg,331,198.6,03:18.60,1352.13,110,dropped,not sharpest in window,
+raw_0333.jpg,332,199.2,03:19.20,2699.67,110,kept,,67.38
+raw_0334.jpg,333,199.8,03:19.80,2700.8,111,kept,,51.93
+raw_0335.jpg,334,200.4,03:20.40,2447.3,111,dropped,not sharpest in window,
+raw_0336.jpg,335,201.0,03:21.00,1806.99,111,dropped,not sharpest in window,
+raw_0337.jpg,336,201.6,03:21.60,1372.01,112,kept,,71.56
+raw_0338.jpg,337,202.2,03:22.20,1037.23,112,dropped,not sharpest in window,
+raw_0339.jpg,338,202.8,03:22.80,1157.59,112,dropped,not sharpest in window,
+raw_0340.jpg,339,203.4,03:23.40,1636.44,113,dropped,not sharpest in window,
+raw_0341.jpg,340,204.0,03:24.00,1644.89,113,kept,,47.33
+raw_0342.jpg,341,204.6,03:24.60,1402.09,113,dropped,not sharpest in window,
+raw_0343.jpg,342,205.2,03:25.20,1294.12,114,dropped,not sharpest in window,
+raw_0344.jpg,343,205.8,03:25.80,1613.65,114,dropped,not sharpest in window,
+raw_0345.jpg,344,206.4,03:26.40,1940.25,114,kept,,60.4
+raw_0346.jpg,345,207.0,03:27.00,2027.99,115,dropped,not sharpest in window,
+raw_0347.jpg,346,207.6,03:27.60,2160.49,115,dropped,not sharpest in window,
+raw_0348.jpg,347,208.2,03:28.20,2264.43,115,kept,,59.13
+raw_0349.jpg,348,208.8,03:28.80,2431.84,116,dropped,not sharpest in window,
+raw_0350.jpg,349,209.4,03:29.40,2475.36,116,dropped,not sharpest in window,
+raw_0351.jpg,350,210.0,03:30.00,2586.49,116,kept,,34.0
+raw_0352.jpg,351,210.6,03:30.60,2746.52,117,dropped,not sharpest in window,
+raw_0353.jpg,352,211.2,03:31.20,2862.07,117,dropped,not sharpest in window,
+raw_0354.jpg,353,211.8,03:31.80,2979.78,117,kept,,33.1
+raw_0355.jpg,354,212.4,03:32.40,3040.86,118,dropped,not sharpest in window,
+raw_0356.jpg,355,213.0,03:33.00,3177.61,118,dropped,not sharpest in window,
+raw_0357.jpg,356,213.6,03:33.60,3315.48,118,kept,,25.91
+raw_0358.jpg,357,214.2,03:34.20,3206.69,119,kept,,7.38
+raw_0359.jpg,358,214.8,03:34.80,2874.49,119,dropped,not sharpest in window,
+raw_0360.jpg,359,215.4,03:35.40,2591.33,119,dropped,not sharpest in window,
+raw_0361.jpg,360,216.0,03:36.00,2517.83,120,dropped,not sharpest in window,
+raw_0362.jpg,361,216.6,03:36.60,2612.25,120,kept,,36.94
+raw_0363.jpg,362,217.2,03:37.20,2491.58,120,dropped,not sharpest in window,
+raw_0364.jpg,363,217.8,03:37.80,2477.81,121,dropped,not sharpest in window,
+raw_0365.jpg,364,218.4,03:38.40,2487.6,121,kept,,29.32
+raw_0366.jpg,365,219.0,03:39.00,2474.4,121,dropped,not sharpest in window,
+raw_0367.jpg,366,219.6,03:39.60,2350.47,122,kept,,18.65
+raw_0368.jpg,367,220.2,03:40.20,1849.83,122,dropped,not sharpest in window,
+raw_0369.jpg,368,220.8,03:40.80,1208.41,122,dropped,not sharpest in window,
+raw_0370.jpg,369,221.4,03:41.40,789.36,123,kept,,72.57
+raw_0371.jpg,370,222.0,03:42.00,621.54,123,dropped,not sharpest in window,
+raw_0372.jpg,371,222.6,03:42.60,502.38,123,dropped,not sharpest in window,
+raw_0373.jpg,372,223.2,03:43.20,507.05,124,dropped,not sharpest in window,
+raw_0374.jpg,373,223.8,03:43.80,516.01,124,dropped,not sharpest in window,
+raw_0375.jpg,374,224.4,03:44.40,530.52,124,kept,,76.91
+raw_0376.jpg,375,225.0,03:45.00,538.08,125,dropped,not sharpest in window,
+raw_0377.jpg,376,225.6,03:45.60,552.48,125,dropped,not sharpest in window,
+raw_0378.jpg,377,226.2,03:46.20,554.1,125,kept,,25.11
+raw_0379.jpg,378,226.8,03:46.80,561.37,126,dropped,not sharpest in window,
+raw_0380.jpg,379,227.4,03:47.40,567.0,126,kept,,24.48
+raw_0381.jpg,380,228.0,03:48.00,551.64,126,dropped,not sharpest in window,
+raw_0382.jpg,381,228.6,03:48.60,525.68,127,dropped,not sharpest in window,
+raw_0383.jpg,382,229.2,03:49.20,566.87,127,dropped,not sharpest in window,
+raw_0384.jpg,383,229.8,03:49.80,644.63,127,kept,,45.65
+raw_0385.jpg,384,230.4,03:50.40,643.71,128,kept,,28.32
+raw_0386.jpg,385,231.0,03:51.00,570.19,128,dropped,not sharpest in window,
+raw_0387.jpg,386,231.6,03:51.60,602.27,128,dropped,not sharpest in window,
+raw_0388.jpg,387,232.2,03:52.20,658.73,129,dropped,not sharpest in window,
+raw_0389.jpg,388,232.8,03:52.80,790.95,129,dropped,not sharpest in window,
+raw_0390.jpg,389,233.4,03:53.40,974.54,129,kept,,74.33
+raw_0391.jpg,390,234.0,03:54.00,1144.82,130,dropped,not sharpest in window,
+raw_0392.jpg,391,234.6,03:54.60,1173.35,130,kept,,43.71
+raw_0393.jpg,392,235.2,03:55.20,1154.65,130,dropped,not sharpest in window,
+raw_0394.jpg,393,235.8,03:55.80,1183.05,131,dropped,not sharpest in window,
+raw_0395.jpg,394,236.4,03:56.40,1207.98,131,kept,,26.31
+raw_0396.jpg,395,237.0,03:57.00,1190.58,131,dropped,not sharpest in window,
+raw_0397.jpg,396,237.6,03:57.60,1126.22,132,dropped,not sharpest in window,
+raw_0398.jpg,397,238.2,03:58.20,1114.01,132,dropped,not sharpest in window,
+raw_0399.jpg,398,238.8,03:58.80,1132.67,132,kept,,41.2
+raw_0400.jpg,399,239.4,03:59.40,1090.85,133,kept,,13.46
+raw_0401.jpg,400,240.0,04:00.00,1056.65,133,dropped,not sharpest in window,
+raw_0402.jpg,401,240.6,04:00.60,1011.3,133,dropped,not sharpest in window,
+raw_0403.jpg,402,241.2,04:01.20,1030.46,134,dropped,not sharpest in window,
+raw_0404.jpg,403,241.8,04:01.80,1136.63,134,dropped,not sharpest in window,
+raw_0405.jpg,404,242.4,04:02.40,1153.89,134,kept,,47.6
+raw_0406.jpg,405,243.0,04:03.00,1210.28,135,dropped,not sharpest in window,
+raw_0407.jpg,406,243.6,04:03.60,1267.74,135,dropped,not sharpest in window,
+raw_0408.jpg,407,244.2,04:04.20,1287.67,135,kept,,17.63
+raw_0409.jpg,408,244.8,04:04.80,1286.22,136,dropped,not sharpest in window,
+raw_0410.jpg,409,245.4,04:05.40,1264.54,136,dropped,not sharpest in window,
+raw_0411.jpg,410,246.0,04:06.00,1306.91,136,kept,,22.72
+raw_0412.jpg,411,246.6,04:06.60,1202.51,137,dropped,not sharpest in window,
+raw_0413.jpg,412,247.2,04:07.20,1288.21,137,kept,,35.94
+raw_0414.jpg,413,247.8,04:07.80,1283.78,137,dropped,not sharpest in window,
+raw_0415.jpg,414,248.4,04:08.40,1225.91,138,kept,,23.73
+raw_0416.jpg,415,249.0,04:09.00,1138.09,138,dropped,not sharpest in window,
+raw_0417.jpg,416,249.6,04:09.60,1094.03,138,dropped,not sharpest in window,
+raw_0418.jpg,417,250.2,04:10.20,1032.24,139,dropped,not sharpest in window,
+raw_0419.jpg,418,250.8,04:10.80,997.75,139,dropped,not sharpest in window,
+raw_0420.jpg,419,251.4,04:11.40,1275.41,139,kept,,84.94
+raw_0421.jpg,420,252.0,04:12.00,1275.67,140,kept,,30.06
+raw_0422.jpg,421,252.6,04:12.60,1146.96,140,dropped,not sharpest in window,
+raw_0423.jpg,422,253.2,04:13.20,1180.71,140,dropped,not sharpest in window,
+raw_0424.jpg,423,253.8,04:13.80,1220.94,141,dropped,not sharpest in window,
+raw_0425.jpg,424,254.4,04:14.40,1230.89,141,dropped,not sharpest in window,
+raw_0426.jpg,425,255.0,04:15.00,1237.32,141,kept,,53.51
+raw_0427.jpg,426,255.6,04:15.60,1194.62,142,kept,,23.84
+raw_0428.jpg,427,256.2,04:16.20,1128.43,142,dropped,not sharpest in window,
+raw_0429.jpg,428,256.8,04:16.80,1079.95,142,dropped,not sharpest in window,
+raw_0430.jpg,429,257.4,04:17.40,916.44,143,dropped,not sharpest in window,
+raw_0431.jpg,430,258.0,04:18.00,900.83,143,dropped,not sharpest in window,
+raw_0432.jpg,431,258.6,04:18.60,975.01,143,kept,,58.54
+raw_0433.jpg,432,259.2,04:19.20,1038.24,144,dropped,not sharpest in window,
+raw_0434.jpg,433,259.8,04:19.80,1057.02,144,dropped,not sharpest in window,
+raw_0435.jpg,434,260.4,04:20.40,1076.98,144,kept,,29.5
+raw_0436.jpg,435,261.0,04:21.00,1058.38,145,kept,,16.1
+raw_0437.jpg,436,261.6,04:21.60,983.07,145,dropped,not sharpest in window,
+raw_0438.jpg,437,262.2,04:22.20,931.95,145,dropped,not sharpest in window,
+raw_0439.jpg,438,262.8,04:22.80,889.24,146,kept,,31.17
+raw_0440.jpg,439,263.4,04:23.40,871.35,146,dropped,not sharpest in window,
+raw_0441.jpg,440,264.0,04:24.00,858.2,146,dropped,not sharpest in window,
+raw_0442.jpg,441,264.6,04:24.60,850.28,147,dropped,not sharpest in window,
+raw_0443.jpg,442,265.2,04:25.20,846.68,147,dropped,not sharpest in window,
+raw_0444.jpg,443,265.8,04:25.80,851.84,147,kept,,40.25
+raw_0445.jpg,444,266.4,04:26.40,831.94,148,kept,,11.99
+raw_0446.jpg,445,267.0,04:27.00,790.28,148,dropped,not sharpest in window,
+raw_0447.jpg,446,267.6,04:27.60,739.57,148,dropped,not sharpest in window,
+raw_0448.jpg,447,268.2,04:28.20,698.64,149,kept,,24.26
+raw_0449.jpg,448,268.8,04:28.80,675.12,149,dropped,not sharpest in window,
+raw_0450.jpg,449,269.4,04:29.40,655.79,149,dropped,not sharpest in window,
+raw_0451.jpg,450,270.0,04:30.00,653.68,150,kept,,17.59
+raw_0452.jpg,451,270.6,04:30.60,638.78,150,dropped,not sharpest in window,
+raw_0453.jpg,452,271.2,04:31.20,629.06,150,dropped,not sharpest in window,
+raw_0454.jpg,453,271.8,04:31.80,638.39,151,kept,,48.88
+raw_0455.jpg,454,272.4,04:32.40,596.33,151,dropped,not sharpest in window,
+raw_0456.jpg,455,273.0,04:33.00,571.91,151,dropped,not sharpest in window,
+raw_0457.jpg,456,273.6,04:33.60,585.25,152,dropped,not sharpest in window,
+raw_0458.jpg,457,274.2,04:34.20,802.0,152,dropped,not sharpest in window,
+raw_0459.jpg,458,274.8,04:34.80,931.33,152,kept,,46.53
+raw_0460.jpg,459,275.4,04:35.40,1013.15,153,dropped,not sharpest in window,
+raw_0461.jpg,460,276.0,04:36.00,1018.45,153,kept,,31.77
+raw_0462.jpg,461,276.6,04:36.60,995.14,153,dropped,not sharpest in window,
+raw_0463.jpg,462,277.2,04:37.20,942.2,154,dropped,not sharpest in window,
+raw_0464.jpg,463,277.8,04:37.80,915.17,154,dropped,not sharpest in window,
+raw_0465.jpg,464,278.4,04:38.40,979.53,154,kept,,43.02
+raw_0466.jpg,465,279.0,04:39.00,976.09,155,kept,,22.53
+raw_0467.jpg,466,279.6,04:39.60,939.58,155,dropped,not sharpest in window,
+raw_0468.jpg,467,280.2,04:40.20,878.93,155,dropped,not sharpest in window,
+raw_0469.jpg,468,280.8,04:40.80,898.63,156,dropped,not sharpest in window,
+raw_0470.jpg,469,281.4,04:41.40,910.37,156,dropped,not sharpest in window,
+raw_0471.jpg,470,282.0,04:42.00,1034.45,156,kept,,45.5
+raw_0472.jpg,471,282.6,04:42.60,1120.82,157,dropped,not sharpest in window,
+raw_0473.jpg,472,283.2,04:43.20,1139.17,157,dropped,not sharpest in window,
+raw_0474.jpg,473,283.8,04:43.80,1251.09,157,kept,,43.35
+raw_0475.jpg,474,284.4,04:44.40,1302.55,158,dropped,not sharpest in window,
+raw_0476.jpg,475,285.0,04:45.00,1478.8,158,dropped,not sharpest in window,
+raw_0477.jpg,476,285.6,04:45.60,1509.45,158,kept,,38.31
+raw_0478.jpg,477,286.2,04:46.20,1502.22,159,kept,,20.91
+raw_0479.jpg,478,286.8,04:46.80,1264.56,159,dropped,not sharpest in window,
+raw_0480.jpg,479,287.4,04:47.40,1120.5,159,dropped,not sharpest in window,
+raw_0481.jpg,480,288.0,04:48.00,1065.66,160,dropped,not sharpest in window,
+raw_0482.jpg,481,288.6,04:48.60,1094.86,160,kept,,35.46
+raw_0483.jpg,482,289.2,04:49.20,1075.69,160,dropped,not sharpest in window,
+raw_0484.jpg,483,289.8,04:49.80,1000.33,161,kept,,28.21
+raw_0485.jpg,484,290.4,04:50.40,908.43,161,dropped,not sharpest in window,
+raw_0486.jpg,485,291.0,04:51.00,946.92,161,dropped,not sharpest in window,
+raw_0487.jpg,486,291.6,04:51.60,873.9,162,kept,,25.63
+raw_0488.jpg,487,292.2,04:52.20,835.73,162,dropped,not sharpest in window,
+raw_0489.jpg,488,292.8,04:52.80,856.52,162,dropped,not sharpest in window,
+raw_0490.jpg,489,293.4,04:53.40,828.12,163,dropped,not sharpest in window,
+raw_0491.jpg,490,294.0,04:54.00,848.99,163,kept,,24.46
+raw_0492.jpg,491,294.6,04:54.60,832.2,163,dropped,not sharpest in window,
+raw_0493.jpg,492,295.2,04:55.20,805.16,164,dropped,not sharpest in window,
+raw_0494.jpg,493,295.8,04:55.80,810.7,164,dropped,not sharpest in window,
+raw_0495.jpg,494,296.4,04:56.40,810.97,164,kept,,38.71
+raw_0496.jpg,495,297.0,04:57.00,884.84,165,dropped,not sharpest in window,
+raw_0497.jpg,496,297.6,04:57.60,1049.89,165,dropped,not sharpest in window,
+raw_0498.jpg,497,298.2,04:58.20,1238.43,165,kept,,54.73
+raw_0499.jpg,498,298.8,04:58.80,1377.42,166,dropped,not sharpest in window,
+raw_0500.jpg,499,299.4,04:59.40,1463.64,166,kept,,40.16
+raw_0501.jpg,500,300.0,05:00.00,1450.14,166,dropped,not sharpest in window,
+raw_0502.jpg,501,300.6,05:00.60,1342.03,167,kept,,43.65
+raw_0503.jpg,502,301.2,05:01.20,1263.97,167,dropped,not sharpest in window,
+raw_0504.jpg,503,301.8,05:01.80,1167.78,167,dropped,not sharpest in window,
+raw_0505.jpg,504,302.4,05:02.40,1110.12,168,dropped,not sharpest in window,
+raw_0506.jpg,505,303.0,05:03.00,1119.97,168,dropped,not sharpest in window,
+raw_0507.jpg,506,303.6,05:03.60,1163.14,168,kept,,59.37
+raw_0508.jpg,507,304.2,05:04.20,1203.08,169,kept,,35.35
+raw_0509.jpg,508,304.8,05:04.80,1086.44,169,dropped,not sharpest in window,
+raw_0510.jpg,509,305.4,05:05.40,865.02,169,dropped,not sharpest in window,
+raw_0511.jpg,510,306.0,05:06.00,672.25,170,kept,,53.55
+raw_0512.jpg,511,306.6,05:06.60,540.82,170,dropped,not sharpest in window,
+raw_0513.jpg,512,307.2,05:07.20,565.02,170,dropped,not sharpest in window,
+raw_0514.jpg,513,307.8,05:07.80,664.22,171,dropped,not sharpest in window,
+raw_0515.jpg,514,308.4,05:08.40,1117.61,171,dropped,not sharpest in window,
+raw_0516.jpg,515,309.0,05:09.00,1434.22,171,kept,,70.23
+raw_0517.jpg,516,309.6,05:09.60,1337.48,172,kept,,30.9
+raw_0518.jpg,517,310.2,05:10.20,1219.98,172,dropped,not sharpest in window,
+raw_0519.jpg,518,310.8,05:10.80,1181.06,172,dropped,not sharpest in window,
+raw_0520.jpg,519,311.4,05:11.40,1192.54,173,kept,,43.61
+raw_0521.jpg,520,312.0,05:12.00,1123.11,173,dropped,not sharpest in window,
+raw_0522.jpg,521,312.6,05:12.60,1038.35,173,dropped,not sharpest in window,
+raw_0523.jpg,522,313.2,05:13.20,926.61,174,kept,,55.62
+raw_0524.jpg,523,313.8,05:13.80,895.74,174,dropped,not sharpest in window,
+raw_0525.jpg,524,314.4,05:14.40,866.21,174,dropped,not sharpest in window,
+raw_0526.jpg,525,315.0,05:15.00,813.37,175,kept,,40.56
+raw_0527.jpg,526,315.6,05:15.60,808.67,175,dropped,not sharpest in window,
+raw_0528.jpg,527,316.2,05:16.20,782.95,175,dropped,not sharpest in window,
+raw_0529.jpg,528,316.8,05:16.80,765.56,176,dropped,not sharpest in window,
+raw_0530.jpg,529,317.4,05:17.40,794.67,176,dropped,not sharpest in window,
+raw_0531.jpg,530,318.0,05:18.00,813.47,176,kept,,23.17
+raw_0532.jpg,531,318.6,05:18.60,824.4,177,kept,,11.49
+raw_0533.jpg,532,319.2,05:19.20,704.98,177,dropped,not sharpest in window,
+raw_0534.jpg,533,319.8,05:19.80,608.47,177,dropped,not sharpest in window,
+raw_0535.jpg,534,320.4,05:20.40,739.55,178,dropped,not sharpest in window,
+raw_0536.jpg,535,321.0,05:21.00,866.02,178,dropped,not sharpest in window,
+raw_0537.jpg,536,321.6,05:21.60,962.12,178,kept,,80.53
+raw_0538.jpg,537,322.2,05:22.20,1056.52,179,kept,,37.33
+raw_0539.jpg,538,322.8,05:22.80,976.32,179,dropped,not sharpest in window,
+raw_0540.jpg,539,323.4,05:23.40,875.17,179,dropped,not sharpest in window,
+raw_0541.jpg,540,324.0,05:24.00,838.43,180,dropped,not sharpest in window,
+raw_0542.jpg,541,324.6,05:24.60,936.28,180,dropped,not sharpest in window,
+raw_0543.jpg,542,325.2,05:25.20,1026.39,180,kept,,48.46
+raw_0544.jpg,543,325.8,05:25.80,1047.25,181,dropped,not sharpest in window,
+raw_0545.jpg,544,326.4,05:26.40,1147.17,181,dropped,not sharpest in window,
+raw_0546.jpg,545,327.0,05:27.00,1251.65,181,kept,,31.8
+raw_0547.jpg,546,327.6,05:27.60,1407.09,182,dropped,not sharpest in window,
+raw_0548.jpg,547,328.2,05:28.20,1628.11,182,kept,,36.1
+raw_0549.jpg,548,328.8,05:28.80,1373.7,182,dropped,not sharpest in window,
+raw_0550.jpg,549,329.4,05:29.40,1056.79,183,dropped,not sharpest in window,
+raw_0551.jpg,550,330.0,05:30.00,1058.06,183,dropped,not sharpest in window,
+raw_0552.jpg,551,330.6,05:30.60,1073.87,183,kept,,33.53
+raw_0553.jpg,552,331.2,05:31.20,1235.14,184,dropped,not sharpest in window,
+raw_0554.jpg,553,331.8,05:31.80,1251.68,184,kept,,43.94
+raw_0555.jpg,554,332.4,05:32.40,1201.78,184,dropped,not sharpest in window,
+raw_0556.jpg,555,333.0,05:33.00,1082.41,185,dropped,not sharpest in window,
+raw_0557.jpg,556,333.6,05:33.60,1156.68,185,kept,,56.25
+raw_0558.jpg,557,334.2,05:34.20,994.99,185,dropped,not sharpest in window,
+raw_0559.jpg,558,334.8,05:34.80,1016.96,186,dropped,not sharpest in window,
+raw_0560.jpg,559,335.4,05:35.40,1137.08,186,kept,,41.4
+raw_0561.jpg,560,336.0,05:36.00,791.92,186,dropped,not sharpest in window,
+raw_0562.jpg,561,336.6,05:36.60,895.66,187,dropped,not sharpest in window,
+raw_0563.jpg,562,337.2,05:37.20,1046.88,187,dropped,not sharpest in window,
+raw_0564.jpg,563,337.8,05:37.80,1167.14,187,kept,,31.29
+raw_0565.jpg,564,338.4,05:38.40,1224.91,188,kept,,27.87
+raw_0566.jpg,565,339.0,05:39.00,716.44,188,dropped,not sharpest in window,
+raw_0567.jpg,566,339.6,05:39.60,773.65,188,dropped,not sharpest in window,
+raw_0568.jpg,567,340.2,05:40.20,772.43,189,dropped,not sharpest in window,
+raw_0569.jpg,568,340.8,05:40.80,793.78,189,kept,,33.64
+raw_0570.jpg,569,341.4,05:41.40,753.67,189,dropped,not sharpest in window,
+raw_0571.jpg,570,342.0,05:42.00,707.07,190,dropped,not sharpest in window,
+raw_0572.jpg,571,342.6,05:42.60,663.43,190,dropped,not sharpest in window,
+raw_0573.jpg,572,343.2,05:43.20,739.1,190,kept,,42.47
+raw_0574.jpg,573,343.8,05:43.80,781.58,191,dropped,not sharpest in window,
+raw_0575.jpg,574,344.4,05:44.40,957.19,191,dropped,not sharpest in window,
+raw_0576.jpg,575,345.0,05:45.00,1209.13,191,kept,,40.45
+raw_0577.jpg,576,345.6,05:45.60,1332.57,192,kept,,21.93
+raw_0578.jpg,577,346.2,05:46.20,1256.93,192,dropped,not sharpest in window,
+raw_0579.jpg,578,346.8,05:46.80,1193.05,192,dropped,not sharpest in window,
+raw_0580.jpg,579,347.4,05:47.40,1065.34,193,dropped,not sharpest in window,
+raw_0581.jpg,580,348.0,05:48.00,1077.21,193,dropped,not sharpest in window,
+raw_0582.jpg,581,348.6,05:48.60,1082.42,193,kept,,43.72
+raw_0583.jpg,582,349.2,05:49.20,745.03,194,dropped,not sharpest in window,
+raw_0584.jpg,583,349.8,05:49.80,752.65,194,dropped,not sharpest in window,
+raw_0585.jpg,584,350.4,05:50.40,768.56,194,kept,,48.72
+raw_0586.jpg,585,351.0,05:51.00,598.06,195,dropped,not sharpest in window,
+raw_0587.jpg,586,351.6,05:51.60,921.51,195,kept,,44.47
+raw_0588.jpg,587,352.2,05:52.20,878.11,195,dropped,not sharpest in window,
+raw_0589.jpg,588,352.8,05:52.80,1041.22,196,kept,,43.26
+raw_0590.jpg,589,353.4,05:53.40,772.82,196,dropped,not sharpest in window,
+raw_0591.jpg,590,354.0,05:54.00,662.34,196,dropped,not sharpest in window,
+raw_0592.jpg,591,354.6,05:54.60,586.69,197,dropped,not sharpest in window,
+raw_0593.jpg,592,355.2,05:55.20,595.67,197,dropped,not sharpest in window,
+raw_0594.jpg,593,355.8,05:55.80,647.53,197,kept,,41.0
+raw_0595.jpg,594,356.4,05:56.40,887.4,198,dropped,not sharpest in window,
+raw_0596.jpg,595,357.0,05:57.00,925.15,198,dropped,not sharpest in window,
+raw_0597.jpg,596,357.6,05:57.60,943.88,198,kept,,35.47
+raw_0598.jpg,597,358.2,05:58.20,1002.87,199,dropped,not sharpest in window,
+raw_0599.jpg,598,358.8,05:58.80,1025.06,199,kept,,29.69
+raw_0600.jpg,599,359.4,05:59.40,991.08,199,dropped,not sharpest in window,
+raw_0601.jpg,600,360.0,06:00.00,965.3,200,dropped,not sharpest in window,
+raw_0602.jpg,601,360.6,06:00.60,1019.37,200,dropped,not sharpest in window,
+raw_0603.jpg,602,361.2,06:01.20,1032.52,200,kept,,33.03
+raw_0604.jpg,603,361.8,06:01.80,1000.57,201,dropped,not sharpest in window,
+raw_0605.jpg,604,362.4,06:02.40,1026.11,201,dropped,not sharpest in window,
+raw_0606.jpg,605,363.0,06:03.00,1037.36,201,kept,,28.61
+raw_0607.jpg,606,363.6,06:03.60,1047.87,202,dropped,not sharpest in window,
+raw_0608.jpg,607,364.2,06:04.20,1199.37,202,dropped,not sharpest in window,
+raw_0609.jpg,608,364.8,06:04.80,1346.12,202,kept,,37.62
+raw_0610.jpg,609,365.4,06:05.40,1436.97,203,kept,,17.8
+raw_0611.jpg,610,366.0,06:06.00,1418.2,203,dropped,not sharpest in window,
+raw_0612.jpg,611,366.6,06:06.60,1364.56,203,dropped,not sharpest in window,
+raw_0613.jpg,612,367.2,06:07.20,1346.35,204,kept,,31.56
+raw_0614.jpg,613,367.8,06:07.80,1304.68,204,dropped,not sharpest in window,
+raw_0615.jpg,614,368.4,06:08.40,1262.08,204,dropped,not sharpest in window,
+raw_0616.jpg,615,369.0,06:09.00,1241.01,205,kept,,18.72
+raw_0617.jpg,616,369.6,06:09.60,1219.47,205,dropped,not sharpest in window,
+raw_0618.jpg,617,370.2,06:10.20,1218.81,205,dropped,not sharpest in window,
+raw_0619.jpg,618,370.8,06:10.80,1237.24,206,dropped,not sharpest in window,
+raw_0620.jpg,619,371.4,06:11.40,1311.03,206,dropped,not sharpest in window,
+raw_0621.jpg,620,372.0,06:12.00,1395.13,206,kept,,21.25
+raw_0622.jpg,621,372.6,06:12.60,1429.77,207,dropped,not sharpest in window,
+raw_0623.jpg,622,373.2,06:13.20,1432.77,207,dropped,not sharpest in window,
+raw_0624.jpg,623,373.8,06:13.80,1570.66,207,kept,,29.42
+raw_0625.jpg,624,374.4,06:14.40,1824.83,208,dropped,not sharpest in window,
+raw_0626.jpg,625,375.0,06:15.00,1976.56,208,dropped,not sharpest in window,
+raw_0627.jpg,626,375.6,06:15.60,1983.74,208,kept,,38.39
+raw_0628.jpg,627,376.2,06:16.20,2028.38,209,dropped,not sharpest in window,
+raw_0629.jpg,628,376.8,06:16.80,2119.58,209,dropped,not sharpest in window,
+raw_0630.jpg,629,377.4,06:17.40,2240.05,209,kept,,57.69
+raw_0631.jpg,630,378.0,06:18.00,2327.51,210,dropped,not sharpest in window,
+raw_0632.jpg,631,378.6,06:18.60,2395.33,210,kept,,21.7
+raw_0633.jpg,632,379.2,06:19.20,2390.08,210,dropped,not sharpest in window,
+raw_0634.jpg,633,379.8,06:19.80,2342.48,211,dropped,not sharpest in window,
+raw_0635.jpg,634,380.4,06:20.40,2400.57,211,dropped,not sharpest in window,
+raw_0636.jpg,635,381.0,06:21.00,2474.81,211,kept,,45.84
+raw_0637.jpg,636,381.6,06:21.60,2482.66,212,kept,,29.96
+raw_0638.jpg,637,382.2,06:22.20,2256.89,212,dropped,not sharpest in window,
+raw_0639.jpg,638,382.8,06:22.80,1902.5,212,dropped,not sharpest in window,
+raw_0640.jpg,639,383.4,06:23.40,1634.1,213,kept,,49.28
+raw_0641.jpg,640,384.0,06:24.00,1455.47,213,dropped,not sharpest in window,
+raw_0642.jpg,641,384.6,06:24.60,1266.33,213,dropped,not sharpest in window,
+raw_0643.jpg,642,385.2,06:25.20,1133.69,214,kept,,36.29
+raw_0644.jpg,643,385.8,06:25.80,1126.98,214,dropped,not sharpest in window,
+raw_0645.jpg,644,386.4,06:26.40,1044.35,214,dropped,not sharpest in window,
+raw_0646.jpg,645,387.0,06:27.00,1125.7,215,kept,,35.6
+raw_0647.jpg,646,387.6,06:27.60,1090.03,215,dropped,not sharpest in window,
+raw_0648.jpg,647,388.2,06:28.20,1101.03,215,dropped,not sharpest in window,
+raw_0649.jpg,648,388.8,06:28.80,1035.7,216,kept,,31.22
+raw_0650.jpg,649,389.4,06:29.40,965.08,216,dropped,not sharpest in window,
+raw_0651.jpg,650,390.0,06:30.00,863.61,216,dropped,not sharpest in window,
+raw_0652.jpg,651,390.6,06:30.60,773.04,217,dropped,not sharpest in window,
+raw_0653.jpg,652,391.2,06:31.20,778.89,217,dropped,not sharpest in window,
+raw_0654.jpg,653,391.8,06:31.80,874.16,217,kept,,48.18
+raw_0655.jpg,654,392.4,06:32.40,867.84,218,kept,,24.72
+raw_0656.jpg,655,393.0,06:33.00,821.84,218,dropped,not sharpest in window,
+raw_0657.jpg,656,393.6,06:33.60,781.69,218,dropped,not sharpest in window,
+raw_0658.jpg,657,394.2,06:34.20,773.41,219,dropped,not sharpest in window,
+raw_0659.jpg,658,394.8,06:34.80,784.5,219,dropped,not sharpest in window,
+raw_0660.jpg,659,395.4,06:35.40,837.13,219,kept,,45.26
+raw_0661.jpg,660,396.0,06:36.00,800.37,220,dropped,not sharpest in window,
+raw_0662.jpg,661,396.6,06:36.60,785.51,220,dropped,not sharpest in window,
+raw_0663.jpg,662,397.2,06:37.20,925.61,220,kept,,70.51
+raw_0664.jpg,663,397.8,06:37.80,876.4,221,dropped,not sharpest in window,
+raw_0665.jpg,664,398.4,06:38.40,899.03,221,dropped,not sharpest in window,
+raw_0666.jpg,665,399.0,06:39.00,943.46,221,kept,,47.68
+raw_0667.jpg,666,399.6,06:39.60,1049.89,222,dropped,not sharpest in window,
+raw_0668.jpg,667,400.2,06:40.20,1212.01,222,dropped,not sharpest in window,
+raw_0669.jpg,668,400.8,06:40.80,1389.42,222,kept,,43.76
+raw_0670.jpg,669,401.4,06:41.40,1427.17,223,dropped,not sharpest in window,
+raw_0671.jpg,670,402.0,06:42.00,1468.11,223,kept,,44.63
+raw_0672.jpg,671,402.6,06:42.60,1259.32,223,dropped,not sharpest in window,
+raw_0673.jpg,672,403.2,06:43.20,1195.4,224,kept,,46.51
+raw_0674.jpg,673,403.8,06:43.80,1159.51,224,dropped,not sharpest in window,
+raw_0675.jpg,674,404.4,06:44.40,1123.48,224,dropped,not sharpest in window,
+raw_0676.jpg,675,405.0,06:45.00,1098.65,225,dropped,not sharpest in window,
+raw_0677.jpg,676,405.6,06:45.60,1195.49,225,dropped,not sharpest in window,
+raw_0678.jpg,677,406.2,06:46.20,1265.21,225,kept,,19.66
+raw_0679.jpg,678,406.8,06:46.80,1161.88,226,kept,,14.48
+raw_0680.jpg,679,407.4,06:47.40,1016.81,226,dropped,not sharpest in window,
+raw_0681.jpg,680,408.0,06:48.00,958.88,226,dropped,not sharpest in window,
+raw_0682.jpg,681,408.6,06:48.60,858.36,227,kept,,23.45
+raw_0683.jpg,682,409.2,06:49.20,684.36,227,dropped,not sharpest in window,
+raw_0684.jpg,683,409.8,06:49.80,570.4,227,dropped,not sharpest in window,
+raw_0685.jpg,684,410.4,06:50.40,564.93,228,kept,,62.97
+raw_0686.jpg,685,411.0,06:51.00,543.33,228,dropped,not sharpest in window,
+raw_0687.jpg,686,411.6,06:51.60,542.15,228,dropped,not sharpest in window,
+raw_0688.jpg,687,412.2,06:52.20,480.84,229,kept,,28.76
+raw_0689.jpg,688,412.8,06:52.80,469.13,229,dropped,not sharpest in window,
+raw_0690.jpg,689,413.4,06:53.40,427.33,229,dropped,not sharpest in window,
+raw_0691.jpg,690,414.0,06:54.00,427.59,230,dropped,not sharpest in window,
+raw_0692.jpg,691,414.6,06:54.60,439.43,230,dropped,not sharpest in window,
+raw_0693.jpg,692,415.2,06:55.20,481.03,230,kept,,55.67
+raw_0694.jpg,693,415.8,06:55.80,483.87,231,kept,,25.58
+raw_0695.jpg,694,416.4,06:56.40,392.41,231,dropped,not sharpest in window,
+raw_0696.jpg,695,417.0,06:57.00,321.9,231,dropped,not sharpest in window,
+raw_0697.jpg,696,417.6,06:57.60,327.24,232,dropped,not sharpest in window,
+raw_0698.jpg,697,418.2,06:58.20,389.33,232,dropped,not sharpest in window,
+raw_0699.jpg,698,418.8,06:58.80,417.11,232,kept,,75.36
+raw_0700.jpg,699,419.4,06:59.40,414.49,233,dropped,not sharpest in window,
+raw_0701.jpg,700,420.0,07:00.00,416.84,233,kept,,47.1
+raw_0702.jpg,701,420.6,07:00.60,413.6,233,dropped,not sharpest in window,
+raw_0703.jpg,702,421.2,07:01.20,431.35,234,dropped,not sharpest in window,
+raw_0704.jpg,703,421.8,07:01.80,463.14,234,dropped,not sharpest in window,
+raw_0705.jpg,704,422.4,07:02.40,654.92,234,kept,,51.07
+raw_0706.jpg,705,423.0,07:03.00,683.4,235,dropped,not sharpest in window,
+raw_0707.jpg,706,423.6,07:03.60,713.25,235,dropped,not sharpest in window,
+raw_0708.jpg,707,424.2,07:04.20,738.32,235,kept,,44.62
+raw_0709.jpg,708,424.8,07:04.80,752.29,236,dropped,not sharpest in window,
+raw_0710.jpg,709,425.4,07:05.40,763.96,236,dropped,not sharpest in window,
+raw_0711.jpg,710,426.0,07:06.00,791.2,236,kept,,26.63
+raw_0712.jpg,711,426.6,07:06.60,841.68,237,kept,,27.18
+raw_0713.jpg,712,427.2,07:07.20,785.62,237,dropped,not sharpest in window,
+raw_0714.jpg,713,427.8,07:07.80,765.56,237,dropped,not sharpest in window,
+raw_0715.jpg,714,428.4,07:08.40,702.03,238,dropped,not sharpest in window,
+raw_0716.jpg,715,429.0,07:09.00,731.24,238,kept,,22.73
+raw_0717.jpg,716,429.6,07:09.60,728.19,238,dropped,not sharpest in window,
+raw_0718.jpg,717,430.2,07:10.20,628.97,239,kept,,44.57
+raw_0719.jpg,718,430.8,07:10.80,495.52,239,dropped,not sharpest in window,
+raw_0720.jpg,719,431.4,07:11.40,357.11,239,dropped,not sharpest in window,
+raw_0721.jpg,720,432.0,07:12.00,279.27,240,dropped,not sharpest in window,
+raw_0722.jpg,721,432.6,07:12.60,284.87,240,kept,,33.61
+raw_0723.jpg,722,433.2,07:13.20,278.68,240,dropped,not sharpest in window,
+raw_0724.jpg,723,433.8,07:13.80,275.75,241,dropped,not sharpest in window,
+raw_0725.jpg,724,434.4,07:14.40,281.95,241,dropped,not sharpest in window,
+raw_0726.jpg,725,435.0,07:15.00,316.92,241,kept,,28.05
+raw_0727.jpg,726,435.6,07:15.60,380.43,242,dropped,not sharpest in window,
+raw_0728.jpg,727,436.2,07:16.20,429.38,242,dropped,not sharpest in window,
+raw_0729.jpg,728,436.8,07:16.80,464.61,242,kept,,27.45
+raw_0730.jpg,729,437.4,07:17.40,412.6,243,dropped,not sharpest in window,
+raw_0731.jpg,730,438.0,07:18.00,442.28,243,dropped,not sharpest in window,
+raw_0732.jpg,731,438.6,07:18.60,506.19,243,kept,,23.27
+raw_0733.jpg,732,439.2,07:19.20,574.81,244,dropped,not sharpest in window,
+raw_0734.jpg,733,439.8,07:19.80,622.27,244,dropped,not sharpest in window,
+raw_0735.jpg,734,440.4,07:20.40,623.03,244,kept,,39.14
+raw_0736.jpg,735,441.0,07:21.00,628.29,245,kept,,23.1
+raw_0737.jpg,736,441.6,07:21.60,609.45,245,dropped,not sharpest in window,
+raw_0738.jpg,737,442.2,07:22.20,585.64,245,dropped,not sharpest in window,
+raw_0739.jpg,738,442.8,07:22.80,529.23,246,kept,,33.55
+raw_0740.jpg,739,443.4,07:23.40,513.01,246,dropped,not sharpest in window,
+raw_0741.jpg,740,444.0,07:24.00,523.36,246,dropped,not sharpest in window,
+raw_0742.jpg,741,444.6,07:24.60,515.66,247,kept,,31.89
+raw_0743.jpg,742,445.2,07:25.20,493.98,247,dropped,not sharpest in window,
+raw_0744.jpg,743,445.8,07:25.80,469.4,247,dropped,not sharpest in window,
+raw_0745.jpg,744,446.4,07:26.40,428.93,248,kept,,22.02
+raw_0746.jpg,745,447.0,07:27.00,378.93,248,dropped,not sharpest in window,
+raw_0747.jpg,746,447.6,07:27.60,346.19,248,dropped,not sharpest in window,
+raw_0748.jpg,747,448.2,07:28.20,332.33,249,dropped,not sharpest in window,
+raw_0749.jpg,748,448.8,07:28.80,410.07,249,dropped,not sharpest in window,
+raw_0750.jpg,749,449.4,07:29.40,580.13,249,kept,,37.88
+raw_0751.jpg,750,450.0,07:30.00,673.87,250,kept,,22.58
+raw_0752.jpg,751,450.6,07:30.60,653.74,250,dropped,not sharpest in window,
+raw_0753.jpg,752,451.2,07:31.20,605.58,250,dropped,not sharpest in window,
+raw_0754.jpg,753,451.8,07:31.80,560.55,251,kept,,29.98
+raw_0755.jpg,754,452.4,07:32.40,529.94,251,dropped,not sharpest in window,
+raw_0756.jpg,755,453.0,07:33.00,524.57,251,dropped,not sharpest in window,
+raw_0757.jpg,756,453.6,07:33.60,513.23,252,kept,,18.34
+raw_0758.jpg,757,454.2,07:34.20,511.51,252,dropped,not sharpest in window,
+raw_0759.jpg,758,454.8,07:34.80,511.87,252,dropped,not sharpest in window,
+raw_0760.jpg,759,455.4,07:35.40,504.99,253,kept,,14.81
+raw_0761.jpg,760,456.0,07:36.00,491.39,253,dropped,not sharpest in window,
+raw_0762.jpg,761,456.6,07:36.60,501.2,253,dropped,not sharpest in window,
+raw_0763.jpg,762,457.2,07:37.20,546.37,254,kept,,19.47
+raw_0764.jpg,763,457.8,07:37.80,532.85,254,dropped,not sharpest in window,
+raw_0765.jpg,764,458.4,07:38.40,526.52,254,dropped,not sharpest in window,
+raw_0766.jpg,765,459.0,07:39.00,494.91,255,kept,,36.79
+raw_0767.jpg,766,459.6,07:39.60,487.71,255,dropped,not sharpest in window,
+raw_0768.jpg,767,460.2,07:40.20,463.55,255,dropped,not sharpest in window,
+raw_0769.jpg,768,460.8,07:40.80,430.08,256,kept,,45.44
+raw_0770.jpg,769,461.4,07:41.40,362.2,256,dropped,not sharpest in window,
+raw_0771.jpg,770,462.0,07:42.00,242.49,256,dropped,not sharpest in window,
+raw_0772.jpg,771,462.6,07:42.60,258.72,257,dropped,not sharpest in window,
+raw_0773.jpg,772,463.2,07:43.20,262.3,257,kept,,65.41
+raw_0774.jpg,773,463.8,07:43.80,260.04,257,dropped,not sharpest in window,
+raw_0775.jpg,774,464.4,07:44.40,248.02,258,kept,,8.49
+raw_0776.jpg,775,465.0,07:45.00,191.56,258,dropped,not sharpest in window,
+raw_0777.jpg,776,465.6,07:45.60,113.2,258,dropped,not sharpest in window,
+raw_0778.jpg,777,466.2,07:46.20,97.52,259,kept,,33.79
+raw_0779.jpg,778,466.8,07:46.80,79.46,259,dropped,not sharpest in window,
+raw_0780.jpg,779,467.4,07:47.40,87.61,259,dropped,not sharpest in window,
+raw_0781.jpg,780,468.0,07:48.00,96.78,260,dropped,not sharpest in window,
+raw_0782.jpg,781,468.6,07:48.60,99.83,260,dropped,not sharpest in window,
+raw_0783.jpg,782,469.2,07:49.20,111.94,260,kept,,15.62
+raw_0784.jpg,783,469.8,07:49.80,113.87,261,dropped,not sharpest in window,
+raw_0785.jpg,784,470.4,07:50.40,104.0,261,dropped,not sharpest in window,
+raw_0786.jpg,785,471.0,07:51.00,131.41,261,kept,,27.32
+raw_0787.jpg,786,471.6,07:51.60,198.45,262,dropped,not sharpest in window,
+raw_0788.jpg,787,472.2,07:52.20,255.94,262,dropped,not sharpest in window,
+raw_0789.jpg,788,472.8,07:52.80,304.05,262,kept,,56.04
+raw_0790.jpg,789,473.4,07:53.40,455.32,263,dropped,not sharpest in window,
+raw_0791.jpg,790,474.0,07:54.00,544.23,263,dropped,not sharpest in window,
+raw_0792.jpg,791,474.6,07:54.60,578.82,263,kept,,45.96
+raw_0793.jpg,792,475.2,07:55.20,602.73,264,dropped,not sharpest in window,
+raw_0794.jpg,793,475.8,07:55.80,606.22,264,dropped,not sharpest in window,
+raw_0795.jpg,794,476.4,07:56.40,612.0,264,kept,,15.24
+raw_0796.jpg,795,477.0,07:57.00,597.02,265,dropped,not sharpest in window,
+raw_0797.jpg,796,477.6,07:57.60,614.58,265,dropped,not sharpest in window,
+raw_0798.jpg,797,478.2,07:58.20,710.15,265,kept,,19.65
+raw_0799.jpg,798,478.8,07:58.80,787.05,266,kept,,15.44
+raw_0800.jpg,799,479.4,07:59.40,782.77,266,dropped,not sharpest in window,
+raw_0801.jpg,800,480.0,08:00.00,727.56,266,dropped,not sharpest in window,
+raw_0802.jpg,801,480.6,08:00.60,635.29,267,dropped,not sharpest in window,
+raw_0803.jpg,802,481.2,08:01.20,597.24,267,dropped,not sharpest in window,
+raw_0804.jpg,803,481.8,08:01.80,730.34,267,kept,,32.33
+raw_0805.jpg,804,482.4,08:02.40,834.76,268,dropped,not sharpest in window,
+raw_0806.jpg,805,483.0,08:03.00,788.48,268,dropped,not sharpest in window,
+raw_0807.jpg,806,483.6,08:03.60,886.91,268,kept,,53.23
+raw_0808.jpg,807,484.2,08:04.20,902.2,269,kept,,34.68
+raw_0809.jpg,808,484.8,08:04.80,894.48,269,dropped,not sharpest in window,
+raw_0810.jpg,809,485.4,08:05.40,817.37,269,dropped,not sharpest in window,
+raw_0811.jpg,810,486.0,08:06.00,748.59,270,dropped,not sharpest in window,
+raw_0812.jpg,811,486.6,08:06.60,756.07,270,kept,,39.47
+raw_0813.jpg,812,487.2,08:07.20,753.07,270,dropped,not sharpest in window,
+raw_0814.jpg,813,487.8,08:07.80,773.59,271,dropped,not sharpest in window,
+raw_0815.jpg,814,488.4,08:08.40,765.5,271,dropped,not sharpest in window,
+raw_0816.jpg,815,489.0,08:09.00,788.14,271,kept,,30.15
+raw_0817.jpg,816,489.6,08:09.60,805.31,272,dropped,not sharpest in window,
+raw_0818.jpg,817,490.2,08:10.20,827.1,272,dropped,not sharpest in window,
+raw_0819.jpg,818,490.8,08:10.80,860.86,272,kept,,28.8
+raw_0820.jpg,819,491.4,08:11.40,902.56,273,dropped,not sharpest in window,
+raw_0821.jpg,820,492.0,08:12.00,936.84,273,dropped,not sharpest in window,
+raw_0822.jpg,821,492.6,08:12.60,968.06,273,kept,,30.3
+raw_0823.jpg,822,493.2,08:13.20,943.34,274,kept,,11.34
+raw_0824.jpg,823,493.8,08:13.80,864.63,274,dropped,not sharpest in window,
+raw_0825.jpg,824,494.4,08:14.40,823.93,274,dropped,not sharpest in window,
+raw_0826.jpg,825,495.0,08:15.00,787.46,275,kept,,41.47
+raw_0827.jpg,826,495.6,08:15.60,768.21,275,dropped,not sharpest in window,
+raw_0828.jpg,827,496.2,08:16.20,742.91,275,dropped,not sharpest in window,
+raw_0829.jpg,828,496.8,08:16.80,750.82,276,dropped,not sharpest in window,
+raw_0830.jpg,829,497.4,08:17.40,774.59,276,dropped,not sharpest in window,
+raw_0831.jpg,830,498.0,08:18.00,854.25,276,kept,,35.76
+raw_0832.jpg,831,498.6,08:18.60,834.86,277,kept,,18.58
+raw_0833.jpg,832,499.2,08:19.20,771.31,277,dropped,not sharpest in window,
+raw_0834.jpg,833,499.8,08:19.80,728.55,277,dropped,not sharpest in window,
+raw_0835.jpg,834,500.4,08:20.40,732.68,278,dropped,not sharpest in window,
+raw_0836.jpg,835,501.0,08:21.00,851.11,278,dropped,not sharpest in window,
+raw_0837.jpg,836,501.6,08:21.60,931.34,278,kept,,39.0
+raw_0838.jpg,837,502.2,08:22.20,1024.97,279,dropped,not sharpest in window,
+raw_0839.jpg,838,502.8,08:22.80,1117.09,279,dropped,not sharpest in window,
+raw_0840.jpg,839,503.4,08:23.40,1364.05,279,kept,,42.4
+raw_0841.jpg,840,504.0,08:24.00,1478.54,280,dropped,not sharpest in window,
+raw_0842.jpg,841,504.6,08:24.60,1514.39,280,kept,,33.96
+raw_0843.jpg,842,505.2,08:25.20,1495.76,280,dropped,not sharpest in window,
+raw_0844.jpg,843,505.8,08:25.80,1473.69,281,kept,,21.56
+raw_0845.jpg,844,506.4,08:26.40,1456.48,281,dropped,not sharpest in window,
+raw_0846.jpg,845,507.0,08:27.00,1303.79,281,dropped,not sharpest in window,
+raw_0847.jpg,846,507.6,08:27.60,1269.13,282,kept,,38.49
+raw_0848.jpg,847,508.2,08:28.20,1229.95,282,dropped,not sharpest in window,
+raw_0849.jpg,848,508.8,08:28.80,1221.94,282,dropped,not sharpest in window,
+raw_0850.jpg,849,509.4,08:29.40,1235.3,283,dropped,not sharpest in window,
+raw_0851.jpg,850,510.0,08:30.00,1336.71,283,dropped,not sharpest in window,
+raw_0852.jpg,851,510.6,08:30.60,1597.27,283,kept,,35.14
+raw_0853.jpg,852,511.2,08:31.20,1789.45,284,dropped,not sharpest in window,
+raw_0854.jpg,853,511.8,08:31.80,1898.3,284,dropped,not sharpest in window,
+raw_0855.jpg,854,512.4,08:32.40,2001.03,284,kept,,46.32
+raw_0856.jpg,855,513.0,08:33.00,1996.72,285,dropped,not sharpest in window,
+raw_0857.jpg,856,513.6,08:33.60,2005.45,285,kept,,26.82
+raw_0858.jpg,857,514.2,08:34.20,1992.29,285,dropped,not sharpest in window,
+raw_0859.jpg,858,514.8,08:34.80,1854.18,286,kept,,36.75
+raw_0860.jpg,859,515.4,08:35.40,1687.36,286,dropped,not sharpest in window,
+raw_0861.jpg,860,516.0,08:36.00,1708.91,286,dropped,not sharpest in window,
+raw_0862.jpg,861,516.6,08:36.60,1620.68,287,kept,,38.21
+raw_0863.jpg,862,517.2,08:37.20,1585.98,287,dropped,not sharpest in window,
+raw_0864.jpg,863,517.8,08:37.80,1532.64,287,dropped,not sharpest in window,
+raw_0865.jpg,864,518.4,08:38.40,1501.98,288,dropped,not sharpest in window,
+raw_0866.jpg,865,519.0,08:39.00,1538.62,288,dropped,not sharpest in window,
+raw_0867.jpg,866,519.6,08:39.60,1570.74,288,kept,,23.01
+raw_0868.jpg,867,520.2,08:40.20,1608.39,289,kept,,10.56
+raw_0869.jpg,868,520.8,08:40.80,1585.86,289,dropped,not sharpest in window,
+raw_0870.jpg,869,521.4,08:41.40,1606.49,289,dropped,not sharpest in window,
+raw_0871.jpg,870,522.0,08:42.00,1580.97,290,dropped,not sharpest in window,
+raw_0872.jpg,871,522.6,08:42.60,1606.34,290,kept,,19.14
+raw_0873.jpg,872,523.2,08:43.20,1484.85,290,dropped,not sharpest in window,
+raw_0874.jpg,873,523.8,08:43.80,1516.15,291,kept,,27.45
+raw_0875.jpg,874,524.4,08:44.40,1503.81,291,dropped,not sharpest in window,
+raw_0876.jpg,875,525.0,08:45.00,1434.28,291,dropped,not sharpest in window,
+raw_0877.jpg,876,525.6,08:45.60,1348.15,292,kept,,34.69
+raw_0878.jpg,877,526.2,08:46.20,1261.41,292,dropped,not sharpest in window,
+raw_0879.jpg,878,526.8,08:46.80,1115.79,292,dropped,not sharpest in window,
+raw_0880.jpg,879,527.4,08:47.40,1005.93,293,kept,,28.33
+raw_0881.jpg,880,528.0,08:48.00,974.79,293,dropped,not sharpest in window,
+raw_0882.jpg,881,528.6,08:48.60,976.74,293,dropped,not sharpest in window,
+raw_0883.jpg,882,529.2,08:49.20,1000.27,294,dropped,not sharpest in window,
+raw_0884.jpg,883,529.8,08:49.80,1067.94,294,dropped,not sharpest in window,
+raw_0885.jpg,884,530.4,08:50.40,1176.36,294,kept,,41.57
+raw_0886.jpg,885,531.0,08:51.00,1249.7,295,dropped,not sharpest in window,
+raw_0887.jpg,886,531.6,08:51.60,1312.11,295,dropped,not sharpest in window,
+raw_0888.jpg,887,532.2,08:52.20,1473.99,295,kept,,53.7
+raw_0889.jpg,888,532.8,08:52.80,1483.53,296,dropped,not sharpest in window,
+raw_0890.jpg,889,533.4,08:53.40,1536.39,296,dropped,not sharpest in window,
+raw_0891.jpg,890,534.0,08:54.00,1613.81,296,kept,,52.77
+raw_0892.jpg,891,534.6,08:54.60,1692.8,297,dropped,not sharpest in window,
+raw_0893.jpg,892,535.2,08:55.20,1734.98,297,dropped,not sharpest in window,
+raw_0894.jpg,893,535.8,08:55.80,1793.48,297,kept,,23.22
+raw_0895.jpg,894,536.4,08:56.40,1853.72,298,kept,,11.74
+raw_0896.jpg,895,537.0,08:57.00,1832.51,298,dropped,not sharpest in window,
+raw_0897.jpg,896,537.6,08:57.60,1848.47,298,dropped,not sharpest in window,
+raw_0898.jpg,897,538.2,08:58.20,1928.82,299,dropped,not sharpest in window,
+raw_0899.jpg,898,538.8,08:58.80,1961.95,299,kept,,31.53
+raw_0900.jpg,899,539.4,08:59.40,1757.1,299,dropped,not sharpest in window,
+raw_0901.jpg,900,540.0,09:00.00,1695.68,300,kept,,36.81
+raw_0902.jpg,901,540.6,09:00.60,1549.78,300,dropped,not sharpest in window,
+raw_0903.jpg,902,541.2,09:01.20,1378.76,300,dropped,not sharpest in window,
+raw_0904.jpg,903,541.8,09:01.80,1356.47,301,kept,,39.1
+raw_0905.jpg,904,542.4,09:02.40,1336.2,301,dropped,not sharpest in window,
+raw_0906.jpg,905,543.0,09:03.00,1329.39,301,dropped,not sharpest in window,
+raw_0907.jpg,906,543.6,09:03.60,1367.52,302,dropped,not sharpest in window,
+raw_0908.jpg,907,544.2,09:04.20,1427.48,302,dropped,not sharpest in window,
+raw_0909.jpg,908,544.8,09:04.80,1472.99,302,kept,,20.54
+raw_0910.jpg,909,545.4,09:05.40,1401.88,303,kept,,18.96
+raw_0911.jpg,910,546.0,09:06.00,1355.7,303,dropped,not sharpest in window,
+raw_0912.jpg,911,546.6,09:06.60,1280.94,303,dropped,not sharpest in window,
+raw_0913.jpg,912,547.2,09:07.20,1264.84,304,dropped,not sharpest in window,
+raw_0914.jpg,913,547.8,09:07.80,1280.55,304,kept,,38.08
+raw_0915.jpg,914,548.4,09:08.40,1271.29,304,dropped,not sharpest in window,
+raw_0916.jpg,915,549.0,09:09.00,1237.0,305,kept,,18.65
+raw_0917.jpg,916,549.6,09:09.60,1135.69,305,dropped,not sharpest in window,
+raw_0918.jpg,917,550.2,09:10.20,981.9,305,dropped,not sharpest in window,
+raw_0919.jpg,918,550.8,09:10.80,772.81,306,kept,,50.82
+raw_0920.jpg,919,551.4,09:11.40,629.1,306,dropped,not sharpest in window,
+raw_0921.jpg,920,552.0,09:12.00,605.84,306,dropped,not sharpest in window,
+raw_0922.jpg,921,552.6,09:12.60,681.69,307,dropped,not sharpest in window,
+raw_0923.jpg,922,553.2,09:13.20,749.2,307,dropped,not sharpest in window,
+raw_0924.jpg,923,553.8,09:13.80,845.58,307,kept,,34.05
+raw_0925.jpg,924,554.4,09:14.40,916.19,308,dropped,not sharpest in window,
+raw_0926.jpg,925,555.0,09:15.00,1139.94,308,dropped,not sharpest in window,
+raw_0927.jpg,926,555.6,09:15.60,1224.4,308,kept,,52.79
+raw_0928.jpg,927,556.2,09:16.20,1306.66,309,dropped,not sharpest in window,
+raw_0929.jpg,928,556.8,09:16.80,1366.11,309,dropped,not sharpest in window,
+raw_0930.jpg,929,557.4,09:17.40,1374.31,309,kept,,23.45
+raw_0931.jpg,930,558.0,09:18.00,1375.04,310,dropped,not sharpest in window,
+raw_0932.jpg,931,558.6,09:18.60,1379.37,310,dropped,not sharpest in window,
+raw_0933.jpg,932,559.2,09:19.20,1417.77,310,kept,,23.11
+raw_0934.jpg,933,559.8,09:19.80,1360.15,311,dropped,not sharpest in window,
+raw_0935.jpg,934,560.4,09:20.40,1404.42,311,dropped,not sharpest in window,
+raw_0936.jpg,935,561.0,09:21.00,1411.44,311,kept,,35.64
+raw_0937.jpg,936,561.6,09:21.60,1399.09,312,dropped,not sharpest in window,
+raw_0938.jpg,937,562.2,09:22.20,1408.42,312,dropped,not sharpest in window,
+raw_0939.jpg,938,562.8,09:22.80,1496.63,312,kept,,15.88
+raw_0940.jpg,939,563.4,09:23.40,1582.39,313,dropped,not sharpest in window,
+raw_0941.jpg,940,564.0,09:24.00,1627.65,313,dropped,not sharpest in window,
+raw_0942.jpg,941,564.6,09:24.60,1750.83,313,kept,,26.77
+raw_0943.jpg,942,565.2,09:25.20,1873.16,314,dropped,not sharpest in window,
+raw_0944.jpg,943,565.8,09:25.80,2117.34,314,dropped,not sharpest in window,
+raw_0945.jpg,944,566.4,09:26.40,2274.99,314,kept,,31.09
+raw_0946.jpg,945,567.0,09:27.00,2402.37,315,kept,,14.43
+raw_0947.jpg,946,567.6,09:27.60,2390.18,315,dropped,not sharpest in window,
+raw_0948.jpg,947,568.2,09:28.20,2327.38,315,dropped,not sharpest in window,
+raw_0949.jpg,948,568.8,09:28.80,2170.98,316,kept,,35.59
+raw_0950.jpg,949,569.4,09:29.40,1777.37,316,dropped,not sharpest in window,
+raw_0951.jpg,950,570.0,09:30.00,1645.9,316,dropped,not sharpest in window,
+raw_0952.jpg,951,570.6,09:30.60,1537.96,317,kept,,31.37
+raw_0953.jpg,952,571.2,09:31.20,1428.0,317,dropped,not sharpest in window,
+raw_0954.jpg,953,571.8,09:31.80,1423.93,317,dropped,not sharpest in window,
+raw_0955.jpg,954,572.4,09:32.40,1360.55,318,kept,,18.37
+raw_0956.jpg,955,573.0,09:33.00,1302.18,318,dropped,not sharpest in window,
+raw_0957.jpg,956,573.6,09:33.60,1258.49,318,dropped,not sharpest in window,
+raw_0958.jpg,957,574.2,09:34.20,1124.73,319,kept,,21.54
+raw_0959.jpg,958,574.8,09:34.80,1005.76,319,dropped,not sharpest in window,
+raw_0960.jpg,959,575.4,09:35.40,994.38,319,dropped,not sharpest in window,
+raw_0961.jpg,960,576.0,09:36.00,1037.23,320,kept,,14.79
+raw_0962.jpg,961,576.6,09:36.60,1020.18,320,dropped,not sharpest in window,
+raw_0963.jpg,962,577.2,09:37.20,994.73,320,dropped,not sharpest in window,
+raw_0964.jpg,963,577.8,09:37.80,1049.5,321,dropped,not sharpest in window,
+raw_0965.jpg,964,578.4,09:38.40,1058.51,321,kept,,16.44
+raw_0966.jpg,965,579.0,09:39.00,919.89,321,dropped,not sharpest in window,
+raw_0967.jpg,966,579.6,09:39.60,690.4,322,dropped,not sharpest in window,
+raw_0968.jpg,967,580.2,09:40.20,748.68,322,dropped,not sharpest in window,
+raw_0969.jpg,968,580.8,09:40.80,794.28,322,kept,,36.6
+raw_0970.jpg,969,581.4,09:41.40,932.32,323,dropped,not sharpest in window,
+raw_0971.jpg,970,582.0,09:42.00,1123.79,323,dropped,not sharpest in window,
+raw_0972.jpg,971,582.6,09:42.60,1274.48,323,kept,,40.2

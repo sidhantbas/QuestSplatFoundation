@@ -1,0 +1,233 @@
+{
+  "ply": "05_cleaned/temple_v03_scale.ply",
+  "colmap": "03_colmap/sparse_with_colonnade_txt/0",
+  "splats": 861787,
+  "centre_colmap_coords": [
+    0.410435859511036,
+    -0.6431371767031662,
+    0.9924631434460093
+  ],
+  "aligned_axes_rows_axis1_axis2_up": [
+    [
+      -0.9369279495831806,
+      -0.07006497549886902,
+      -0.3424279727157232
+    ],
+    [
+      0.3484848991049937,
+      -0.11182264405358444,
+      -0.93062020791118
+    ],
+    [
+      0.02691268075906837,
+      -0.9912550607614613,
+      0.1291863465276119
+    ]
+  ],
+  "up_tilt_vs_mean_camera_up_deg": 2.7326725763671558,
+  "thresholds": {
+    "max_scale_p99": 0.2011448018749677,
+    "max_scale_p99.9": 0.541570288382772,
+    "distance_p95": 5.887284347592374,
+    "distance_p99": 7.345465223215895
+  },
+  "cutoffs": {
+    "opacity < 0.02": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "opacity < 0.05": {
+      "count": 99539,
+      "pct": 11.550301872736535
+    },
+    "max scale > p99 (0.2011 units)": {
+      "count": 8618,
+      "pct": 1.0000150849339802
+    },
+    "max scale > p99.9 (0.5416 units)": {
+      "count": 862,
+      "pct": 0.1000247160841368
+    },
+    "aspect ratio > 10": {
+      "count": 674578,
+      "pct": 78.27665072691975
+    },
+    "aspect ratio > 20": {
+      "count": 538911,
+      "pct": 62.534129663130216
+    },
+    "distance > p95 (5.887 units)": {
+      "count": 43090,
+      "pct": 5.000075424669901
+    },
+    "distance > p99 (7.345 units)": {
+      "count": 8618,
+      "pct": 1.0000150849339802
+    }
+  },
+  "extra_cutoffs": {
+    "elongation (largest/middle) > 10": {
+      "count": 249752,
+      "pct": 28.980711010957464
+    },
+    "elongation (largest/middle) > 20": {
+      "count": 112877,
+      "pct": 13.098016099105696
+    }
+  },
+  "flat_disc_pct_smallest_lt_0.1x_middle": 36.28112282965512,
+  "summary": {
+    "opacity_median": 0.17488022520937552,
+    "max_scale_median": 0.015075447629316176,
+    "aspect_median": 34.573713964771464,
+    "distance_median": 2.524298738533844
+  },
+  "camera_bbox_aligned": {
+    "min": [
+      -4.875176838273605,
+      -3.7146725972631542,
+      -0.8924216259014821
+    ],
+    "max": [
+      5.966788239387086,
+      5.138684041107076,
+      -0.6187718149699872
+    ],
+    "size": [
+      10.841965077660692,
+      8.853356638370231,
+      0.2736498109314949
+    ]
+  },
+  "camera_bbox_colmap": {
+    "min": [
+      -5.259175067000607,
+      -0.7116532231780195,
+      -4.469941037043601
+    ],
+    "max": [
+      5.108753273439635,
+      0.6711857750767155,
+      4.114675134745293
+    ]
+  },
+  "ground_height_aligned": -0.910325257308123,
+  "arch_top_aligned": 1.8897470204282139,
+  "arch_height_units": 2.8000722777363367,
+  "median_camera_height_above_ground_units": 0.1477151043642213,
+  "colonnade_region_aligned": {
+    "axis1": [
+      -3.106796840277635,
+      -0.4139530234563449
+    ],
+    "axis2": [
+      -1.7194483025628506,
+      0.8919140477304484
+    ],
+    "height_above_ground": [
+      -0.3,
+      2.0
+    ]
+  },
+  "regions": {
+    "colonnade region": {
+      "splats": 277854,
+      "median_opacity": 0.15882266410132156,
+      "opacity_lt_0.02_pct": 0.0,
+      "opacity_lt_0.05_pct": 13.017987864130081,
+      "median_max_scale": 0.010612874524783877,
+      "max_scale_gt_p99_pct": 0.12704513881390947,
+      "max_scale_gt_p99.9_pct": 0.005398518646483405,
+      "median_aspect": 33.41660699641256,
+      "aspect_gt_10_pct": 77.04837792509736,
+      "aspect_gt_20_pct": 61.42398525844508,
+      "median_distance": 2.0011197186872627,
+      "distance_gt_p95_pct": 0.0,
+      "distance_gt_p99_pct": 0.0,
+      "median_elongation": 4.8820342657427105,
+      "elongation_gt_10_pct": 26.833876784210414,
+      "elongation_gt_20_pct": 12.017822309558257
+    },
+    "rest of scene (all non-colonnade)": {
+      "splats": 583933,
+      "median_opacity": 0.18327628674117824,
+      "opacity_lt_0.02_pct": 0.0,
+      "opacity_lt_0.05_pct": 10.851929930317349,
+      "median_max_scale": 0.017567215544791938,
+      "max_scale_gt_p99_pct": 1.4154021094885887,
+      "max_scale_gt_p99.9_pct": 0.1450508876874573,
+      "median_aspect": 35.09513628198902,
+      "aspect_gt_10_pct": 78.8611022154939,
+      "aspect_gt_20_pct": 63.0623718817056,
+      "median_distance": 3.1158792845065215,
+      "distance_gt_p95_pct": 7.379271252010076,
+      "distance_gt_p99_pct": 1.4758542504020153,
+      "median_elongation": 5.384399406404987,
+      "elongation_gt_10_pct": 30.002243408062224,
+      "elongation_gt_20_pct": 13.612006856951053
+    },
+    "  of which building core (inside camera footprint)": {
+      "splats": 530057,
+      "median_opacity": 0.18040668042378552,
+      "opacity_lt_0.02_pct": 0.0,
+      "opacity_lt_0.05_pct": 10.97919657697191,
+      "median_max_scale": 0.016015333383269537,
+      "max_scale_gt_p99_pct": 0.7838779602948363,
+      "max_scale_gt_p99.9_pct": 0.06395538593019241,
+      "median_aspect": 33.6740558885396,
+      "aspect_gt_10_pct": 78.31629428533158,
+      "aspect_gt_20_pct": 62.25802130714244,
+      "median_distance": 2.8836758645354874,
+      "distance_gt_p95_pct": 0.5671088203721486,
+      "distance_gt_p99_pct": 0.0,
+      "median_elongation": 5.32304098639387,
+      "elongation_gt_10_pct": 29.481169006352147,
+      "elongation_gt_20_pct": 13.103307757467594
+    },
+    "  of which outside core (far field: trees, sky, background)": {
+      "splats": 53876,
+      "median_opacity": 0.21754957911131403,
+      "opacity_lt_0.02_pct": 0.0,
+      "opacity_lt_0.05_pct": 9.599821813052193,
+      "median_max_scale": 0.050640138364670045,
+      "max_scale_gt_p99_pct": 7.62862870294751,
+      "max_scale_gt_p99.9_pct": 0.9429059321404707,
+      "median_aspect": 54.74112271809405,
+      "aspect_gt_10_pct": 84.22117454896429,
+      "aspect_gt_20_pct": 70.97594476204618,
+      "median_distance": 6.411835793067334,
+      "distance_gt_p95_pct": 74.40047516519415,
+      "distance_gt_p99_pct": 15.995990793674364,
+      "median_elongation": 6.109119313465639,
+      "elongation_gt_10_pct": 35.12881431435147,
+      "elongation_gt_20_pct": 18.616823817655355
+    }
+  },
+  "psnr": {
+    "images": 54,
+    "mean_db": 13.982983333333332,
+    "median_db": 13.553650000000001,
+    "worst5": [
+      [
+        "raw_0064",
+        9.1908
+      ],
+      [
+        "col_1926",
+        9.3187
+      ],
+      [
+        "raw_0162",
+        9.4804
+      ],
+      [
+        "raw_0354",
+        9.562
+      ],
+      [
+        "raw_0474",
+        10.7395
+      ]
+    ]
+  }
+}

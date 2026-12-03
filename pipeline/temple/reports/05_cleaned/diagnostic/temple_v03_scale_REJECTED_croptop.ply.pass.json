@@ -1,0 +1,13 @@
+{
+  "pass": "croptop",
+  "input": "05_cleaned/temple_v03_scale_REJECTED.ply",
+  "output": "05_cleaned/diagnostic/temple_v03_scale_REJECTED_croptop.ply",
+  "splats_in": 861787,
+  "rule": "crop top to 2.4000 (was 4.0691), same horizontal box and bottom",
+  "outside_box_total": 15219,
+  "above_new_top": 15219,
+  "removed": 15219,
+  "removed_pct": 1.765981617267376,
+  "splats_out": 846568,
+  "output_bytes": 199791599
+}

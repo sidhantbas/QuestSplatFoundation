@@ -1,0 +1,8 @@
+{
+  "label": "master",
+  "ply": "04_training/temple_master.ply",
+  "frames": 54,
+  "render_seconds": 258.4,
+  "psnr_all_mean": 22.5747423348646,
+  "psnr_all_median": 22.221479169651598
+}

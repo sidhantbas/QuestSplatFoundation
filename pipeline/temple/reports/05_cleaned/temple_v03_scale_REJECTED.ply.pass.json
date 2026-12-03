@@ -1,0 +1,13 @@
+{
+  "pass": "scale",
+  "input": "05_cleaned/temple_v02_opacity.ply",
+  "output": "05_cleaned/temple_v03_scale.ply",
+  "splats_in": 862030,
+  "rule": "remove largest axis > 1 units",
+  "info_above_0.5_not_removed": 1038,
+  "info_above_0.5_total": 1281,
+  "removed": 243,
+  "removed_pct": 0.028189274155191815,
+  "splats_out": 861787,
+  "output_bytes": 203383283
+}

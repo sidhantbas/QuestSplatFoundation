@@ -1,0 +1,14 @@
+{
+  "pass": "isolated",
+  "input": "05_cleaned/temple_v04_needles.ply",
+  "output": "05_cleaned/temple_v05_isolated.ply",
+  "splats_in": 843168,
+  "rule": "SOR k=16, remove mean neighbour distance > mean + 3 std",
+  "mean_nn_dist": 0.025912084220425777,
+  "std_nn_dist": 0.043796137189409376,
+  "threshold": 0.1573004957886539,
+  "removed": 10691,
+  "removed_pct": 1.267956089415158,
+  "splats_out": 832477,
+  "output_bytes": 196466123
+}

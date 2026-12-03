@@ -1,0 +1,88 @@
+{
+  "label": "v01",
+  "ply": "05_cleaned/temple_v01_crop.ply",
+  "frames": 54,
+  "render_seconds": 192.5,
+  "psnr_all_mean": 15.567889672479291,
+  "psnr_all_median": 14.57515729173849,
+  "building_frames": 46,
+  "building_frame_names": [
+    "col_1800",
+    "col_1818",
+    "col_1836",
+    "col_1854",
+    "col_1872",
+    "col_1890",
+    "col_1908",
+    "col_1926",
+    "col_1944",
+    "col_1962",
+    "col_1980",
+    "col_1998",
+    "col_2016",
+    "col_2034",
+    "raw_0017",
+    "raw_0040",
+    "raw_0090",
+    "raw_0112",
+    "raw_0138",
+    "raw_0186",
+    "raw_0209",
+    "raw_0281",
+    "raw_0305",
+    "raw_0330",
+    "raw_0354",
+    "raw_0378",
+    "raw_0400",
+    "raw_0426",
+    "raw_0448",
+    "raw_0474",
+    "raw_0498",
+    "raw_0520",
+    "raw_0546",
+    "raw_0594",
+    "raw_0666",
+    "raw_0688",
+    "raw_0712",
+    "raw_0736",
+    "raw_0760",
+    "raw_0808",
+    "raw_0832",
+    "raw_0857",
+    "raw_0880",
+    "raw_0904",
+    "raw_0930",
+    "raw_0952"
+  ],
+  "psnr_building_frames_median": 14.835518226841351,
+  "psnr_building_frames_mean": 15.923506927014234,
+  "psnr_building_mask_median": 23.845384910802238,
+  "prev_label": "master",
+  "prev_psnr_building_frames_median": 22.2215,
+  "delta_building_frames_median_db": -7.3859817731586475,
+  "delta_all_median_db": -7.646342708261509,
+  "hole_frac_max": 0.0,
+  "hole_worst_frames": [
+    [
+      "raw_0952",
+      0.0
+    ],
+    [
+      "raw_0930",
+      0.0
+    ],
+    [
+      "raw_0904",
+      0.0
+    ],
+    [
+      "raw_0880",
+      0.0
+    ],
+    [
+      "raw_0857",
+      0.0
+    ]
+  ],
+  "hole_frac_median": 0.0
+}

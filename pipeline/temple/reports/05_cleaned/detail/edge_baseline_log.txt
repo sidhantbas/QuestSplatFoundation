@@ -1,0 +1,2 @@
+temple_refined_cut {"recall": 0.8494, "precision": 0.8425, "f1": 0.8266, "psnr": 21.7959, "colour_gain_spread": 0.1491}
+temple_v08b_region {"recall": 0.8672, "precision": 0.8448, "f1": 0.8357, "psnr": 20.8768, "colour_gain_spread": 0.1438}
