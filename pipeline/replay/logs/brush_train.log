@@ -1,0 +1,1 @@
+brush $D --total-steps 3000 --export-every 250 --export-path $W/brush_exports  133.85s user 34.45s system 48% cpu 5:44.33 total

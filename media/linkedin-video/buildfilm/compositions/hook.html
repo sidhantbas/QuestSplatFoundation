@@ -1,0 +1,56 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#100D0A}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.layer{position:absolute;inset:0}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tag{position:absolute;left:192px;top:120px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#E8D5B0;text-transform:uppercase;white-space:nowrap}
+.tag b{background:#D9662B;color:#100D0A;padding:4px 12px;font-weight:800}
+.h{font-family:'Archivo Black';font-size:72px;line-height:1.04;color:#F4E8CF;letter-spacing:-.01em;white-space:nowrap}
+.h em{font-style:normal;color:#D9662B}
+.w{display:inline-block}
+.term{position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.88);border:1px solid #4a3d2c;padding:18px 26px;font-family:'JetBrains Mono';font-size:28px;line-height:1.6;color:#E8D5B0;white-space:pre}
+.term .ln{display:block}
+.term .p{color:#D9662B}
+.term .c{color:#8C7D60}
+.stats{position:absolute;right:192px;top:120px;text-align:right}
+.stat{font-family:'Archivo Black';font-size:80px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.s{font-size:56px}
+.lab{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:#B8A67F;text-transform:uppercase;margin:8px 0 30px}
+.note{position:absolute;font-family:'JetBrains Mono';font-size:22px;color:#A8987A;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.82) 0%,rgba(16,13,10,.25) 45%,rgba(16,13,10,0) 70%)}
+.shadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.94) 0%,rgba(16,13,10,.7) 28%,rgba(16,13,10,0) 55%),linear-gradient(180deg,rgba(16,13,10,.88) 0%,rgba(16,13,10,.5) 18%,rgba(16,13,10,0) 32%)}
+</style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    
+<video id="hook-v" class="clip full" src="assets/video/dancers.mp4" muted playsinline data-start="0" data-duration="2.903" data-track-index="1" style="transform-origin:50% 0;transform:scale(1.4)"></video>
+<img id="hook-p" class="clip full" src="assets/flip/f01.jpg" alt="" data-start="2.903" data-duration="2.903" data-track-index="1">
+<div class="shadeB"></div>
+<div id="hook-a" class="clip" data-start="0" data-duration="2.903" data-track-index="3" style="position:absolute;left:192px;bottom:150px">
+  <div class="h"><span class="w">A</span> <span class="w">VR</span> <span class="w">game</span> <span class="w">on</span> <span class="w">a</span> <span class="w">Quest</span> <span class="w">2.</span></div></div>
+<div id="hook-b" class="clip" data-start="2.903" data-duration="2.903" data-track-index="3" style="position:absolute;left:192px;bottom:150px">
+  <div class="h"><span class="w">It</span> <span class="w">started</span> <span class="w">as</span> <em><span class="w">one</span> <span class="w">phone</span> <span class="w">video.</span></em></div>
+  <div class="note" style="position:relative;margin-top:26px;font-size:30px;color:#E1D2B0">Every step below: re-run for real.</div></div>
+
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function wordsIn(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:26},{opacity:1,y:0,duration:.32,stagger:.06,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.25,ease:'power2.out'},at); }
+function fadeOut(sel, at, d){ tl.to(sel,{opacity:0,duration:d||.2,ease:'power2.in'},at); }
+function tagIn(sel, at){ tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||Math.min(.9,n*.018),ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d, dec){ const o={v:from}; const el=document.querySelector(sel);
+  const f=v=>dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'expo.out',onUpdate:()=>{el.textContent=f(o.v);}},at); }
+function punch(sel, at, s){ tl.fromTo(sel,{scale:s||1.06},{scale:1,duration:.45,ease:'expo.out'},at); }
+
+
+wordsIn('#hook-a', .1);
+tl.fromTo('#hook-p',{scale:1.08},{scale:1,duration:2.903,ease:'power1.out'},2.903);
+wordsIn('#hook-b', 2.903+.05); fadeIn('#hook-b .note', 3.29);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

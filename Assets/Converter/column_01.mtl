@@ -1,0 +1,3 @@
+newmtl column_01
+Kd 1 1 1
+map_Kd column_01_albedo.png

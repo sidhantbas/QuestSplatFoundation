@@ -1,0 +1,61 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#100D0A}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.layer{position:absolute;inset:0}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tag{position:absolute;left:192px;top:120px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#E8D5B0;text-transform:uppercase;white-space:nowrap}
+.tag b{background:#D9662B;color:#100D0A;padding:4px 12px;font-weight:800}
+.h{font-family:'Archivo Black';font-size:72px;line-height:1.04;color:#F4E8CF;letter-spacing:-.01em;white-space:nowrap}
+.h em{font-style:normal;color:#D9662B}
+.w{display:inline-block}
+.term{position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.88);border:1px solid #4a3d2c;padding:18px 26px;font-family:'JetBrains Mono';font-size:28px;line-height:1.6;color:#E8D5B0;white-space:pre}
+.term .ln{display:block}
+.term .p{color:#D9662B}
+.term .c{color:#8C7D60}
+.stats{position:absolute;right:192px;top:120px;text-align:right}
+.stat{font-family:'Archivo Black';font-size:80px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.s{font-size:56px}
+.lab{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:#B8A67F;text-transform:uppercase;margin:8px 0 30px}
+.note{position:absolute;font-family:'JetBrains Mono';font-size:22px;color:#A8987A;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.82) 0%,rgba(16,13,10,.25) 45%,rgba(16,13,10,0) 70%)}
+.shadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.94) 0%,rgba(16,13,10,.7) 28%,rgba(16,13,10,0) 55%),linear-gradient(180deg,rgba(16,13,10,.88) 0%,rgba(16,13,10,.5) 18%,rgba(16,13,10,0) 32%)}
+</style>
+  <div id="root" data-composition-id="capture" data-width="1920" data-height="1080">
+    
+<img id="cap-f00" class="clip full" src="assets/flip/f01.jpg" alt="" data-start="0" data-duration="0.484" data-track-index="1">
+<img id="cap-f01" class="clip full" src="assets/flip/f01.jpg" alt="" data-start="0.484" data-duration="0.242" data-track-index="1" style="z-index:1"><img id="cap-f02" class="clip full" src="assets/flip/f02.jpg" alt="" data-start="0.726" data-duration="0.242" data-track-index="1" style="z-index:2"><img id="cap-f03" class="clip full" src="assets/flip/f03.jpg" alt="" data-start="0.968" data-duration="0.242" data-track-index="1" style="z-index:3"><img id="cap-f04" class="clip full" src="assets/flip/f04.jpg" alt="" data-start="1.21" data-duration="0.242" data-track-index="1" style="z-index:4"><img id="cap-f05" class="clip full" src="assets/flip/f05.jpg" alt="" data-start="1.452" data-duration="0.242" data-track-index="1" style="z-index:5"><img id="cap-f06" class="clip full" src="assets/flip/f06.jpg" alt="" data-start="1.694" data-duration="0.242" data-track-index="1" style="z-index:6"><img id="cap-f07" class="clip full" src="assets/flip/f07.jpg" alt="" data-start="1.936" data-duration="0.242" data-track-index="1" style="z-index:7"><img id="cap-f08" class="clip full" src="assets/flip/f08.jpg" alt="" data-start="2.178" data-duration="0.242" data-track-index="1" style="z-index:8"><img id="cap-f09" class="clip full" src="assets/flip/f09.jpg" alt="" data-start="2.42" data-duration="0.242" data-track-index="1" style="z-index:9"><img id="cap-f10" class="clip full" src="assets/flip/f10.jpg" alt="" data-start="2.662" data-duration="0.242" data-track-index="1" style="z-index:10"><img id="cap-f11" class="clip full" src="assets/flip/f11.jpg" alt="" data-start="2.904" data-duration="0.242" data-track-index="1" style="z-index:11"><img id="cap-f12" class="clip full" src="assets/flip/f12.jpg" alt="" data-start="3.146" data-duration="0.242" data-track-index="1" style="z-index:12"><img id="cap-f13" class="clip full" src="assets/flip/f13.jpg" alt="" data-start="3.388" data-duration="0.242" data-track-index="1" style="z-index:13"><img id="cap-f14" class="clip full" src="assets/flip/f14.jpg" alt="" data-start="3.63" data-duration="0.242" data-track-index="1" style="z-index:14"><img id="cap-f15" class="clip full" src="assets/flip/f15.jpg" alt="" data-start="3.872" data-duration="0.242" data-track-index="1" style="z-index:15"><img id="cap-f16" class="clip full" src="assets/flip/f16.jpg" alt="" data-start="4.114" data-duration="0.242" data-track-index="1" style="z-index:16"><img id="cap-f17" class="clip full" src="assets/flip/f17.jpg" alt="" data-start="4.356" data-duration="0.242" data-track-index="1" style="z-index:17"><img id="cap-f18" class="clip full" src="assets/flip/f18.jpg" alt="" data-start="4.598" data-duration="0.242" data-track-index="1" style="z-index:18"><img id="cap-f19" class="clip full" src="assets/flip/f19.jpg" alt="" data-start="4.84" data-duration="0.242" data-track-index="1" style="z-index:19"><img id="cap-f20" class="clip full" src="assets/flip/f20.jpg" alt="" data-start="5.082" data-duration="0.724" data-track-index="1" style="z-index:20">
+<div class="shade" style="z-index:30"></div>
+<div style="position:absolute;inset:0;z-index:40">
+<div id="tag" class="tag"><b>01</b><span>Capture → frames</span></div>
+<div id="cap-h" class="h" style="position:absolute;left:192px;top:200px"><span class="w">Walk</span> <span class="w">around</span> <span class="w">it.</span><br><span class="w">Slice</span> <span class="w">the</span> <span class="w">walk.</span></div>
+<div class="stats" style="background:rgba(16,13,10,.8);padding:24px 30px 0 40px;top:100px;right:172px"><div id="cap-n" class="stat">0</div><div class="lab">frames · one every 0.6 s</div>
+<div id="cap-ts" class="stat s">00:00</div><div class="lab">into the walk</div></div>
+<div id="cap-t" class="term"><span id="cap-t-l0" class="ln"><span class="p">$ </span>ffmpeg -i Temple.mp4 -an -vf "fps=5/3,scale=1600:-2:flags=lanczos" \</span><span id="cap-t-l1" class="ln c">       -q:v 2 01_frames_raw/raw_%04d.jpg</span><span id="cap-t-l2" class="ln c"># 972 frames, 1600×900, JPEG q2</span></div>
+</div>
+
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function wordsIn(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:26},{opacity:1,y:0,duration:.32,stagger:.06,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.25,ease:'power2.out'},at); }
+function fadeOut(sel, at, d){ tl.to(sel,{opacity:0,duration:d||.2,ease:'power2.in'},at); }
+function tagIn(sel, at){ tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||Math.min(.9,n*.018),ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d, dec){ const o={v:from}; const el=document.querySelector(sel);
+  const f=v=>dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'expo.out',onUpdate:()=>{el.textContent=f(o.v);}},at); }
+function punch(sel, at, s){ tl.fromTo(sel,{scale:s||1.06},{scale:1,duration:.45,ease:'expo.out'},at); }
+
+
+tagIn('#tag', .05); wordsIn('#cap-h', .15);
+typeLine('#cap-t-l0', .5, .8); typeLine('#cap-t-l1', 1.3, .4); fadeIn('#cap-t-l2', 3.387);
+fadeIn('#cap-t', .4, .15);
+count('#cap-n', 0.484, 0, 972, 4.839);
+const TS=[24.0, 48.0, 72.0, 96.0, 120.0, 144.0, 168.0, 192.0, 216.0, 240.0, 264.0, 288.0, 312.0, 336.0, 360.0, 384.0, 408.0, 432.0, 456.0, 480.0]; const tsEl=document.querySelector('#cap-ts');
+const o={i:0}; tl.fromTo(o,{i:0},{i:19,duration:4.598,ease:'steps(19)',onUpdate:()=>{const s=TS[Math.round(o.i)];tsEl.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');}},0.484);
+
+    window.__timelines["capture"] = tl;
+  </script>
+</template>

@@ -136,3 +136,26 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# ---- Repository housekeeping (non-Unity folders) ----
+.DS_Store
+~$*
+__pycache__/
+*.pyc
+*.blend1
+.utmp/
+/ProfilerCaptures/
+
+# Older report versions stay on disk only; the final report is in docs/report/
+/docs/report/archive/
+
+# HyperFrames caches and finished renders (final films are attached to the GitHub Release)
+media/**/.hyperframes/
+media/**/.thumbnails/
+media/**/.transcode-cache/
+media/**/.waveform-cache/
+node_modules/
+/media/linkedin-video/*.mp4
+
+# Replay logs are evidence, keep them
+!/pipeline/replay/logs/*.log

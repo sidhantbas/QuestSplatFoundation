@@ -106,7 +106,9 @@ public static class GuideBuilder
         tree.blendParameter = "Speed";
         tree.useAutomaticThresholds = false;
         tree.AddChild(idle, 0f);
-        tree.AddChild(walk, 1.1f);
+        // a mocap walk (Assets/Characters/Mixamo/*Walk*.fbx, Humanoid) replaces the procedural one, at its own speed
+        var (mWalk, mSpeed) = MocapClip("Walk");
+        tree.AddChild(mWalk ? mWalk : walk, mWalk ? mSpeed : 1.1f);
         tree.AddChild(run, 3.2f);
         loco.speedParameter = "WalkRate";
         loco.speedParameterActive = true;
@@ -138,9 +140,17 @@ public static class GuideBuilder
         anim.applyRootMotion = false;
         anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         var cc = g.GetComponent<CharacterController>(); if (!cc) cc = g.AddComponent<CharacterController>();
-        cc.height = 1.8f; cc.radius = 0.25f; cc.center = new Vector3(0, 0.92f, 0);   // soles at the pivot (checked in Play mode): capsule bottom = feet cc.stepOffset = 0.3f; cc.slopeLimit = 45f; cc.skinWidth = 0.03f;
+        // A CharacterController rests with its capsule bottom one skinWidth above the ground, so the capsule bottom
+        // sits skinWidth below the pivot: the pivot (= the soles) then lands exactly on the floor.
+        // (These settings used to sit inside a // comment, so the default 0.08 m skin left the guide floating ~7 cm.)
+        cc.height = 1.8f; cc.radius = 0.25f; cc.stepOffset = 0.3f; cc.slopeLimit = 45f; cc.skinWidth = 0.03f;
+        cc.center = new Vector3(0, cc.height / 2 - cc.skinWidth, 0);
         var gc = g.GetComponent<GuideCompanion>(); if (!gc) gc = g.AddComponent<GuideCompanion>();
         gc.route = Route();
+        var (mw, ms) = MocapClip("Walk");
+        if (mw) { gc.walkSpeed = ms; gc.minSpeed = Mathf.Min(0.5f, ms * 0.6f); gc.maxSpeed = ms * 1.45f; }   // pace around the clip's own speed
+        var ctl = g.GetComponent<GuideControl>();
+        if (ctl && mw) ctl.walkSpeed = ms;
         if (!g.GetComponent<GuideControl>()) g.AddComponent<GuideControl>();
         if (!g.GetComponent<FootIK>()) g.AddComponent<FootIK>();
         EditorUtility.SetDirty(g);
@@ -156,6 +166,16 @@ public static class GuideBuilder
         // z ~12.5; the lower plaza bowl (~ -1 m, ramped) lies between the terrace and the colonnade steps (z 5..8).
         S("Welcome: the Temple of Music", 0, 15.5f, new Vector3(0, 13, 1)),
         S("The bandstand stage", 0, 13.8f, new Vector3(0, 3, 4)),
+        // backstage visit (Assets/Backstage): up the stage-end ramp, along the centre aisle (half steps on the tiers),
+        // through the stage door into the bandmaster's dressing room, and back out
+        P("to the stage ramp", 7.0f, 12.3f),
+        P("up the stage ramp", 6.5f, 9.3f),
+        P("stage, centre aisle", 0.4f, 8.6f),
+        S("The stage door", 0.3f, 1.0f, new Vector3(0.08f, 2.8f, -1.7f)),
+        S("Backstage: the bandmaster's dressing room", 0.1f, -4.0f, new Vector3(-3.3f, 3.2f, -4.2f)),
+        P("back out through the stage door", 0.2f, 0.8f),
+        P("down the stage aisle", 0.4f, 8.6f),
+        P("down the stage ramp", 6.5f, 9.3f),
         P("terrace, right", 8, 13.5f),
         P("down to the plaza", 12.5f, 9.6f),
         P("towards the right steps", 16.5f, 8.4f),
@@ -179,15 +199,29 @@ public static class GuideBuilder
     static GuideCompanion.Stop S(string n, float x, float z, Vector3 at) => new GuideCompanion.Stop { name = n, stand = new Vector3(x, 0, z), pointAt = at, present = true };
     static GuideCompanion.Stop P(string n, float x, float z) => new GuideCompanion.Stop { name = n, stand = new Vector3(x, 0, z), present = false };
 
+    /// First looping humanoid clip in Assets/Characters/Mixamo whose file name contains `key`, with its root speed (m/s).
+    public static (AnimationClip, float) MocapClip(string key)
+    {
+        foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Characters/Mixamo" }))
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            if (System.IO.Path.GetFileNameWithoutExtension(path).IndexOf(key, System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(path))
+                if (o is AnimationClip c && !c.name.StartsWith("__preview") && c.humanMotion)
+                    return (c, Mathf.Max(0.3f, new Vector2(c.averageSpeed.x, c.averageSpeed.z).magnitude));
+        }
+        return (null, 0f);
+    }
+
     // ---- clip helpers ----
     static float Env(float t, float a, float b, float end) =>
         t < a ? Mathf.SmoothStep(0, 1, t / a) : t < b ? 1f : Mathf.SmoothStep(1, 0, (t - b) / (end - b));
 
-    static void Set(float[] m, string name, float v) { int i = System.Array.IndexOf(HumanTrait.MuscleName, name); if (i >= 0) m[i] = v; else Debug.LogWarning("muscle? " + name); }
-    static void Add(float[] m, string name, float v) { int i = System.Array.IndexOf(HumanTrait.MuscleName, name); if (i >= 0) m[i] += v; else Debug.LogWarning("muscle? " + name); }
+    internal static void Set(float[] m, string name, float v) { int i = System.Array.IndexOf(HumanTrait.MuscleName, name); if (i >= 0) m[i] = v; else Debug.LogWarning("muscle? " + name); }
+    internal static void Add(float[] m, string name, float v) { int i = System.Array.IndexOf(HumanTrait.MuscleName, name); if (i >= 0) m[i] += v; else Debug.LogWarning("muscle? " + name); }
 
-    delegate void PoseFn(float t, float[] muscles, ref Vector3 root);
-    static AnimationClip Clip(string name, float length, bool loop, HumanPose rest, float[] baseM, PoseFn f)
+    internal delegate void PoseFn(float t, float[] muscles, ref Vector3 root);
+    internal static AnimationClip Clip(string name, float length, bool loop, HumanPose rest, float[] baseM, PoseFn f)
     {
         int n = Mathf.RoundToInt(length * Fps) + 1;
         int mc = HumanTrait.MuscleCount;

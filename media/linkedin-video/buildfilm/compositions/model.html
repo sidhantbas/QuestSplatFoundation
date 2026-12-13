@@ -1,0 +1,70 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#100D0A}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.layer{position:absolute;inset:0}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tag{position:absolute;left:192px;top:120px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#E8D5B0;text-transform:uppercase;white-space:nowrap}
+.tag b{background:#D9662B;color:#100D0A;padding:4px 12px;font-weight:800}
+.h{font-family:'Archivo Black';font-size:72px;line-height:1.04;color:#F4E8CF;letter-spacing:-.01em;white-space:nowrap}
+.h em{font-style:normal;color:#D9662B}
+.w{display:inline-block}
+.term{position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.88);border:1px solid #4a3d2c;padding:18px 26px;font-family:'JetBrains Mono';font-size:28px;line-height:1.6;color:#E8D5B0;white-space:pre}
+.term .ln{display:block}
+.term .p{color:#D9662B}
+.term .c{color:#8C7D60}
+.stats{position:absolute;right:192px;top:120px;text-align:right}
+.stat{font-family:'Archivo Black';font-size:80px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.s{font-size:56px}
+.lab{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:#B8A67F;text-transform:uppercase;margin:8px 0 30px}
+.note{position:absolute;font-family:'JetBrains Mono';font-size:22px;color:#A8987A;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.82) 0%,rgba(16,13,10,.25) 45%,rgba(16,13,10,0) 70%)}
+.shadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.94) 0%,rgba(16,13,10,.7) 28%,rgba(16,13,10,0) 55%),linear-gradient(180deg,rgba(16,13,10,.88) 0%,rgba(16,13,10,.5) 18%,rgba(16,13,10,0) 32%)}
+</style>
+  <div id="root" data-composition-id="model" data-width="1920" data-height="1080">
+    
+<img id="md-col" class="clip full" src="assets/img/colliders.jpg" alt="" data-start="0" data-duration="3.387" data-track-index="1">
+<div id="md-wand" class="layer">
+  <video id="md-ww" class="clip" src="assets/video/wand_wire.mp4" muted playsinline data-start="3.387" data-duration="2.903" data-track-index="2" style="position:absolute;left:-480px;top:0;width:1920px;height:1080px;clip-path:inset(0 480px 0 480px)"></video>
+  <video id="md-ws" class="clip" src="assets/video/wand_shaded.mp4" muted playsinline data-start="3.387" data-duration="2.903" data-track-index="3" style="position:absolute;left:480px;top:0;width:1920px;height:1080px;clip-path:inset(0 480px 0 480px)"></video>
+</div>
+<div id="md-div" class="clip" data-start="3.387" data-duration="2.903" data-track-index="6" style="position:absolute;left:958px;top:0;width:4px;height:1080px;background:#D9662B"></div>
+<video id="md-vw" class="clip full" src="assets/video/village_wire.mp4" muted playsinline data-start="6.29" data-duration="3.387" data-track-index="4"></video>
+<video id="md-vs" class="clip full" src="assets/video/village_shaded.mp4" muted playsinline data-start="6.29" data-duration="3.387" data-track-index="5" style="z-index:5"></video>
+<div class="shade" style="z-index:9"></div>
+<div style="position:absolute;inset:0;z-index:10">
+<div id="tag" class="tag"><b>06</b><span>Solid parts · Unity + Blender</span></div>
+<div id="md-a" class="clip" data-start="0" data-duration="3.387" data-track-index="7" style="position:absolute;left:172px;top:190px;background:rgba(16,13,10,.82);padding:22px 30px">
+  <div class="h" style="font-size:54px"><span class="w">Splats</span> <span class="w">look</span> <span class="w">real,</span><br><span class="w">but</span> <span class="w">you</span> <span class="w">can't</span> <span class="w">stand</span> <span class="w">on</span> <span class="w">them.</span></div>
+  <div style="margin-top:34px"><span class="stat">9% → <span id="md-p">9</span>%</span><div class="lab">collider overlap with the scanned stone</div></div></div>
+<div id="md-b" class="clip" data-start="3.387" data-duration="2.903" data-track-index="7" style="position:absolute;left:172px;top:190px;background:rgba(16,13,10,.82);padding:22px 30px">
+  <div class="h" style="font-size:54px"><span class="w">The</span> <span class="w">wand:</span> <span class="w">modelled</span> <span class="w">in</span> <span class="w">Blender.</span></div>
+  <div class="lab" style="margin-top:20px">20 parts · 20,444 triangles · wireframe | shaded</div></div>
+<div id="md-c" class="clip" data-start="6.29" data-duration="3.387" data-track-index="7" style="position:absolute;left:172px;top:190px;background:rgba(16,13,10,.82);padding:22px 30px">
+  <div class="h" style="font-size:54px"><span class="w">The</span> <span class="w">village:</span> <span class="w">963</span> <span class="w">meshes.</span></div>
+  <div class="lab" style="margin-top:20px">OpenStreetMap footprints → Bevel ×54 · Array ×25 · 92,208 triangles</div></div>
+</div>
+
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function wordsIn(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:26},{opacity:1,y:0,duration:.32,stagger:.06,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.25,ease:'power2.out'},at); }
+function fadeOut(sel, at, d){ tl.to(sel,{opacity:0,duration:d||.2,ease:'power2.in'},at); }
+function tagIn(sel, at){ tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||Math.min(.9,n*.018),ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d, dec){ const o={v:from}; const el=document.querySelector(sel);
+  const f=v=>dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'expo.out',onUpdate:()=>{el.textContent=f(o.v);}},at); }
+function punch(sel, at, s){ tl.fromTo(sel,{scale:s||1.06},{scale:1,duration:.45,ease:'expo.out'},at); }
+
+
+tagIn('#tag', .05); wordsIn('#md-a', .15); count('#md-p', 1.452, 9, 74, 1.452);
+tl.fromTo('#md-col',{scale:1.06},{scale:1,duration:3.387,ease:'power1.out'},0);
+wordsIn('#md-b', 3.387+.05); wordsIn('#md-c', 6.29+.05);
+tl.fromTo('#md-vs',{clipPath:'inset(0% 0% 0% 100%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.452,ease:'power2.inOut'},6.29+0.968);
+
+    window.__timelines["model"] = tl;
+  </script>
+</template>

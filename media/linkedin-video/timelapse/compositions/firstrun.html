@@ -1,0 +1,44 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#22190F}
+.shot{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 50%}
+.cam img,.cam video,img.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.plate{position:absolute;left:96px;bottom:96px}
+.pin{background:#E8D5B0;padding:24px 40px 30px;color:#22190F;display:inline-block}
+.date{font-family:'Oswald';font-weight:600;font-size:40px;letter-spacing:.06em;color:#A4471B;text-transform:uppercase;line-height:1;margin-bottom:12px}
+.line{font-family:'Archivo Black';font-size:64px;line-height:1.05;letter-spacing:-0.01em;white-space:nowrap}
+.w{display:inline-block}
+.num{color:#A4471B;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+  <div id="root" data-composition-id="firstrun" data-width="1920" data-height="1080">
+    <div id="run-w1" class="shot" data-layout-allow-overflow><div class="cam"><video id="run-hill" class="clip" src="assets/video/hill_walk.mp4" muted playsinline data-start="0" data-duration="7.742" data-track-index="1"></video></div></div><div id="run-p1" class="plate clip" data-start="0" data-duration="7.742" data-track-index="5" style="z-index:20"><div class="pin"><div class="date w">7 Dec</div><div class="line"><span class="w">First</span> <span class="w">run</span> <span class="w">on</span> <span class="w">a</span> <span class="w">Quest</span> <span class="w">2</span></div></div></div><div id="run-w2" class="shot" data-layout-allow-overflow style="z-index:2"><div class="cam"><video id="run-dance" class="clip" src="assets/video/dancers.mp4" muted playsinline data-start="7.742" data-duration="3.871" data-track-index="2"></video></div></div><div id="run-p2" class="plate clip" data-start="7.742" data-duration="3.871" data-track-index="5" style="z-index:20"><div class="pin"><div class="line"><span class="w">A</span> <span class="w">DJ</span> <span class="w">and</span> <span class="w">dancers</span> <span class="w">on</span> <span class="w">the</span> <span class="w">beat</span></div></div></div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function plateIn(id, at){
+  tl.fromTo(id+' .pin',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.45,ease:'expo.out'},at);
+  tl.fromTo(id+' .w',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,stagger:.067,ease:'power2.out'},at+.12);
+}
+function plateOut(id, at){
+  tl.to(id+' .pin',{opacity:0,filter:'blur(8px)',duration:.18,ease:'power2.in'},at);
+}
+function push(id, at, dur, to){ tl.fromTo(id+' .cam',{scale:1},{scale:to||1.06,duration:dur,ease:'power1.inOut'},at); }
+function pan(id, at, dur){ tl.fromTo(id+' .cam',{x:0},{x:-48,duration:dur,ease:'power1.inOut'},at); }
+function blurIn(id, at){ tl.fromTo(id+' .cam',{filter:'blur(14px)'},{filter:'blur(0px)',duration:.16,ease:'power2.out'},at); }
+function blurOut(id, at){ tl.fromTo(id+' .cam',{filter:'blur(0px)'},{filter:'blur(14px)',duration:.13,ease:'power2.in',immediateRender:false},at-.13); }
+function whipIn(id, at){ tl.fromTo(id+' .cam',{x:120,scale:1.14,filter:'blur(18px)'},{x:0,scale:1,filter:'blur(0px)',duration:.22,ease:'power3.out'},at); }
+function whipOut(sel, at){ tl.to(sel,{x:-120,scale:1.14,filter:'blur(18px)',duration:.22,ease:'power3.in'},at-.22); }
+function count(id, at, to, dur){
+  const o={v:0}; const el=document.querySelector(id);
+  tl.fromTo(o,{v:0},{v:to,duration:dur,ease:'expo.out',onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('en-US');}},at);
+}
+
+tl.fromTo('#run-w1 .cam',{scale:1.15},{scale:1,duration:.45,ease:'expo.out'},0);
+plateIn('#run-p1',0.5);
+plateIn('#run-p2',7.802);
+whipOut('#run-w2 .cam',11.613);
+whipOut('#run-p2 .pin',11.613);
+    window.__timelines["firstrun"] = tl;
+  </script>
+</template>

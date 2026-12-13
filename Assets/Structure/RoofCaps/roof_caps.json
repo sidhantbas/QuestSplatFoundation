@@ -1,0 +1,81 @@
+{
+ "frame_up_unity": [
+  0.010499903138840314,
+  0.9977907954223681,
+  -0.06559939484837378
+ ],
+ "attic": {
+  "x": [
+   -11.0,
+   11.0
+  ],
+  "z": [
+   -6.0,
+   9.0
+  ],
+  "walls_x": [
+   -10.753902152464756,
+   10.441017077787016
+  ],
+  "walls_z": [
+   -5.30888305636815,
+   7.717718163747844
+  ],
+  "plane_y_a_bx_cz": [
+   23.25991246378155,
+   0.018707239415486958,
+   0.005317726603970547
+  ]
+ },
+ "decks": [
+  {
+   "side": "left",
+   "x0": -31.201175929242723,
+   "x1": -11.0,
+   "back": -1.8500000000000112,
+   "front": 3.8499999999999686,
+   "y": 11.486062063080436,
+   "bal_top": 11.811062063080419,
+   "supported_layer_splats": 242
+  },
+  {
+   "side": "right",
+   "x0": 11.0,
+   "x1": 31.048978471766933,
+   "back": -1.350000000000013,
+   "front": 4.1499999999999675,
+   "y": 12.17436314190095,
+   "bal_top": 12.449363141900932,
+   "supported_layer_splats": 293
+  }
+ ],
+ "attic_body": {
+  "x0": -10.934275463600569,
+  "x1": 10.49906558421071,
+  "z0": -4.863168381241543,
+  "z1": 7.373347063531055,
+  "bottom_below_roof_m": 3.71
+ },
+ "cornice_ledge": {
+  "x0": -12.057429704563955,
+  "x1": 11.572272258618677,
+  "z0": -6.1882033105075775,
+  "z1": 8.90941784627475
+ },
+ "removed": {
+  "attic_above_roof": 80,
+  "attic_solid_volume_and_reach": 12114,
+  "needles_near_attic": 1743,
+  "colonnade_roof_decks": 6189,
+  "attic_walls": 2601,
+  "total": 22361,
+  "of_which_photo_supported": 771
+ },
+ "keep_if_photo_support_over": 0.35,
+ "stone_rgb": [
+  141.1,
+  142.8,
+  133.0
+ ],
+ "status": "inferred: the photos (all from the ground) never saw these surfaces; shape = flat slab at the photographed cornice / balustrade base"
+}

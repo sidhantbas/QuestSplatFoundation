@@ -395,3 +395,30 @@ vertically continuous opaque splats), wall boxes (piers, wall faces, door frame)
 r 8.04 m). Outer edges ramp (<= 30 deg) down to the Playground ground. Check: `scripts/walkable_check.py`.
 Unity side: `Assets/Editor/Walkable/WalkableBuilder.cs` (Tools > Walkable > Build colliders / Set up locomotion /
 Toggle debug view / Verify), `Assets/Walkable/WalkableDebugView.cs`.
+
+## Backstage door (2026-12-03)
+
+The stage door at the back of the niche now opens into a built room: Unity `Assets/Backstage`, with
+**Tools ▸ Backstage ▸ Build room**.
+
+- **Door.** Measured from an orthographic render: x −0.59..0.75, y 1.72..3.75 (Unity metres). The niche back wall
+  face is at z ≈ −1.66.
+- **Finding.** The niche back wall is a stack of faint, large, flat splats. Behind it, the unfilmed stage house is
+  fog. Once the room was built, those splats fogged the interior. Close to the camera, their projection smeared a grey
+  veil over the doorway. Deleting them made the wall see-through or blotchy from the stage.
+- **Fix: a helper mesh.** An opaque curved backing (r 8.19 m about the niche axis), textured with a capture of the
+  splat wall from the axis (`scripts/niche_backing_capture.md`, `scripts/niche_backing_stitch.py`).
+- **Splat chain.** Each step writes a new file; reports are in `05_cleaned/door/`.
+
+  | Step | What it does | Count |
+  |---|---|---|
+  | `scripts/door_cut.py` | Door panel, room volume and veils removed | 502 splats |
+  | `scripts/backing_cull.py --front-sheets 9` | Hidden fill behind the backing removed, plus large sheets within 9 m of the door | 5,463 + 602 |
+  | `scripts/room_clear.py --sigma 3` | Splats whose Gaussian reaches into the room, doorway or approach shrunk about their centre | 304 |
+
+  → `temple_core_deblob_top4_backstage.ply` (841,215 splats; in the Unity scene). `temple_core_deblob_top4.ply` is
+  unchanged.
+- **Rejected.**
+  - A flat unlit "skin" behind the wall: it showed as a lighter rectangle from the terrace.
+  - Deleting all large splats near the door without a backing: the wall went blotchy.
+  - 7.5° capture strips: they left visible seams.

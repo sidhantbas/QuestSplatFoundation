@@ -67,8 +67,10 @@ public static class PlaygroundBuilder
         var mats = new Dictionary<string, Material>();
         if (ground != null)
         {
-            BuildGround(root.transform, ground);
+            var groundGo = BuildGround(root.transform, ground);
             log.AppendLine($"ground: {ground.cols}x{ground.rows} grid at {ground.step} m + skirt to 250 m, paving texture {PavingTex}");
+            if (GameObject.Find("Landscape"))   // the hill blockout (Tools > Landscape) contains this ground
+            { groundGo.SetActive(false); log.AppendLine("ground disabled: the Landscape hill replaces it"); }
             var oldPlane = GameObject.Find("PlazaMeshPlane (ProBuilder)");
             if (oldPlane) { oldPlane.SetActive(false); log.AppendLine("ProBuilder test plane disabled (the ground replaces it)"); }
         }

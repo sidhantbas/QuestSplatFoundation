@@ -1,0 +1,60 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#100D0A}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.layer{position:absolute;inset:0}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tag{position:absolute;left:192px;top:120px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#E8D5B0;text-transform:uppercase;white-space:nowrap}
+.tag b{background:#D9662B;color:#100D0A;padding:4px 12px;font-weight:800}
+.h{font-family:'Archivo Black';font-size:72px;line-height:1.04;color:#F4E8CF;letter-spacing:-.01em;white-space:nowrap}
+.h em{font-style:normal;color:#D9662B}
+.w{display:inline-block}
+.term{position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.88);border:1px solid #4a3d2c;padding:18px 26px;font-family:'JetBrains Mono';font-size:28px;line-height:1.6;color:#E8D5B0;white-space:pre}
+.term .ln{display:block}
+.term .p{color:#D9662B}
+.term .c{color:#8C7D60}
+.stats{position:absolute;right:192px;top:120px;text-align:right}
+.stat{font-family:'Archivo Black';font-size:80px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.s{font-size:56px}
+.lab{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:#B8A67F;text-transform:uppercase;margin:8px 0 30px}
+.note{position:absolute;font-family:'JetBrains Mono';font-size:22px;color:#A8987A;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.82) 0%,rgba(16,13,10,.25) 45%,rgba(16,13,10,0) 70%)}
+.shadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.94) 0%,rgba(16,13,10,.7) 28%,rgba(16,13,10,0) 55%),linear-gradient(180deg,rgba(16,13,10,.88) 0%,rgba(16,13,10,.5) 18%,rgba(16,13,10,0) 32%)}
+</style>
+  <div id="root" data-composition-id="perf" data-width="1920" data-height="1080">
+    
+<style>.pr{position:absolute;left:192px;width:1536px;height:120px}
+.pv{position:absolute;left:0;top:4px;font-family:'JetBrains Mono';font-weight:700;font-size:30px;color:#E8D5B0}
+.pb{position:absolute;left:278px;top:0;height:44px;width:1100px}
+.pb i{position:absolute;left:0;top:0;height:44px;background:#D9662B;border-radius:0 4px 4px 0;transform-origin:0 50%}
+.pn{position:absolute;top:-4px;margin-left:-192px;font-family:'Archivo Black';font-size:44px;color:#F4E8CF}
+.pc{position:absolute;left:278px;top:52px;font-family:'JetBrains Mono';font-size:28px;color:#B8A67F}</style>
+<div id="tag" class="tag"><b>08</b><span>Performance · Quest 2, flight</span></div>
+<div id="pf-h" class="h" style="position:absolute;left:192px;top:190px;font-size:56px"><span class="w">The</span> <span class="w">splat</span> <span class="w">was</span> <span class="w">the</span> <span class="w">bottleneck.</span></div>
+<div class="pr" style="top:330px"><div class="pv">v8</div><div class="pb"><i id="pf-b0" style="width:100px"></i></div><div id="pf-n0" class="pn" style="left:588px">6.6</div><div class="pc">start: a test camera drew the scene twice</div></div><div class="pr" style="top:450px"><div class="pv">v8.1</div><div class="pb"><i id="pf-b1" style="width:252px"></i></div><div id="pf-n1" class="pn" style="left:740px">16.5</div><div class="pc">removed the test camera</div></div><div class="pr" style="top:570px"><div class="pv">v8.2</div><div class="pb"><i id="pf-b2" style="width:453px"></i></div><div id="pf-n2" class="pn" style="left:941px">29.7</div><div class="pc">lighter preset · 150,000 splats</div></div><div class="pr" style="top:690px"><div class="pv">v8.6</div><div class="pb"><i id="pf-b3" style="width:588px"></i></div><div id="pf-n3" class="pn" style="left:1076px">38.5</div><div class="pc">75,000 splats · per-version settings</div></div>
+<div id="pf-tg" style="position:absolute;left:1570px;top:300px;width:0;height:480px;border-left:3px dashed #CDBB95"></div>
+<div id="pf-tl" class="note" style="left:1010px;top:814px;width:548px;text-align:right;color:#E1D2B0;font-size:28px">target 72 FPS · not reached yet</div>
+
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function wordsIn(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:26},{opacity:1,y:0,duration:.32,stagger:.06,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.25,ease:'power2.out'},at); }
+function fadeOut(sel, at, d){ tl.to(sel,{opacity:0,duration:d||.2,ease:'power2.in'},at); }
+function tagIn(sel, at){ tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||Math.min(.9,n*.018),ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d, dec){ const o={v:from}; const el=document.querySelector(sel);
+  const f=v=>dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'expo.out',onUpdate:()=>{el.textContent=f(o.v);}},at); }
+function punch(sel, at, s){ tl.fromTo(sel,{scale:s||1.06},{scale:1,duration:.45,ease:'expo.out'},at); }
+
+
+tagIn('#tag', .05); wordsIn('#pf-h', .1); fadeIn('#pf-tg', .3); fadeIn('#pf-tl', .3);
+tl.fromTo('.pr',{opacity:0,x:-30},{opacity:1,x:0,duration:.3,stagger:0.4838709677419355,ease:'power3.out'},0.968);
+tl.fromTo('.pb i',{scaleX:0},{scaleX:1,duration:.6,stagger:0.4838709677419355,ease:'expo.out'},0.968);
+count('#pf-n0', 0.968+0*0.4838709677419355, 0, 6.6, .6, 1);count('#pf-n1', 0.968+1*0.4838709677419355, 0, 16.5, .6, 1);count('#pf-n2', 0.968+2*0.4838709677419355, 0, 29.7, .6, 1);count('#pf-n3', 0.968+3*0.4838709677419355, 0, 38.5, .6, 1);
+
+    window.__timelines["perf"] = tl;
+  </script>
+</template>

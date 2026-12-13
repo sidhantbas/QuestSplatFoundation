@@ -1,0 +1,69 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#100D0A}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.layer{position:absolute;inset:0}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tag{position:absolute;left:192px;top:120px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#E8D5B0;text-transform:uppercase;white-space:nowrap}
+.tag b{background:#D9662B;color:#100D0A;padding:4px 12px;font-weight:800}
+.h{font-family:'Archivo Black';font-size:72px;line-height:1.04;color:#F4E8CF;letter-spacing:-.01em;white-space:nowrap}
+.h em{font-style:normal;color:#D9662B}
+.w{display:inline-block}
+.term{position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.88);border:1px solid #4a3d2c;padding:18px 26px;font-family:'JetBrains Mono';font-size:28px;line-height:1.6;color:#E8D5B0;white-space:pre}
+.term .ln{display:block}
+.term .p{color:#D9662B}
+.term .c{color:#8C7D60}
+.stats{position:absolute;right:192px;top:120px;text-align:right}
+.stat{font-family:'Archivo Black';font-size:80px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.s{font-size:56px}
+.lab{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:#B8A67F;text-transform:uppercase;margin:8px 0 30px}
+.note{position:absolute;font-family:'JetBrains Mono';font-size:22px;color:#A8987A;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.82) 0%,rgba(16,13,10,.25) 45%,rgba(16,13,10,0) 70%)}
+.shadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.94) 0%,rgba(16,13,10,.7) 28%,rgba(16,13,10,0) 55%),linear-gradient(180deg,rgba(16,13,10,.88) 0%,rgba(16,13,10,.5) 18%,rgba(16,13,10,0) 32%)}
+</style>
+  <div id="root" data-composition-id="select" data-width="1920" data-height="1080">
+    <style>
+.cell{position:absolute;width:192px;height:108px}
+.cell img{position:absolute;inset:0;width:192px;height:108px;object-fit:cover;outline:3px solid transparent;outline-offset:2px}
+.cell.keep img{outline-color:var(--k,transparent)}
+.cell .bar{position:absolute;left:0;top:116px;width:192px;height:6px;background:#2a221a}
+.cell .bar i{position:absolute;left:0;top:0;height:6px;background:#B8A67F;transform-origin:0 50%}
+.cell.keep .bar i{background:#D9662B}
+.cell .sv{position:absolute;right:0;top:124px;font-family:'JetBrains Mono';font-size:14px;color:#8C7D60}
+.wl{position:absolute;font-family:'JetBrains Mono';font-size:18px;color:#8C7D60;letter-spacing:.08em}
+</style>
+<div id="tag" class="tag"><b>02</b><span>Keep the sharpest</span></div>
+<div id="sel-h" class="h" style="position:absolute;left:192px;top:190px;font-size:56px"><span class="w">1</span> <span class="w">frame</span> <span class="w">per</span> <span class="w">1.8</span> <span class="w">s</span> <span class="w">window:</span> <span class="w">the</span> <span class="w">sharpest.</span></div>
+<div id="sel-g"><div class="wl" data-layout-ignore style="left:192px;top:300px">WINDOW 40</div><div class="wl" data-layout-ignore style="left:402px;top:300px">WINDOW 41</div><div class="wl" data-layout-ignore style="left:612px;top:300px">WINDOW 42</div><div class="wl" data-layout-ignore style="left:822px;top:300px">WINDOW 43</div><div class="wl" data-layout-ignore style="left:1032px;top:300px">WINDOW 44</div><div class="wl" data-layout-ignore style="left:1242px;top:300px">WINDOW 45</div><div class="wl" data-layout-ignore style="left:1452px;top:300px">WINDOW 46</div><div class="wl" data-layout-ignore style="left:1662px;top:300px">WINDOW 47</div><div id="sel-c0" class="cell drop" style="left:192px;top:330px"><img src="assets/flip/sel_raw_0121.jpg" alt=""><div class="bar"><i id="sel-b0" style="width:42px"></i></div><div class="sv" data-layout-ignore>258</div></div><div id="sel-c1" class="cell drop" style="left:192px;top:472px"><img src="assets/flip/sel_raw_0122.jpg" alt=""><div class="bar"><i id="sel-b1" style="width:44px"></i></div><div class="sv" data-layout-ignore>268</div></div><div id="sel-c2" class="cell keep" style="left:192px;top:614px"><img src="assets/flip/sel_raw_0123.jpg" alt=""><div class="bar"><i id="sel-b2" style="width:56px"></i></div><div class="sv" data-layout-ignore>344</div></div><div id="sel-c3" class="cell drop" style="left:402px;top:330px"><img src="assets/flip/sel_raw_0124.jpg" alt=""><div class="bar"><i id="sel-b3" style="width:108px"></i></div><div class="sv" data-layout-ignore>660</div></div><div id="sel-c4" class="cell drop" style="left:402px;top:472px"><img src="assets/flip/sel_raw_0125.jpg" alt=""><div class="bar"><i id="sel-b4" style="width:159px"></i></div><div class="sv" data-layout-ignore>969</div></div><div id="sel-c5" class="cell keep" style="left:402px;top:614px"><img src="assets/flip/sel_raw_0126.jpg" alt=""><div class="bar"><i id="sel-b5" style="width:188px"></i></div><div class="sv" data-layout-ignore>1143</div></div><div id="sel-c6" class="cell keep" style="left:612px;top:330px"><img src="assets/flip/sel_raw_0127.jpg" alt=""><div class="bar"><i id="sel-b6" style="width:192px"></i></div><div class="sv" data-layout-ignore>1165</div></div><div id="sel-c7" class="cell drop" style="left:612px;top:472px"><img src="assets/flip/sel_raw_0128.jpg" alt=""><div class="bar"><i id="sel-b7" style="width:190px"></i></div><div class="sv" data-layout-ignore>1154</div></div><div id="sel-c8" class="cell drop" style="left:612px;top:614px"><img src="assets/flip/sel_raw_0129.jpg" alt=""><div class="bar"><i id="sel-b8" style="width:172px"></i></div><div class="sv" data-layout-ignore>1045</div></div><div id="sel-c9" class="cell keep" style="left:822px;top:330px"><img src="assets/flip/sel_raw_0130.jpg" alt=""><div class="bar"><i id="sel-b9" style="width:155px"></i></div><div class="sv" data-layout-ignore>944</div></div><div id="sel-c10" class="cell drop" style="left:822px;top:472px"><img src="assets/flip/sel_raw_0131.jpg" alt=""><div class="bar"><i id="sel-b10" style="width:89px"></i></div><div class="sv" data-layout-ignore>546</div></div><div id="sel-c11" class="cell drop" style="left:822px;top:614px"><img src="assets/flip/sel_raw_0132.jpg" alt=""><div class="bar"><i id="sel-b11" style="width:74px"></i></div><div class="sv" data-layout-ignore>455</div></div><div id="sel-c12" class="cell keep" style="left:1032px;top:330px"><img src="assets/flip/sel_raw_0133.jpg" alt=""><div class="bar"><i id="sel-b12" style="width:59px"></i></div><div class="sv" data-layout-ignore>358</div></div><div id="sel-c13" class="cell drop" style="left:1032px;top:472px"><img src="assets/flip/sel_raw_0134.jpg" alt=""><div class="bar"><i id="sel-b13" style="width:50px"></i></div><div class="sv" data-layout-ignore>309</div></div><div id="sel-c14" class="cell drop" style="left:1032px;top:614px"><img src="assets/flip/sel_raw_0135.jpg" alt=""><div class="bar"><i id="sel-b14" style="width:34px"></i></div><div class="sv" data-layout-ignore>209</div></div><div id="sel-c15" class="cell drop" style="left:1242px;top:330px"><img src="assets/flip/sel_raw_0136.jpg" alt=""><div class="bar"><i id="sel-b15" style="width:43px"></i></div><div class="sv" data-layout-ignore>262</div></div><div id="sel-c16" class="cell drop" style="left:1242px;top:472px"><img src="assets/flip/sel_raw_0137.jpg" alt=""><div class="bar"><i id="sel-b16" style="width:71px"></i></div><div class="sv" data-layout-ignore>433</div></div><div id="sel-c17" class="cell keep" style="left:1242px;top:614px"><img src="assets/flip/sel_raw_0138.jpg" alt=""><div class="bar"><i id="sel-b17" style="width:88px"></i></div><div class="sv" data-layout-ignore>535</div></div><div id="sel-c18" class="cell drop" style="left:1452px;top:330px"><img src="assets/flip/sel_raw_0139.jpg" alt=""><div class="bar"><i id="sel-b18" style="width:80px"></i></div><div class="sv" data-layout-ignore>489</div></div><div id="sel-c19" class="cell drop" style="left:1452px;top:472px"><img src="assets/flip/sel_raw_0140.jpg" alt=""><div class="bar"><i id="sel-b19" style="width:87px"></i></div><div class="sv" data-layout-ignore>532</div></div><div id="sel-c20" class="cell keep" style="left:1452px;top:614px"><img src="assets/flip/sel_raw_0141.jpg" alt=""><div class="bar"><i id="sel-b20" style="width:95px"></i></div><div class="sv" data-layout-ignore>579</div></div><div id="sel-c21" class="cell drop" style="left:1662px;top:330px"><img src="assets/flip/sel_raw_0142.jpg" alt=""><div class="bar"><i id="sel-b21" style="width:95px"></i></div><div class="sv" data-layout-ignore>577</div></div><div id="sel-c22" class="cell drop" style="left:1662px;top:472px"><img src="assets/flip/sel_raw_0143.jpg" alt=""><div class="bar"><i id="sel-b22" style="width:91px"></i></div><div class="sv" data-layout-ignore>554</div></div><div id="sel-c23" class="cell keep" style="left:1662px;top:614px"><img src="assets/flip/sel_raw_0144.jpg" alt=""><div class="bar"><i id="sel-b23" style="width:95px"></i></div><div class="sv" data-layout-ignore>579</div></div></div>
+<div id="sel-r" style="position:absolute;left:192px;top:780px;display:flex;gap:80px;align-items:flex-end">
+  <div><div id="sel-k" class="stat">972</div><div class="lab" style="margin-bottom:0">frames → kept</div></div>
+  <div id="sel-nt" class="note" style="position:relative;font-size:28px;line-height:1.5;color:#E1D2B0">score = Laplacian variance<br>(how crisp the edges are)</div>
+</div>
+
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function wordsIn(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:26},{opacity:1,y:0,duration:.32,stagger:.06,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.25,ease:'power2.out'},at); }
+function fadeOut(sel, at, d){ tl.to(sel,{opacity:0,duration:d||.2,ease:'power2.in'},at); }
+function tagIn(sel, at){ tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||Math.min(.9,n*.018),ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d, dec){ const o={v:from}; const el=document.querySelector(sel);
+  const f=v=>dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'expo.out',onUpdate:()=>{el.textContent=f(o.v);}},at); }
+function punch(sel, at, s){ tl.fromTo(sel,{scale:s||1.06},{scale:1,duration:.45,ease:'expo.out'},at); }
+
+
+tagIn('#tag', .05); wordsIn('#sel-h', .1);
+tl.fromTo('#sel-g .wl',{opacity:0},{opacity:1,duration:.2,stagger:.05},.3);
+tl.fromTo('.cell img',{opacity:0,scale:.9},{opacity:1,scale:1,duration:.3,stagger:{each:.03,from:'start'},ease:'power2.out'},.35);
+tl.fromTo('.cell .bar i',{scaleX:0},{scaleX:1,duration:.6,stagger:.02,ease:'expo.out'},1.935);
+tl.fromTo('.cell .sv',{opacity:0},{opacity:1,duration:.2},2.419);
+tl.to(["#sel-c0", "#sel-c1", "#sel-c3", "#sel-c4", "#sel-c7", "#sel-c8", "#sel-c10", "#sel-c11", "#sel-c13", "#sel-c14", "#sel-c15", "#sel-c16", "#sel-c18", "#sel-c19", "#sel-c21", "#sel-c22"].join(','),{opacity:.22,duration:.35,ease:'power2.inOut'},3.387);
+tl.fromTo(["#sel-c2 img", "#sel-c5 img", "#sel-c6 img", "#sel-c9 img", "#sel-c12 img", "#sel-c17 img", "#sel-c20 img", "#sel-c23 img"].join(','),{'--k':'rgba(217,102,43,0)'},{'--k':'rgba(217,102,43,1)',duration:.2},3.387);
+fadeIn('#sel-r', 1.935); count('#sel-k', 3.387, 972, 324, 1.452);
+
+    window.__timelines["select"] = tl;
+  </script>
+</template>

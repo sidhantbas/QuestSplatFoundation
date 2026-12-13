@@ -1,0 +1,16 @@
+{
+ "input": "/Users/sid/SplatData/temple/05_cleaned/door/temple_core_deblob_top4_door_backing.ply",
+ "output": "/Users/sid/UnityProjects/QuestSplatFoundation/Assets/Splats/Temple/temple_core_deblob_top4_backstage.ply",
+ "boxes": [
+  "-3.65,3.65,1.70,4.95,-8.25,-1.94",
+  "-0.55,0.70,1.75,3.70,-1.96,-1.15",
+  "-0.50,0.65,2.05,3.60,-1.15,1.3"
+ ],
+ "sigma": 3.0,
+ "splats_in": 841215,
+ "splats_out": 841215,
+ "shrunk": 304,
+ "dropped": 0,
+ "shrink_factor_median": 0.6927122445778435,
+ "opacity_weight_touched": 94.9036224760097
+}

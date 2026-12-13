@@ -1,0 +1,98 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#100D0A}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.layer{position:absolute;inset:0}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tag{position:absolute;left:192px;top:120px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#E8D5B0;text-transform:uppercase;white-space:nowrap}
+.tag b{background:#D9662B;color:#100D0A;padding:4px 12px;font-weight:800}
+.h{font-family:'Archivo Black';font-size:72px;line-height:1.04;color:#F4E8CF;letter-spacing:-.01em;white-space:nowrap}
+.h em{font-style:normal;color:#D9662B}
+.w{display:inline-block}
+.term{position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.88);border:1px solid #4a3d2c;padding:18px 26px;font-family:'JetBrains Mono';font-size:28px;line-height:1.6;color:#E8D5B0;white-space:pre}
+.term .ln{display:block}
+.term .p{color:#D9662B}
+.term .c{color:#8C7D60}
+.stats{position:absolute;right:192px;top:120px;text-align:right}
+.stat{font-family:'Archivo Black';font-size:80px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.s{font-size:56px}
+.lab{font-family:'JetBrains Mono';font-size:28px;letter-spacing:.12em;color:#B8A67F;text-transform:uppercase;margin:8px 0 30px}
+.note{position:absolute;font-family:'JetBrains Mono';font-size:22px;color:#A8987A;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.82) 0%,rgba(16,13,10,.25) 45%,rgba(16,13,10,0) 70%)}
+.shadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.94) 0%,rgba(16,13,10,.7) 28%,rgba(16,13,10,0) 55%),linear-gradient(180deg,rgba(16,13,10,.88) 0%,rgba(16,13,10,.5) 18%,rgba(16,13,10,0) 32%)}
+</style>
+  <div id="root" data-composition-id="clean" data-width="1920" data-height="1080">
+    
+<style>.rule{display:flex;gap:22px;align-items:baseline;font-family:'JetBrains Mono';font-size:28px;color:#8C7D60;margin-bottom:10px;white-space:nowrap}
+.rule{color:#E8D5B0} .rule .rn{display:inline-block;width:150px;text-align:right;font-weight:700;color:#D9662B}</style>
+<canvas id="gl-clean" class="gl"></canvas>
+<div id="tag" class="tag"><b>05</b><span>Clean the splat · Python passes</span></div>
+<div class="stats"><div id="cl-n" class="stat">886,147</div><div class="lab">splats left</div></div>
+<div id="cl-rules" style="position:absolute;left:192px;bottom:120px;background:rgba(16,13,10,.86);border:1px solid #4a3d2c;padding:20px 26px"><div id="cl-r0" class="rule"><span class="rn">886,147</span><span class="rt">1,000,000 → crop to the site box</span></div><div id="cl-r1" class="rule"><span class="rn">862,030</span><span class="rt">opacity &lt; 0.02 removed</span></div><div id="cl-r2" class="rule"><span class="rn">843,168</span><span class="rt">needles: longest/middle axis &gt; 100</span></div><div id="cl-r3" class="rule"><span class="rn">828,138</span><span class="rt">sky: everything above z = 2.4</span></div><div id="cl-r4" class="rule"><span class="rn">717,109</span><span class="rt">cut to the building + ground layer</span></div></div>
+<div class="note" data-layout-ignore style="right:192px;bottom:120px">drawn: 160,000-splat sample of temple_v01_crop.ply</div>
+
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function wordsIn(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:26},{opacity:1,y:0,duration:.32,stagger:.06,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.25,ease:'power2.out'},at); }
+function fadeOut(sel, at, d){ tl.to(sel,{opacity:0,duration:d||.2,ease:'power2.in'},at); }
+function tagIn(sel, at){ tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||Math.min(.9,n*.018),ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d, dec){ const o={v:from}; const el=document.querySelector(sel);
+  const f=v=>dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'expo.out',onUpdate:()=>{el.textContent=f(o.v);}},at); }
+function punch(sel, at, s){ tl.fromTo(sel,{scale:s||1.06},{scale:1,duration:.45,ease:'expo.out'},at); }
+
+function dec(b,T){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new T(u.buffer);}
+const VS=`attribute vec3 aCol; attribute float aIn; attribute float aOut; attribute float aSize; attribute float aA;
+uniform float uT; uniform float uPx; uniform float uBase; uniform float uSizeK; uniform float uPop; uniform float uMax; uniform float uNear; uniform vec3 uHot;
+varying vec3 vC; varying float vA;
+void main(){
+  vec4 mv=modelViewMatrix*vec4(position,1.0);
+  float a=smoothstep(aIn,aIn+0.2,uT)*(1.0-smoothstep(aOut,aOut+0.3,uT))*smoothstep(uNear,uNear*1.6,-mv.z);
+  float dying=smoothstep(aOut-0.3,aOut,uT)*step(uT,aOut+0.3);
+  float born=(1.0-smoothstep(aIn,aIn+0.7,uT))*step(aIn,uT)*uPop;
+  vC=mix(aCol,uHot,clamp(max(dying,born),0.0,1.0)); vA=a*mix(0.45,1.0,aA);
+  gl_Position=projectionMatrix*mv;
+  gl_PointSize=(a<=0.0)?0.0:clamp(uPx*(uBase+aSize*uSizeK)/max(-mv.z,0.05),1.5,uMax);
+}`;
+const FS=`uniform float uOp; varying vec3 vC; varying float vA;
+void main(){ vec2 d=gl_PointCoord-0.5; float r=dot(d,d)*4.0; if(r>1.0||vA<=0.003) discard; gl_FragColor=vec4(vC,vA*uOp*exp(-r*2.2)); }`;
+function cloud(P,C,o){
+  const n=P.length/3, g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));
+  g.setAttribute('aCol',new THREE.BufferAttribute(C,3,true));
+  g.setAttribute('aIn',new THREE.BufferAttribute(o.aIn||new Float32Array(n).fill(-1),1));
+  g.setAttribute('aOut',new THREE.BufferAttribute(o.aOut||new Float32Array(n).fill(1e6),1));
+  g.setAttribute('aSize',new THREE.BufferAttribute(o.size||new Uint8Array(n),1,true));
+  g.setAttribute('aA',new THREE.BufferAttribute(o.alpha||new Uint8Array(n).fill(255),1,true));
+  const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,
+    uniforms:{uT:{value:0},uPx:{value:1080/(2*Math.tan(20*Math.PI/180))},uBase:{value:o.base||0.02},uSizeK:{value:o.sizeK||0},
+      uPop:{value:o.pop||0},uMax:{value:o.max||12},uNear:{value:o.near||3},uHot:{value:new THREE.Color(0xFF6A2A)},uOp:{value:o.op||1}}});
+  const p=new THREE.Points(g,m); p.frustumCulled=false; return p;
+}
+function view(id){
+  const R=new THREE.WebGLRenderer({canvas:document.getElementById(id),antialias:true,preserveDrawingBuffer:true});
+  R.setPixelRatio(1); R.setSize(1920,1080,false); R.setClearColor(0x100D0A,1);
+  return {R, S:new THREE.Scene(), C:new THREE.PerspectiveCamera(40,16/9,0.05,300)};
+}
+function orbit(cam, az, el, dist, ty){ const a=az*Math.PI/180,e=el*Math.PI/180;
+  cam.position.set(Math.sin(a)*Math.cos(e)*dist, ty+Math.sin(e)*dist, Math.cos(a)*Math.cos(e)*dist); cam.lookAt(0,ty,0); }
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function drive(dur, fn){ const c={t:0}; fn(0); tl.fromTo(c,{t:0},{t:dur,duration:dur,ease:'none',onUpdate:()=>fn(c.t)},0); }
+
+
+tagIn('#tag', .05); fadeIn('#cl-rules', .3, .2);
+const ST=[0, 2.903, 4.355, 5.806, 7.258], CN=[886147, 862030, 843168, 828138, 717109];
+tl.fromTo('#cl-r0',{opacity:0,x:-20},{opacity:1,x:0,duration:.25},.4);
+for(let j=1;j<ST.length;j++){ tl.fromTo('#cl-r'+j,{opacity:0,x:-20},{opacity:1,x:0,duration:.25},ST[j]-.3); count('#cl-n', ST[j]-.3, CN[j-1], CN[j], .7); }
+const V=view('gl-clean'); const D=CLEAN; const death=dec(D.death,Uint8Array); const aOut=new Float32Array(D.n);
+for(let i=0;i<D.n;i++) aOut[i]= death[i]<ST.length && death[i]>0 ? ST[death[i]] : 1e6;
+V.S.add(cloud(dec(D.pts,Float32Array),dec(D.cols,Uint8Array),{aOut,size:dec(D.size,Uint8Array),alpha:dec(D.alpha,Uint8Array),base:.01,sizeK:.2*1.6,max:12}));
+drive(9.677, t=>{ V.S.children[0].material.uniforms.uT.value=t; const q=ease(t/9.677); orbit(V.C, -150+95*q, 20-4*q, 11.5-2*q, 0.4); V.R.render(V.S,V.C); });
+
+    window.__timelines["clean"] = tl;
+  </script>
+</template>

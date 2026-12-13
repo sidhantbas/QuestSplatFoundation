@@ -1,0 +1,512 @@
+{
+ "rotation_unity_xyzw": [
+  -0.032818732843282745,
+  -0.0001723015071005424,
+  -0.005247195763182561,
+  0.9994475314009108
+ ],
+ "Rt": [
+  [
+   0.999944874497627,
+   0.010499903138840314,
+   0.0
+  ],
+  [
+   -0.010477284270320204,
+   0.9977907954223681,
+   0.06560301124732597
+  ],
+  [
+   0.0006888252637131745,
+   -0.06559939484837378,
+   0.9978458021735038
+  ]
+ ],
+ "height_m": 8.33,
+ "column01_base_unity": [
+  -21.6466,
+  0.7624,
+  3.7564
+ ],
+ "columns": [
+  {
+   "id": "left_front_01",
+   "status": "observed",
+   "base_temple": [
+    -29.9265,
+    0.0892,
+    3.4653
+   ],
+   "base_unity": [
+    -29.924,
+    0.6299,
+    3.4313
+   ],
+   "n_shaft_splats": 545,
+   "scale_y": 1.00453,
+   "fit_note": "top meets the entablature soffit (gap was +0.038 m); base is -0.107 m from the floor plane"
+  },
+  {
+   "id": "left_back_01",
+   "status": "observed",
+   "base_temple": [
+    -30.018,
+    0.0973,
+    -1.5702
+   ],
+   "base_unity": [
+    -30.0154,
+    0.3086,
+    -1.5939
+   ],
+   "n_shaft_splats": 444,
+   "scale_y": 1.0034,
+   "fit_note": "top meets the entablature soffit (gap was +0.028 m); base is -0.097 m from the floor plane"
+  },
+  {
+   "id": "left_front_02",
+   "status": "observed",
+   "base_temple": [
+    -27.2246,
+    0.1599,
+    3.5404
+   ],
+   "base_unity": [
+    -27.2214,
+    0.677,
+    3.5035
+   ],
+   "n_shaft_splats": 707,
+   "scale_y": 1.00078,
+   "fit_note": "top meets the entablature soffit (gap was +0.007 m); base is -0.076 m from the floor plane"
+  },
+  {
+   "id": "left_back_02",
+   "status": "inferred",
+   "base_temple": [
+    -27.2015,
+    0.1979,
+    -1.6775
+   ],
+   "base_unity": [
+    -27.198,
+    0.3724,
+    -1.7056
+   ],
+   "n_shaft_splats": 349,
+   "scale_y": 0.99626,
+   "fit_note": "top meets the entablature soffit (gap was -0.031 m); base is -0.038 m from the floor plane"
+  },
+  {
+   "id": "left_front_03",
+   "status": "observed",
+   "base_temple": [
+    -24.4654,
+    0.2432,
+    3.6321
+   ],
+   "base_unity": [
+    -24.4615,
+    0.7373,
+    3.5915
+   ],
+   "n_shaft_splats": 652,
+   "scale_y": 0.99562,
+   "fit_note": "top meets the entablature soffit (gap was -0.036 m); base is -0.033 m from the floor plane"
+  },
+  {
+   "id": "left_back_03",
+   "status": "observed",
+   "base_temple": [
+    -24.4085,
+    0.2302,
+    -1.7791
+   ],
+   "base_unity": [
+    -24.4047,
+    0.3688,
+    -1.8072
+   ],
+   "n_shaft_splats": 311,
+   "scale_y": 0.99728,
+   "fit_note": "top meets the entablature soffit (gap was -0.023 m); base is -0.046 m from the floor plane"
+  },
+  {
+   "id": "left_front_04 (column_01)",
+   "status": "observed",
+   "base_temple": [
+    -21.6508,
+    0.287,
+    3.7984
+   ],
+   "base_unity": [
+    -21.6466,
+    0.7624,
+    3.7564
+   ],
+   "n_shaft_splats": 748,
+   "scale_y": 0.99529,
+   "fit_note": "top meets the entablature soffit (gap was -0.039 m); base is -0.030 m from the floor plane"
+  },
+  {
+   "id": "left_back_04",
+   "status": "observed",
+   "base_temple": [
+    -21.4945,
+    0.2847,
+    -1.8004
+   ],
+   "base_unity": [
+    -21.4903,
+    0.3912,
+    -1.83
+   ],
+   "n_shaft_splats": 609,
+   "scale_y": 0.99584,
+   "fit_note": "top meets the entablature soffit (gap was -0.035 m); base is -0.034 m from the floor plane"
+  },
+  {
+   "id": "left_front_05",
+   "status": "observed",
+   "base_temple": [
+    -19.0029,
+    0.2642,
+    3.7139
+   ],
+   "base_unity": [
+    -18.9991,
+    0.7063,
+    3.6755
+   ],
+   "n_shaft_splats": 702,
+   "scale_y": 1.00267,
+   "fit_note": "top meets the entablature soffit (gap was +0.022 m); base is -0.091 m from the floor plane"
+  },
+  {
+   "id": "left_back_05",
+   "status": "observed",
+   "base_temple": [
+    -18.7096,
+    0.3398,
+    -1.7639
+   ],
+   "base_unity": [
+    -18.705,
+    0.4194,
+    -1.7953
+   ],
+   "n_shaft_splats": 1695,
+   "scale_y": 0.99411,
+   "fit_note": "top meets the entablature soffit (gap was -0.067 m); base is -0.002 m from the floor plane"
+  },
+  {
+   "id": "left_front_06",
+   "status": "observed",
+   "base_temple": [
+    -16.0758,
+    0.2013,
+    3.8691
+   ],
+   "base_unity": [
+    -16.0728,
+    0.6232,
+    3.8365
+   ],
+   "n_shaft_splats": 431,
+   "scale_y": 1.01535,
+   "fit_note": "top meets the entablature soffit (gap was +0.128 m); base is -0.197 m from the floor plane"
+  },
+  {
+   "id": "left_back_06",
+   "status": "observed",
+   "base_temple": [
+    -15.9379,
+    0.3723,
+    -1.8398
+   ],
+   "base_unity": [
+    -15.9331,
+    0.4178,
+    -1.8713
+   ],
+   "n_shaft_splats": 844,
+   "scale_y": 0.99507,
+   "fit_note": "top meets the entablature soffit (gap was -0.041 m); base is -0.028 m from the floor plane"
+  },
+  {
+   "id": "left_front_07",
+   "status": "observed",
+   "base_temple": [
+    -13.1949,
+    0.3426,
+    3.5777
+   ],
+   "base_unity": [
+    -13.1906,
+    0.7148,
+    3.5384
+   ],
+   "n_shaft_splats": 186,
+   "scale_y": 1.00344,
+   "fit_note": "top meets the entablature soffit (gap was +0.029 m); base is -0.098 m from the floor plane"
+  },
+  {
+   "id": "left_back_07",
+   "status": "observed",
+   "base_temple": [
+    -13.2404,
+    0.3704,
+    -1.5774
+   ],
+   "base_unity": [
+    -13.2358,
+    0.4048,
+    -1.6074
+   ],
+   "n_shaft_splats": 141,
+   "scale_y": 1.00002,
+   "fit_note": "top meets the entablature soffit (gap was +0.000 m); base is -0.069 m from the floor plane"
+  },
+  {
+   "id": "right_back_01",
+   "status": "observed",
+   "base_temple": [
+    13.18,
+    0.7671,
+    -1.157
+   ],
+   "base_unity": [
+    13.1873,
+    0.5514,
+    -1.1958
+   ],
+   "n_shaft_splats": 247,
+   "scale_y": 0.99741,
+   "fit_note": "top meets the entablature soffit (gap was -0.022 m); base is -0.058 m from the floor plane"
+  },
+  {
+   "id": "right_front_01",
+   "status": "observed",
+   "base_temple": [
+    13.3122,
+    0.6804,
+    3.8841
+   ],
+   "base_unity": [
+    13.3186,
+    0.7942,
+    3.8403
+   ],
+   "n_shaft_splats": 371,
+   "scale_y": 1.00805,
+   "fit_note": "top meets the entablature soffit (gap was +0.067 m); base is -0.147 m from the floor plane"
+  },
+  {
+   "id": "right_front_02",
+   "status": "observed",
+   "base_temple": [
+    15.9249,
+    0.7581,
+    3.936
+   ],
+   "base_unity": [
+    15.932,
+    0.8478,
+    3.8888
+   ],
+   "n_shaft_splats": 339,
+   "scale_y": 1.0033,
+   "fit_note": "top meets the entablature soffit (gap was +0.028 m); base is -0.107 m from the floor plane"
+  },
+  {
+   "id": "right_back_02",
+   "status": "observed",
+   "base_temple": [
+    15.9486,
+    0.8458,
+    -1.1184
+   ],
+   "base_unity": [
+    15.9566,
+    0.6035,
+    -1.1605
+   ],
+   "n_shaft_splats": 225,
+   "scale_y": 0.99281,
+   "fit_note": "top meets the entablature soffit (gap was -0.230 m); base is +0.150 m from the floor plane"
+  },
+  {
+   "id": "right_back_03",
+   "status": "observed",
+   "base_temple": [
+    18.6836,
+    0.8858,
+    -1.1323
+   ],
+   "base_unity": [
+    18.6919,
+    0.6138,
+    -1.1751
+   ],
+   "n_shaft_splats": 367,
+   "scale_y": 0.99281,
+   "fit_note": "top meets the entablature soffit (gap was -0.065 m); base is -0.015 m from the floor plane"
+  },
+  {
+   "id": "right_front_03",
+   "status": "observed",
+   "base_temple": [
+    18.713,
+    0.8512,
+    3.9201
+   ],
+   "base_unity": [
+    18.7209,
+    0.9104,
+    3.8687
+   ],
+   "n_shaft_splats": 360,
+   "scale_y": 0.99701,
+   "fit_note": "top meets the entablature soffit (gap was -0.025 m); base is -0.055 m from the floor plane"
+  },
+  {
+   "id": "right_front_04",
+   "status": "observed",
+   "base_temple": [
+    21.4801,
+    0.7989,
+    3.9337
+   ],
+   "base_unity": [
+    21.4873,
+    0.8302,
+    3.8876
+   ],
+   "n_shaft_splats": 363,
+   "scale_y": 1.00814,
+   "fit_note": "top meets the entablature soffit (gap was +0.068 m); base is -0.148 m from the floor plane"
+  },
+  {
+   "id": "right_back_04",
+   "status": "observed",
+   "base_temple": [
+    21.479,
+    0.9266,
+    -1.1938
+   ],
+   "base_unity": [
+    21.4875,
+    0.6212,
+    -1.2372
+   ],
+   "n_shaft_splats": 424,
+   "scale_y": 0.99281,
+   "fit_note": "top meets the entablature soffit (gap was -0.069 m); base is -0.011 m from the floor plane"
+  },
+  {
+   "id": "right_front_05",
+   "status": "observed",
+   "base_temple": [
+    24.4082,
+    0.7685,
+    3.9762
+   ],
+   "base_unity": [
+    24.4149,
+    0.7719,
+    3.9341
+   ],
+   "n_shaft_splats": 470,
+   "scale_y": 1.01692,
+   "fit_note": "top meets the entablature soffit (gap was +0.141 m); base is -0.221 m from the floor plane"
+  },
+  {
+   "id": "right_back_05",
+   "status": "observed",
+   "base_temple": [
+    24.2656,
+    0.9673,
+    -1.152
+   ],
+   "base_unity": [
+    24.2744,
+    0.6353,
+    -1.1963
+   ],
+   "n_shaft_splats": 398,
+   "scale_y": 0.99281,
+   "fit_note": "top meets the entablature soffit (gap was -0.078 m); base is -0.002 m from the floor plane"
+  },
+  {
+   "id": "right_front_06",
+   "status": "observed",
+   "base_temple": [
+    27.0265,
+    0.9562,
+    3.8648
+   ],
+   "base_unity": [
+    27.035,
+    0.9244,
+    3.8124
+   ],
+   "n_shaft_splats": 263,
+   "scale_y": 0.99898,
+   "fit_note": "top meets the entablature soffit (gap was -0.009 m); base is -0.071 m from the floor plane"
+  },
+  {
+   "id": "right_back_06",
+   "status": "observed",
+   "base_temple": [
+    27.125,
+    1.009,
+    -1.2348
+   ],
+   "base_unity": [
+    27.1341,
+    0.6416,
+    -1.2796
+   ],
+   "n_shaft_splats": 383,
+   "scale_y": 0.99281,
+   "fit_note": "top meets the entablature soffit (gap was -0.067 m); base is -0.013 m from the floor plane"
+  },
+  {
+   "id": "right_front_07",
+   "status": "observed",
+   "base_temple": [
+    29.9144,
+    0.849,
+    4.1718
+   ],
+   "base_unity": [
+    29.9216,
+    0.8074,
+    4.1278
+   ],
+   "n_shaft_splats": 452,
+   "scale_y": 1.01691,
+   "fit_note": "top meets the entablature soffit (gap was +0.141 m); base is -0.221 m from the floor plane"
+  },
+  {
+   "id": "right_back_07",
+   "status": "observed",
+   "base_temple": [
+    29.8913,
+    0.8688,
+    -1.174
+   ],
+   "base_unity": [
+    29.8987,
+    0.4767,
+    -1.2079
+   ],
+   "n_shaft_splats": 412,
+   "scale_y": 1.01449,
+   "fit_note": "top meets the entablature soffit (gap was +0.121 m); base is -0.201 m from the floor plane"
+  }
+ ],
+ "removed_splats": 184853,
+ "source_ply": "structure/roof_caps/temple_roofcapped.ply",
+ "scale_y_note": "kit2_build entablature: per-column vertical scale so every capital meets the beam soffit"
+}

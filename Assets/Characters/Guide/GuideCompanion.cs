@@ -120,7 +120,7 @@ public class GuideCompanion : MonoBehaviour
         if (Application.isPlaying)
         {
             anim.SetFloat("Speed", speed);
-            anim.SetFloat("WalkRate", speed < 0.3f ? 1f : Mathf.Max(0.6f, speed / walkSpeed));   // idle at normal rate
+            anim.SetFloat("WalkRate", 1f);   // the blend tree thresholds are the clips' own speeds
         }
         lookWeight = Mathf.MoveTowards(lookWeight, lookWeightTarget, 2f * dt);
     }
