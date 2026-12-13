@@ -1,0 +1,44 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#22190F}
+.shot{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 50%}
+.cam img,.cam video,img.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.plate{position:absolute;left:96px;bottom:96px}
+.pin{background:#E8D5B0;padding:24px 40px 30px;color:#22190F;display:inline-block}
+.date{font-family:'Oswald';font-weight:600;font-size:40px;letter-spacing:.06em;color:#A4471B;text-transform:uppercase;line-height:1;margin-bottom:12px}
+.line{font-family:'Archivo Black';font-size:64px;line-height:1.05;letter-spacing:-0.01em;white-space:nowrap}
+.w{display:inline-block}
+.num{color:#A4471B;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="end-bg" class="shot clip" data-layout-allow-overflow data-start="0" data-duration="3.871" data-track-index="1" style="z-index:1"><div class="cam"><img src="assets/img/finale.jpg" alt=""></div></div><div id="end-panel" class="clip" data-start="0" data-duration="3.871" data-track-index="3" style="z-index:5;position:absolute;inset:0"><div class="fill" style="position:absolute;inset:0;background:#E8D5B0"></div><div style="position:absolute;left:160px;top:330px;color:#22190F"><div id="end-title" style="font-family:'Archivo Black';font-size:140px;line-height:1;letter-spacing:-0.015em"><span class="l">W</span><span class="l">a</span><span class="l">k</span><span class="l">e</span><span class="l">&nbsp;</span><span class="l">t</span><span class="l">h</span><span class="l">e</span><span class="l">&nbsp;</span><span class="l">T</span><span class="l">e</span><span class="l">m</span><span class="l">p</span><span class="l">l</span><span class="l">e</span></div><div id="end-l2" style="font-family:'Inter';font-weight:600;font-size:52px;margin-top:34px"><span class="w">From</span> <span class="w">a</span> <span class="w">phone</span> <span class="w">video</span> <span class="w">to</span> <span class="w">a</span> <span class="w">Quest</span> <span class="w">2</span> <span class="w">game</span></div><div id="end-l3" style="font-family:'Oswald';font-weight:500;font-size:36px;letter-spacing:.05em;margin-top:30px;text-transform:uppercase"><span class="w" style="color:#A4471B">12 Nov – 11 Dec</span> <span class="w">&nbsp;·&nbsp; Unity</span> <span class="w">&nbsp;·&nbsp; Gaussian splatting</span> <span class="w">&nbsp;·&nbsp; Blender</span></div></div></div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function plateIn(id, at){
+  tl.fromTo(id+' .pin',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.45,ease:'expo.out'},at);
+  tl.fromTo(id+' .w',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,stagger:.067,ease:'power2.out'},at+.12);
+}
+function plateOut(id, at){
+  tl.to(id+' .pin',{opacity:0,filter:'blur(8px)',duration:.18,ease:'power2.in'},at);
+}
+function push(id, at, dur, to){ tl.fromTo(id+' .cam',{scale:1},{scale:to||1.06,duration:dur,ease:'power1.inOut'},at); }
+function pan(id, at, dur){ tl.fromTo(id+' .cam',{x:0},{x:-48,duration:dur,ease:'power1.inOut'},at); }
+function blurIn(id, at){ tl.fromTo(id+' .cam',{filter:'blur(14px)'},{filter:'blur(0px)',duration:.16,ease:'power2.out'},at); }
+function blurOut(id, at){ tl.fromTo(id+' .cam',{filter:'blur(0px)'},{filter:'blur(14px)',duration:.13,ease:'power2.in',immediateRender:false},at-.13); }
+function whipIn(id, at){ tl.fromTo(id+' .cam',{x:120,scale:1.14,filter:'blur(18px)'},{x:0,scale:1,filter:'blur(0px)',duration:.22,ease:'power3.out'},at); }
+function whipOut(sel, at){ tl.to(sel,{x:-120,scale:1.14,filter:'blur(18px)',duration:.22,ease:'power3.in'},at-.22); }
+function count(id, at, to, dur){
+  const o={v:0}; const el=document.querySelector(id);
+  tl.fromTo(o,{v:0},{v:to,duration:dur,ease:'expo.out',onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('en-US');}},at);
+}
+
+tl.fromTo('#end-bg .cam',{scale:1},{scale:1.04,duration:.5,ease:'power2.inOut'},0);
+tl.fromTo('#end-panel .fill',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.42,ease:'power2.inOut'},0);
+tl.fromTo('#end-title .l',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.16,stagger:.045,ease:'power2.out'},0.36);
+tl.fromTo('#end-l2 .w',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,stagger:.067,ease:'power2.out'},1.05);
+tl.fromTo('#end-l3 .w',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,stagger:.08,ease:'power2.out'},1.6);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

@@ -6,12 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TempleV4_DJSet.unity
+    guid: acff41d8c49674e3e878d45f08f91857
+  - enabled: 0
     path: Assets/Scenes/Temple.unity
     guid: 1247274935f544169aa351b95a6b1fdb
   - enabled: 0
     path: Assets/Scenes/SplatTest.unity
     guid: 30cd3d4c4a60849ad808f7bda68820a6
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+    com.unity.input.settings: {fileID: 11400000, guid: c2771b085bfb44c00bd3e033eb8d8723, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 6584f3e72c36945deb928c4a310f43db, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: b67b5b10ed1334d60951b68548085cbf, type: 2}

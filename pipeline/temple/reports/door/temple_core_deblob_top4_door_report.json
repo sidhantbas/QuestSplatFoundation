@@ -1,0 +1,26 @@
+{
+ "input": "/Users/sid/UnityProjects/QuestSplatFoundation/Assets/Splats/Temple/temple_core_deblob_top4.ply",
+ "output": "/Users/sid/UnityProjects/QuestSplatFoundation/Assets/Splats/Temple/temple_core_deblob_top4_door.ply",
+ "splats_in": 847782,
+ "splats_out": 847280,
+ "removed_door_panel": 145,
+ "removed_room_volume": 195,
+ "removed_veils": 162,
+ "door_box": [
+  -0.59,
+  0.75,
+  1.66,
+  3.75,
+  -2.1,
+  -1.25
+ ],
+ "room_box": [
+  -4.2,
+  4.2,
+  1.55,
+  5.6,
+  -9.0,
+  -1.95
+ ],
+ "veil_reach_m": 0.25
+}

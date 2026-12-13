@@ -1,0 +1,18 @@
+var g = UnityEngine.GameObject.Find("Guide"); if (g) g.SetActive(false);
+var bs = UnityEngine.GameObject.Find("Backstage"); if (bs) bs.SetActive(false);
+var go = new UnityEngine.GameObject("TmpShotCam"); var cam = go.AddComponent<UnityEngine.Camera>(); cam.nearClipPlane = 0.05f; cam.farClipPlane = 1000;
+cam.clearFlags = UnityEngine.CameraClearFlags.SolidColor; cam.backgroundColor = UnityEngine.Color.magenta;
+float vfov = 38f, hhalf = 1.5f; cam.fieldOfView = vfov;
+int H = 1024; int Wd = UnityEngine.Mathf.RoundToInt(H * UnityEngine.Mathf.Tan(hhalf * UnityEngine.Mathf.Deg2Rad) / UnityEngine.Mathf.Tan(vfov / 2 * UnityEngine.Mathf.Deg2Rad));
+var rt = new UnityEngine.RenderTexture(Wd, H, 24); var tex = new UnityEngine.Texture2D(Wd, H, UnityEngine.TextureFormat.RGB24, false);
+cam.targetTexture = rt; string s = "";
+for (int k = 0; k < 90; k++) {
+  float phi = -90f + 2f * (k + 0.5f);
+  go.transform.position = new UnityEngine.Vector3(0.05f, 3.9f, 6.5f);
+  go.transform.rotation = UnityEngine.Quaternion.LookRotation(new UnityEngine.Vector3(UnityEngine.Mathf.Sin(phi * UnityEngine.Mathf.Deg2Rad), 0, -UnityEngine.Mathf.Cos(phi * UnityEngine.Mathf.Deg2Rad)));
+  for (int i = 0; i < 3; i++) cam.Render();
+  UnityEngine.RenderTexture.active = rt; tex.ReadPixels(new UnityEngine.Rect(0, 0, Wd, H), 0, 0); tex.Apply();
+  System.IO.File.WriteAllBytes("OUTDIR/strip_" + k.ToString("00") + ".png", tex.EncodeToPNG());
+}
+s = "strips " + Wd + "x" + H;
+UnityEngine.RenderTexture.active = null; cam.targetTexture = null; UnityEngine.Object.DestroyImmediate(go); rt.Release(); if (bs) bs.SetActive(true); if (g) g.SetActive(true); return s;

@@ -1,0 +1,42 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#22190F}
+.shot{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 50%}
+.cam img,.cam video,img.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.plate{position:absolute;left:96px;bottom:96px}
+.pin{background:#E8D5B0;padding:24px 40px 30px;color:#22190F;display:inline-block}
+.date{font-family:'Oswald';font-weight:600;font-size:40px;letter-spacing:.06em;color:#A4471B;text-transform:uppercase;line-height:1;margin-bottom:12px}
+.line{font-family:'Archivo Black';font-size:64px;line-height:1.05;letter-spacing:-0.01em;white-space:nowrap}
+.w{display:inline-block}
+.num{color:#A4471B;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-phone" class="shot clip" data-layout-allow-overflow data-start="0" data-duration="2.903" data-track-index="1" style="z-index:1"><div class="cam"><img src="assets/img/phone.jpg" alt=""></div></div><div id="hook-p1" class="plate clip" data-start="0" data-duration="2.903" data-track-index="5" style="z-index:20"><div class="pin"><div class="date w">November</div><div class="line"><span class="w">This</span> <span class="w">was</span> <span class="w">a</span> <span class="w">phone</span> <span class="w">video</span></div></div></div><img id="hook-f01" class="clip full" src="assets/flip/f01.jpg" data-start="2.903" data-duration="0.242" data-track-index="2" style="z-index:3" alt=""><img id="hook-f02" class="clip full" src="assets/flip/f02.jpg" data-start="3.145" data-duration="0.242" data-track-index="2" style="z-index:4" alt=""><img id="hook-f03" class="clip full" src="assets/flip/f03.jpg" data-start="3.387" data-duration="0.242" data-track-index="2" style="z-index:5" alt=""><img id="hook-f04" class="clip full" src="assets/flip/f04.jpg" data-start="3.629" data-duration="0.242" data-track-index="2" style="z-index:6" alt=""><img id="hook-f05" class="clip full" src="assets/flip/f05.jpg" data-start="3.871" data-duration="0.242" data-track-index="2" style="z-index:7" alt=""><img id="hook-f06" class="clip full" src="assets/flip/f06.jpg" data-start="4.113" data-duration="0.242" data-track-index="2" style="z-index:8" alt=""><img id="hook-f07" class="clip full" src="assets/flip/f07.jpg" data-start="4.355" data-duration="0.242" data-track-index="2" style="z-index:9" alt=""><img id="hook-f08" class="clip full" src="assets/flip/f08.jpg" data-start="4.597" data-duration="0.242" data-track-index="2" style="z-index:10" alt=""><img id="hook-f09" class="clip full" src="assets/flip/f09.jpg" data-start="4.839" data-duration="0.242" data-track-index="2" style="z-index:11" alt=""><img id="hook-f10" class="clip full" src="assets/flip/f10.jpg" data-start="5.081" data-duration="0.242" data-track-index="2" style="z-index:12" alt=""><img id="hook-f11" class="clip full" src="assets/flip/f11.jpg" data-start="5.323" data-duration="0.242" data-track-index="2" style="z-index:13" alt=""><img id="hook-f12" class="clip full" src="assets/flip/f12.jpg" data-start="5.565" data-duration="0.242" data-track-index="2" style="z-index:14" alt=""><div id="hook-p2" class="plate clip" data-start="2.903" data-duration="2.903" data-track-index="5" style="z-index:20"><div class="pin"><div class="line"><span id="hook-n" class="num" style="width:3.2ch">0</span> <span class="w">frames,</span> <span class="w">every</span> <span class="w">camera</span> <span class="w">solved</span></div></div></div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function plateIn(id, at){
+  tl.fromTo(id+' .pin',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.45,ease:'expo.out'},at);
+  tl.fromTo(id+' .w',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,stagger:.067,ease:'power2.out'},at+.12);
+}
+function plateOut(id, at){
+  tl.to(id+' .pin',{opacity:0,filter:'blur(8px)',duration:.18,ease:'power2.in'},at);
+}
+function push(id, at, dur, to){ tl.fromTo(id+' .cam',{scale:1},{scale:to||1.06,duration:dur,ease:'power1.inOut'},at); }
+function pan(id, at, dur){ tl.fromTo(id+' .cam',{x:0},{x:-48,duration:dur,ease:'power1.inOut'},at); }
+function blurIn(id, at){ tl.fromTo(id+' .cam',{filter:'blur(14px)'},{filter:'blur(0px)',duration:.16,ease:'power2.out'},at); }
+function blurOut(id, at){ tl.fromTo(id+' .cam',{filter:'blur(0px)'},{filter:'blur(14px)',duration:.13,ease:'power2.in',immediateRender:false},at-.13); }
+function whipIn(id, at){ tl.fromTo(id+' .cam',{x:120,scale:1.14,filter:'blur(18px)'},{x:0,scale:1,filter:'blur(0px)',duration:.22,ease:'power3.out'},at); }
+function whipOut(sel, at){ tl.to(sel,{x:-120,scale:1.14,filter:'blur(18px)',duration:.22,ease:'power3.in'},at-.22); }
+function count(id, at, to, dur){
+  const o={v:0}; const el=document.querySelector(id);
+  tl.fromTo(o,{v:0},{v:to,duration:dur,ease:'expo.out',onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('en-US');}},at);
+}
+
+push('#hook-phone',0,2.903,1.05);
+plateIn('#hook-p2',2.903);
+count('#hook-n',2.953,583,1.1);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

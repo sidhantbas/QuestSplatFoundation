@@ -1,0 +1,60 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#3a2a1c 0%,#1d150e 45%,#0c0907 100%)}
+.menu{position:absolute;left:0;top:0;width:1920px;height:34px;background:rgba(12,9,7,.82);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-family:'Inter';font-weight:600;font-size:18px;color:#d9cdb5}
+.menu .rec{color:#f0e4c8;letter-spacing:.08em} .menu .rec i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#E5342A;margin-right:10px;vertical-align:0}
+.win{position:absolute;left:320px;top:70px;width:1280px;height:764px;border-radius:12px;overflow:hidden;background:#15110d;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.bar{position:absolute;left:0;top:0;width:1280px;height:44px;background:#2a231c;display:flex;align-items:center;padding-left:18px;gap:9px}
+.bar i{display:block;width:13px;height:13px;border-radius:50%;background:#5b4d3e}
+.bar span{position:absolute;left:0;right:0;text-align:center;font-family:'Inter';font-weight:600;font-size:19px;color:#cbbd9f}
+.content{position:absolute;left:0;top:44px;width:1280px;height:720px;overflow:hidden;background:#100D0A}
+.content img.fill,.content video.fill{position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover}
+canvas.gl{position:absolute;left:0;top:0;width:1280px;height:720px}
+.badge{position:absolute;right:28px;top:24px;background:rgba(16,13,10,.86);border:1px solid #4a3d2c;border-radius:8px;padding:14px 22px;text-align:right}
+.badge .n{font-family:'Archivo Black';font-size:48px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge .l{font-family:'JetBrains Mono';font-size:28px;color:#C9B994;margin-top:6px;white-space:nowrap}
+.cmd{position:absolute;left:28px;bottom:24px;background:rgba(16,13,10,.9);border:1px solid #4a3d2c;border-radius:8px;padding:12px 20px;font-family:'JetBrains Mono';font-size:28px;color:#E8D5B0;white-space:pre}
+.cmd b{color:#D9662B;font-weight:700}
+.cap{position:absolute;left:320px;top:868px;display:flex;align-items:center;gap:24px;white-space:nowrap}
+.cap .k{font-family:'JetBrains Mono';font-weight:800;font-size:28px;background:#D9662B;color:#100D0A;padding:6px 14px;border-radius:4px}
+.cap .s{font-family:'Archivo Black';font-size:46px;color:#F4E8CF;letter-spacing:-.005em}
+.w{display:inline-block}
+#cur{position:absolute;left:0;top:0;width:34px;height:48px;z-index:100}
+#ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid #D9662B;opacity:0}
+</style>
+  <div id="root" data-composition-id="frames" data-width="1920" data-height="1080">
+    <div class="menu" data-layout-ignore><span>Wake the Temple  ·  step 2 of 9</span><span class="rec"><i></i>TIMELAPSE</span></div>
+    <div id="win" class="win" style=""><div class="bar"><i></i><i></i><i></i><span data-layout-ignore>Terminal — 01_frames_raw</span></div><div class="content"><style>.th{position:absolute;width:144px;height:81px;object-fit:cover;border-radius:4px;outline:3px solid transparent;outline-offset:2px}</style>
+<img id="c2-0" class="th drop" src="assets/flip/sel_raw_0121.jpg" alt="" style="left:29px;top:190px"><img id="c2-1" class="th drop" src="assets/flip/sel_raw_0122.jpg" alt="" style="left:29px;top:281px"><img id="c2-2" class="th keep" src="assets/flip/sel_raw_0123.jpg" alt="" style="left:29px;top:372px"><img id="c2-3" class="th drop" src="assets/flip/sel_raw_0124.jpg" alt="" style="left:183px;top:190px"><img id="c2-4" class="th drop" src="assets/flip/sel_raw_0125.jpg" alt="" style="left:183px;top:281px"><img id="c2-5" class="th keep" src="assets/flip/sel_raw_0126.jpg" alt="" style="left:183px;top:372px"><img id="c2-6" class="th keep" src="assets/flip/sel_raw_0127.jpg" alt="" style="left:337px;top:190px"><img id="c2-7" class="th drop" src="assets/flip/sel_raw_0128.jpg" alt="" style="left:337px;top:281px"><img id="c2-8" class="th drop" src="assets/flip/sel_raw_0129.jpg" alt="" style="left:337px;top:372px"><img id="c2-9" class="th keep" src="assets/flip/sel_raw_0130.jpg" alt="" style="left:491px;top:190px"><img id="c2-10" class="th drop" src="assets/flip/sel_raw_0131.jpg" alt="" style="left:491px;top:281px"><img id="c2-11" class="th drop" src="assets/flip/sel_raw_0132.jpg" alt="" style="left:491px;top:372px"><img id="c2-12" class="th keep" src="assets/flip/sel_raw_0133.jpg" alt="" style="left:645px;top:190px"><img id="c2-13" class="th drop" src="assets/flip/sel_raw_0134.jpg" alt="" style="left:645px;top:281px"><img id="c2-14" class="th drop" src="assets/flip/sel_raw_0135.jpg" alt="" style="left:645px;top:372px"><img id="c2-15" class="th drop" src="assets/flip/sel_raw_0136.jpg" alt="" style="left:799px;top:190px"><img id="c2-16" class="th drop" src="assets/flip/sel_raw_0137.jpg" alt="" style="left:799px;top:281px"><img id="c2-17" class="th keep" src="assets/flip/sel_raw_0138.jpg" alt="" style="left:799px;top:372px"><img id="c2-18" class="th drop" src="assets/flip/sel_raw_0139.jpg" alt="" style="left:953px;top:190px"><img id="c2-19" class="th drop" src="assets/flip/sel_raw_0140.jpg" alt="" style="left:953px;top:281px"><img id="c2-20" class="th keep" src="assets/flip/sel_raw_0141.jpg" alt="" style="left:953px;top:372px"><img id="c2-21" class="th drop" src="assets/flip/sel_raw_0142.jpg" alt="" style="left:1107px;top:190px"><img id="c2-22" class="th drop" src="assets/flip/sel_raw_0143.jpg" alt="" style="left:1107px;top:281px"><img id="c2-23" class="th keep" src="assets/flip/sel_raw_0144.jpg" alt="" style="left:1107px;top:372px">
+<div id="c2-g" style="position:absolute;left:29px;top:489px;font-family:'JetBrains Mono';font-size:28px;color:#C9B994">each column = 3 frames in a row · keep the sharpest</div>
+<div id="badge" class="badge"><div id="badge-n" class="n">972</div><div class="l">frames</div></div>
+<div id="cmd" class="cmd"><b>$ </b><span id="cmd-t">ffmpeg -i Temple.mp4 -vf fps=5/3 raw_%04d.jpg</span></div></div></div><div id="cap" class="cap"><span class="k">STEP 2</span><span class="s"><span class="w">Cut</span> <span class="w">it</span> <span class="w">into</span> <span class="w">photos.</span> <span class="w">Keep</span> <span class="w">the</span> <span class="w">sharpest.</span></span></div>
+    <div id="curw" style="position:absolute;left:0;top:0;z-index:100"><div id="ring"></div><svg id="cur" viewBox="0 0 26 38"><path d="M1 1 L1 30 L8 23 L13 35 L18 33 L13 21 L23 21 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function words(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:18},{opacity:1,y:0,duration:.3,stagger:.055,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.3,ease:'power2.out'},at); }
+function winIn(sel, at){ tl.fromTo(sel,{opacity:0,scale:.94,y:24},{opacity:1,scale:1,y:0,duration:.45,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||.8,ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d){ const o={v:from}; const el=document.querySelector(sel);
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('en-US');}},at); }
+// cursor: moves are absolute screen positions; click = ring pulse
+const CUR = document.querySelector('#curw');
+function curPath(pts){ // pts: [[time, x, y, click?], ...]
+  tl.set(CUR,{x:pts[0][1],y:pts[0][2]},0);
+  for(let i=1;i<pts.length;i++){ const [at,x,y,c]=pts[i], d=Math.min(.7,Math.max(.25,at-pts[i-1][0]-.05));
+    tl.to(CUR,{x,y,duration:d,ease:'power2.inOut'},at-d);
+    if(c) tl.fromTo('#ring',{scale:.4,opacity:1},{scale:1.6,opacity:0,duration:.45,ease:'power2.out'},at); } }
+
+winIn('#win', 0); words('#cap', .3); fadeIn('#cmd', .3, .15); typeLine('#cmd-t', .5, .9);
+tl.fromTo('.th',{opacity:0,scale:.85},{opacity:1,scale:1,duration:.25,stagger:.035,ease:'power2.out'},1.5);
+fadeIn('#badge', 1.5); count('#badge-n', 1.5, 0, 972, 1.935);
+fadeIn('#c2-g', 2.419);
+tl.to('#c2-0,#c2-1,#c2-3,#c2-4,#c2-7,#c2-8,#c2-10,#c2-11,#c2-13,#c2-14,#c2-15,#c2-16,#c2-18,#c2-19,#c2-21,#c2-22',{opacity:.18,duration:.35},3.387); tl.to('#c2-2,#c2-5,#c2-6,#c2-9,#c2-12,#c2-17,#c2-20,#c2-23',{outlineColor:'#D9662B',duration:.2},3.387);
+count('#badge-n', 3.387, 972, 324, 1.21); tl.set('#badge .l',{textContent:'sharpest kept'},3.387);
+curPath([[0,1500,804],[.45,620,786,1],[3.194,565.0,466,1],[4.839,1220,674]]);
+    window.__timelines["frames"] = tl;
+  </script>
+</template>

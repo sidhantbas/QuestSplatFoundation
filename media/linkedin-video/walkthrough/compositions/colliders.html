@@ -1,0 +1,53 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#3a2a1c 0%,#1d150e 45%,#0c0907 100%)}
+.menu{position:absolute;left:0;top:0;width:1920px;height:34px;background:rgba(12,9,7,.82);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-family:'Inter';font-weight:600;font-size:18px;color:#d9cdb5}
+.menu .rec{color:#f0e4c8;letter-spacing:.08em} .menu .rec i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#E5342A;margin-right:10px;vertical-align:0}
+.win{position:absolute;left:320px;top:70px;width:1280px;height:764px;border-radius:12px;overflow:hidden;background:#15110d;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.bar{position:absolute;left:0;top:0;width:1280px;height:44px;background:#2a231c;display:flex;align-items:center;padding-left:18px;gap:9px}
+.bar i{display:block;width:13px;height:13px;border-radius:50%;background:#5b4d3e}
+.bar span{position:absolute;left:0;right:0;text-align:center;font-family:'Inter';font-weight:600;font-size:19px;color:#cbbd9f}
+.content{position:absolute;left:0;top:44px;width:1280px;height:720px;overflow:hidden;background:#100D0A}
+.content img.fill,.content video.fill{position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover}
+canvas.gl{position:absolute;left:0;top:0;width:1280px;height:720px}
+.badge{position:absolute;right:28px;top:24px;background:rgba(16,13,10,.86);border:1px solid #4a3d2c;border-radius:8px;padding:14px 22px;text-align:right}
+.badge .n{font-family:'Archivo Black';font-size:48px;color:#F4E8CF;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge .l{font-family:'JetBrains Mono';font-size:28px;color:#C9B994;margin-top:6px;white-space:nowrap}
+.cmd{position:absolute;left:28px;bottom:24px;background:rgba(16,13,10,.9);border:1px solid #4a3d2c;border-radius:8px;padding:12px 20px;font-family:'JetBrains Mono';font-size:28px;color:#E8D5B0;white-space:pre}
+.cmd b{color:#D9662B;font-weight:700}
+.cap{position:absolute;left:320px;top:868px;display:flex;align-items:center;gap:24px;white-space:nowrap}
+.cap .k{font-family:'JetBrains Mono';font-weight:800;font-size:28px;background:#D9662B;color:#100D0A;padding:6px 14px;border-radius:4px}
+.cap .s{font-family:'Archivo Black';font-size:46px;color:#F4E8CF;letter-spacing:-.005em}
+.w{display:inline-block}
+#cur{position:absolute;left:0;top:0;width:34px;height:48px;z-index:100}
+#ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid #D9662B;opacity:0}
+</style>
+  <div id="root" data-composition-id="colliders" data-width="1920" data-height="1080">
+    <div class="menu" data-layout-ignore><span>Wake the Temple  ·  step 6 of 9</span><span class="rec"><i></i>TIMELAPSE</span></div>
+    <div id="win" class="win" style=""><div class="bar"><i></i><i></i><i></i><span data-layout-ignore>Unity — Temple scene</span></div><div class="content"><img id="c6" class="fill" src="assets/img/colliders.jpg" alt=""><div id="badge" class="badge"><div id="badge-n" class="n">9%</div><div class="l">fit to the stone</div></div></div></div><div id="cap" class="cap"><span class="k">STEP 6</span><span class="s"><span class="w">Add</span> <span class="w">invisible</span> <span class="w">floors</span> <span class="w">and</span> <span class="w">walls</span> <span class="w">to</span> <span class="w">stand</span> <span class="w">on.</span></span></div>
+    <div id="curw" style="position:absolute;left:0;top:0;z-index:100"><div id="ring"></div><svg id="cur" viewBox="0 0 26 38"><path d="M1 1 L1 30 L8 23 L13 35 L18 33 L13 21 L23 21 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+function words(sel, at){ tl.fromTo(sel+' .w',{opacity:0,y:18},{opacity:1,y:0,duration:.3,stagger:.055,ease:'power3.out'},at); }
+function fadeIn(sel, at, d){ tl.fromTo(sel,{opacity:0},{opacity:1,duration:d||.3,ease:'power2.out'},at); }
+function winIn(sel, at){ tl.fromTo(sel,{opacity:0,scale:.94,y:24},{opacity:1,scale:1,y:0,duration:.45,ease:'expo.out'},at); }
+function typeLine(sel, at, d){ const n=(document.querySelector(sel).textContent||'').length;
+  tl.fromTo(sel,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:d||.8,ease:'steps('+Math.max(1,n)+')'},at); }
+function count(sel, at, from, to, d){ const o={v:from}; const el=document.querySelector(sel);
+  tl.fromTo(o,{v:from},{v:to,duration:d,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('en-US');}},at); }
+// cursor: moves are absolute screen positions; click = ring pulse
+const CUR = document.querySelector('#curw');
+function curPath(pts){ // pts: [[time, x, y, click?], ...]
+  tl.set(CUR,{x:pts[0][1],y:pts[0][2]},0);
+  for(let i=1;i<pts.length;i++){ const [at,x,y,c]=pts[i], d=Math.min(.7,Math.max(.25,at-pts[i-1][0]-.05));
+    tl.to(CUR,{x,y,duration:d,ease:'power2.inOut'},at-d);
+    if(c) tl.fromTo('#ring',{scale:.4,opacity:1},{scale:1.6,opacity:0,duration:.45,ease:'power2.out'},at); } }
+
+winIn('#win', 0); words('#cap', .3); fadeIn('#badge', 0.968);
+tl.fromTo('#c6',{scale:1.08},{scale:1,duration:5.806,ease:'power1.out'},0);
+const o={v:9}, el=document.querySelector('#badge-n'); tl.fromTo(o,{v:9},{v:74,duration:1.935,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+'%'},1.935);
+curPath([[0,1420,614],[1.21,1020,634,1],[3.871,740,534,1]]);
+    window.__timelines["colliders"] = tl;
+  </script>
+</template>

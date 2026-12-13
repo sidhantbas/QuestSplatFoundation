@@ -12,3 +12,12 @@
 - Route (Unity metres): terrace welcome → stage → plaza ramp → right colonnade steps → inside the right colonnade →
   back → terrace → left colonnade steps → inside the left colonnade → back. Simulated full loop: 117 s, all 20 stops
   reached, both staircases climbed (guide at ~1.0 m on the colonnade floors), waits and resumes when the player pauses.
+
+## Control mode (desktop)
+`GuideControl.cs`. In Play mode without a headset the guide is yours right away; with a headset press **C**.
+- Move with **WASD** or the left stick. Hold **Shift** to run.
+- Turn the camera with a right mouse drag or **Q / E**. The mouse wheel zooms.
+- **Space** points, **B** beckons, **C** switches back to guide mode.
+
+Walk is 1.8 m/s and run is 4.2 m/s. Above 3.2 m/s the run clip plays faster. Ground snapping keeps the character on
+the floor when it walks down steps.

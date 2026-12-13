@@ -1,0 +1,19 @@
+{
+ "input": "/Users/sid/SplatData/temple/05_cleaned/door/temple_core_deblob_top4_door.ply",
+ "output": "/Users/sid/SplatData/temple/05_cleaned/door/temple_core_deblob_top4_door_backing.ply",
+ "splats_in": 847280,
+ "dropped_behind_backing": 5463,
+ "dropped_front_sheets": 602,
+ "radius": 8.19,
+ "axis": [
+  0.05,
+  6.5
+ ],
+ "y": [
+  1.2,
+  6.6
+ ],
+ "depth": 3.0,
+ "front_sheets_m": 9.0,
+ "sheet_sigma": 0.8
+}

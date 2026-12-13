@@ -3,16 +3,22 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-/// Desktop "take control" mode for the guide character (press C in Play mode).
+/// Desktop "take control" mode for the guide character. Starts automatically when Play mode runs without a headset
+/// (no XR display running); otherwise press C.
 ///   WASD / arrows / gamepad left stick  move (camera-relative)      Shift / right trigger   run
-///   right mouse drag / gamepad right stick  orbit camera              mouse wheel            zoom
+///   right mouse drag / Q E / gamepad right stick  orbit camera       mouse wheel            zoom
 ///   Space / gamepad A  point            B / gamepad B  beckon         C / gamepad Y          back to guide mode
 /// While controlled, GuideCompanion (the autonomous lead) is paused and the XR rig's own move / turn providers are
 /// disabled so the same keys do not also move the player camera. A third-person follow camera renders the Game view.
 [RequireComponent(typeof(CharacterController))]
 public class GuideControl : MonoBehaviour
 {
-    public float walkSpeed = 1.4f, runSpeed = 3.2f, turnSpeed = 540f, acceleration = 6f;
+    public float walkSpeed = 1.8f, runSpeed = 4.2f, turnSpeed = 720f, acceleration = 10f;
+    [Tooltip("Speed of the run clip (the blend tree's top threshold); faster speeds play it faster.")]
+    public float runClipSpeed = 3.2f;
+    [Tooltip("Take control automatically when Play mode starts without a headset.")]
+    public bool autoControlWithoutHeadset = true;
+    public bool showHint = true;
     public float camDistance = 3.6f, camHeight = 1.65f, camPitch = 12f, orbitSensitivity = 0.2f;
     public bool startControlled;
 
@@ -30,7 +36,7 @@ public class GuideControl : MonoBehaviour
         anim = GetComponent<Animator>();
         guide = GetComponent<GuideCompanion>();
         yaw = transform.eulerAngles.y; pitch = camPitch; dist = camDistance;
-        if (startControlled) SetControlled(true);
+        if (startControlled || (autoControlWithoutHeadset && !HeadsetRunning())) SetControlled(true);
     }
 
     void SetControlled(bool on)
@@ -52,7 +58,7 @@ public class GuideControl : MonoBehaviour
             {
                 var go = new GameObject("Character Follow Camera");
                 cam = go.AddComponent<Camera>();
-                cam.nearClipPlane = 0.05f; cam.farClipPlane = 1000f; cam.fieldOfView = 60f;
+                cam.nearClipPlane = 0.05f; cam.farClipPlane = 2000f; cam.fieldOfView = 60f;
             }
             cam.depth = 100;   // over the XR camera in the Game view
             cam.gameObject.SetActive(true);
@@ -86,11 +92,17 @@ public class GuideControl : MonoBehaviour
         speed = Mathf.MoveTowards(speed, target, acceleration * dt);
         if (dir.sqrMagnitude > 0.01f)
             transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(dir), turnSpeed * dt);
-        vy = cc.isGrounded ? -1f : vy - 9.81f * dt;
+        bool wasGrounded = cc.isGrounded;
+        vy = wasGrounded ? -2f : vy - 9.81f * dt;
         cc.Move((transform.forward * speed + Vector3.up * vy) * dt);
+        // ground snap: walking down a step or over a dip should not launch the character into the air
+        if (wasGrounded && !cc.isGrounded && vy <= 0f &&
+            Physics.SphereCast(transform.position + Vector3.up * (cc.radius + 0.05f), cc.radius * 0.9f, Vector3.down, out var g,
+                               cc.stepOffset + 0.1f, ~0, QueryTriggerInteraction.Ignore) && g.normal.y > 0.6f)
+            cc.Move(Vector3.down * (g.distance - 0.05f + cc.skinWidth));
 
-        anim.SetFloat("Speed", speed);
-        anim.SetFloat("WalkRate", speed < 0.3f ? 1f : speed < 1.1f ? Mathf.Max(0.7f, speed / 1.1f) : 1f);   // blend tree handles walk -> run
+        anim.SetFloat("Speed", Mathf.Min(speed, runClipSpeed));
+        anim.SetFloat("WalkRate", Mathf.Max(1f, speed / runClipSpeed));   // run clip plays faster above its own speed
         if (Pressed(KeyPoint())) anim.SetTrigger("Point");
         if (Pressed(KeyBeckon())) anim.SetTrigger("LookBack");
     }
@@ -108,6 +120,24 @@ public class GuideControl : MonoBehaviour
     }
 
     void OnDisable() { if (Controlled) SetControlled(false); }
+
+    static bool HeadsetRunning()
+    {
+        var displays = new System.Collections.Generic.List<UnityEngine.XR.XRDisplaySubsystem>();
+        SubsystemManager.GetSubsystems(displays);
+        foreach (var d in displays) if (d.running) return true;
+        return false;
+    }
+
+    void OnGUI()
+    {
+        if (!showHint) return;
+        var r = new Rect(12, 12, 520, 24);
+        string t = Controlled ? "WASD move  ·  Shift run  ·  right-drag or Q/E camera  ·  wheel zoom  ·  Space point  ·  C guide mode"
+                              : "C: take control of the guide";
+        GUI.color = new Color(0, 0, 0, 0.55f); GUI.DrawTexture(r, Texture2D.whiteTexture); GUI.color = Color.white;
+        GUI.Label(new Rect(r.x + 8, r.y + 3, r.width, r.height), t);
+    }
 
     // ---- input (new Input System, with the legacy manager as fallback) ----
     enum K { Toggle, Point, Beckon }
@@ -153,6 +183,8 @@ public class GuideControl : MonoBehaviour
 #if ENABLE_INPUT_SYSTEM
         Vector2 v = Vector2.zero;
         if (Mouse.current != null && Mouse.current.rightButton.isPressed) v += Mouse.current.delta.ReadValue() * 0.1f;
+        var kb = Keyboard.current;
+        if (kb != null) { if (kb.qKey.isPressed) v.x -= 1.2f; if (kb.eKey.isPressed) v.x += 1.2f; }
         if (Gamepad.current != null) v += Gamepad.current.rightStick.ReadValue() * 1.5f;
         return v;
 #else
